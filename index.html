@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<title>ImobPro Imobiliária — Tá ConferidoPro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --navy:#0b1f3a; --navy2:#122c52; --green:#1fae54; --green2:#e7f7ec;
+  --bg:#eef2f7; --card:#fff; --ink:#16233a; --muted:#64748f; --line:#dde5ef;
+  --amber:#b7791f; --amberbg:#fdf3e0; --red:#c0392b; --redbg:#fdecea; --blue:#1d6fd1; --bluebg:#e8f1fc;
+  --radius:16px; --shadow:0 2px 10px rgba(11,31,58,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:12px 0 5px}
+a{color:var(--blue);text-decoration:none}
+h1{font-size:22px} h2{font-size:17px} h3{font-size:15px}
+.muted{color:var(--muted);font-size:13px}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- estrutura ---------- */
+.app{display:flex;min-height:100dvh}
+.sidebar{width:236px;flex:0 0 236px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;
+  padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100dvh}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px 18px}
+.brand .check{width:38px;height:38px;border-radius:11px;background:var(--green);display:grid;place-items:center;font-size:22px;font-weight:800;flex:0 0 38px}
+.brand b{font-size:17px;display:block;line-height:1.15}
+.brand span{font-size:11px;color:#a9bedd;display:block;white-space:nowrap}
+.navbtn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px;border-radius:11px;color:#cfe0f5;font-weight:600}
+.navbtn .ico{font-size:18px;width:24px;text-align:center}
+.navbtn:hover{background:rgba(255,255,255,.08)}
+.navbtn.active{background:#fff;color:var(--navy)}
+.navbtn .badge{margin-left:auto;background:var(--green);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px}
+.navbtn.active .badge{background:var(--green)}
+.sidefoot{margin-top:auto;font-size:12px;color:#93a9c9;padding:10px 6px 0;border-top:1px solid rgba(255,255,255,.14)}
+.sidefoot button{color:#cfe0f5;text-decoration:underline;font-size:12px;padding:0}
+.main{flex:1;min-width:0;padding:26px 28px 60px;max-width:1180px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.topbar .grow{flex:1;min-width:200px}
+.bottomnav{display:none}
+
+/* ---------- componentes ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;font-weight:700;
+  padding:12px 18px;border-radius:12px;box-shadow:var(--shadow)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.navy{background:var(--navy)}
+.btn.small{padding:8px 13px;font-size:13.5px;border-radius:10px}
+.btn.wa{background:#1fae54}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.kpis3{grid-template-columns:repeat(3,1fr)}
+.kpi .lbl{font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.kpi .val{font-size:25px;font-weight:800;margin-top:4px}
+.kpi .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.kpi.alert .val{color:var(--red)}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 9px;vertical-align:middle}
+.pill.green{background:var(--green2);color:#11733a}.pill.amber{background:var(--amberbg);color:var(--amber)}
+.pill.red{background:var(--redbg);color:var(--red)}.pill.blue{background:var(--bluebg);color:var(--blue)}
+.pill.gray{background:#edf1f6;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:13.5px}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:0 0 40px;font-size:14px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:14px 16px}
+.item .title{font-weight:700}
+details.more{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.more summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:13.5px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:14px}
+.kv span:first-child{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:34px 16px;background:#fff;border-radius:var(--radius)}
+.section{margin-top:22px}
+.section>h2{margin-bottom:12px}
+.alertbar{display:flex;gap:12px;align-items:center;background:var(--amberbg);border:1px solid #f0dcb2;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.alertbar.red{background:var(--redbg);border-color:#f3c6c0}
+
+/* imóveis */
+.props{grid-template-columns:repeat(3,1fr)}
+.prop{overflow:hidden;padding:0}
+.prop .photo{height:150px;position:relative;display:grid;place-items:center}
+.prop .photo .house{font-size:56px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.prop .photo .pill{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94)}
+.prop .photo .code{position:absolute;bottom:10px;right:12px;color:#fff;font-weight:800;font-size:12px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.prop .body{padding:14px 16px 16px}
+.prop .price{font-size:20px;font-weight:800;margin:4px 0}
+.specs{color:var(--muted);font-size:13px}
+
+/* funil */
+.funnel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(238px,1fr);gap:12px;align-items:start;overflow-x:auto;padding-bottom:10px}
+.col{background:#e3eaf3;border-radius:14px;padding:10px;min-height:120px}
+.col h3{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);padding:2px 4px 10px;display:flex;justify-content:space-between}
+.col .count{background:#fff;border-radius:99px;padding:0 8px}
+.lead{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.lead .name{font-weight:700;line-height:1.25}
+.lead .avatar{width:34px;height:34px;flex-basis:34px;font-size:12px}
+.lead .pill{font-size:10.5px;padding:2px 7px;white-space:nowrap}
+.lead.stale{outline:2px solid #f0b429}
+.lead .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.mini{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:8px;background:#edf1f6;color:var(--navy)}
+.mini.green{background:var(--green2);color:#11733a}.mini.wa{background:#1fae54;color:#fff}
+.mini.red{background:var(--redbg);color:var(--red)}
+
+/* tabela */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#f7fafc}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+
+/* modal / toast */
+.overlay{position:fixed;inset:0;background:rgba(8,20,40,.55);display:none;place-items:end center;z-index:50}
+.overlay.open{display:grid}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:22px}
+.sheet .close{float:right;font-size:22px;color:var(--muted);padding:2px 8px}
+.msgbox{background:#e9fbeF;border:1px solid #bfe8cd;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:14.5px;margin:12px 0}
+.emailbox{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;
+  padding:13px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.full{grid-column:1/-1}
+
+@media(max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpis3 .kpi:last-child{grid-column:span 2}
+  .props{grid-template-columns:repeat(2,1fr)}
+  .funnel{grid-auto-flow:row;grid-auto-columns:auto;overflow-x:visible}
+  .col{min-height:0}
+}
+@media(max-width:720px){
+  .sidebar{display:none}
+  .main{padding:18px 14px 110px}
+  .props{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+    z-index:40;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+  .bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:700;color:var(--muted);padding:5px 0;border-radius:10px;position:relative}
+  .bottomnav button .ico{font-size:20px}
+  .bottomnav button.active{color:var(--navy);background:var(--green2)}
+  .bottomnav .badge{position:absolute;top:0;right:calc(50% - 22px);background:var(--red);color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:0 6px}
+  table{display:block;overflow-x:auto}
+  .kpi .val{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="check">✓</div><div><b>ImobPro</b><span>Imobiliária · Tá ConferidoPro</span></div></div>
+    <nav id="sidenav"></nav>
+    <div class="sidefoot">
+      <div id="sideAgency"></div>
+      <button id="resetBtn">Restaurar demonstração</button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<nav class="bottomnav" id="bottomnav"></nav>
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= dados de exemplo ================= */
+const KEY = "imobpro-imobiliaria-v1";
+const HOJE = new Date(); HOJE.setHours(0,0,0,0);
+const dISO = (offset) => { const d = new Date(HOJE); d.setDate(d.getDate()+offset);
+  return d.toISOString().slice(0,10); };
+
+function seed(){
+  return {
+    agencia: "Imobiliária Horizonte",
+    cidade: "Jundiaí/SP",
+    rodizio: 1, // próximo corretor da fila
+    corretores: [
+      {id:"c1", nome:"Mariana Costa",  cor:"#1d6fd1", ativo:true},
+      {id:"c2", nome:"Rafael Almeida", cor:"#7c4dbd", ativo:true},
+      {id:"c3", nome:"Juliana Prado",  cor:"#c2185b", ativo:true},
+      {id:"c4", nome:"Diego Ferreira", cor:"#00897b", ativo:true},
+    ],
+    imoveis: [
+      {id:"i1", codigo:"AP-1042", titulo:"Apartamento 3 dorm. — Jardim Paulista", bairro:"Jardim Paulista", preco:685000, tipo:"Apartamento", quartos:3, banheiros:2, vagas:2, area:98, status:"Disponível", finalidade:"Venda", cor:["#2e6fb7","#7fb2e0"], emoji:"🏢"},
+      {id:"i2", codigo:"CA-0871", titulo:"Casa com quintal — Vila Arens", bairro:"Vila Arens", preco:540000, tipo:"Casa", quartos:3, banheiros:2, vagas:2, area:160, status:"Disponível", finalidade:"Venda", cor:["#2e9e6b","#8fd0ae"], emoji:"🏡"},
+      {id:"i3", codigo:"AP-2210", titulo:"Apartamento 2 dorm. — Centro", bairro:"Centro", preco:390000, tipo:"Apartamento", quartos:2, banheiros:1, vagas:1, area:64, status:"Reservado", finalidade:"Venda", cor:["#e08a2e","#f2c184"], emoji:"🏢"},
+      {id:"i4", codigo:"CA-1930", titulo:"Sobrado 4 suítes — Malota", bairro:"Malota", preco:1290000, tipo:"Sobrado", quartos:4, banheiros:5, vagas:4, area:310, status:"Disponível", finalidade:"Venda", cor:["#5b4dbd","#a79ae0"], emoji:"🏠"},
+      {id:"i5", codigo:"AP-3355", titulo:"Studio mobiliado — Anhangabaú", bairro:"Anhangabaú", preco:265000, tipo:"Studio", quartos:1, banheiros:1, vagas:1, area:38, status:"Disponível", finalidade:"Venda", cor:["#c2185b","#ef8fb8"], emoji:"🏢"},
+      {id:"i6", codigo:"CA-0418", titulo:"Casa térrea — Eloy Chaves", bairro:"Eloy Chaves", preco:720000, tipo:"Casa", quartos:3, banheiros:3, vagas:3, area:190, status:"Vendido", finalidade:"Venda", cor:["#00897b","#6fc7ba"], emoji:"🏡"},
+      {id:"i7", codigo:"LO-0772", titulo:"Apartamento 2 dorm. — Retiro", bairro:"Retiro", preco:2200, tipo:"Apartamento", quartos:2, banheiros:1, vagas:1, area:58, status:"Alugado", finalidade:"Locação", cor:["#546e7a","#a7bcc4"], emoji:"🏢"},
+      {id:"i8", codigo:"LO-0915", titulo:"Casa 3 dorm. — Santa Gertrudes", bairro:"Santa Gertrudes", preco:3100, tipo:"Casa", quartos:3, banheiros:2, vagas:2, area:140, status:"Disponível", finalidade:"Locação", cor:["#8d6e63","#c9a99b"], emoji:"🏠"},
+    ],
+    leads: [
+      {id:"l1", nome:"Fernanda Rocha", fone:"5511998123401", origem:"ZAP Imóveis", imovelId:"i1", corretorId:"c1", etapa:"Visita", entrada:dISO(-6), ultimoContato:dISO(-1), obs:"Quer visitar no sábado de manhã. Financiamento pré-aprovado."},
+      {id:"l2", nome:"Carlos Eduardo Mendes", fone:"5511998123402", origem:"Viva Real", imovelId:"i2", corretorId:"c2", etapa:"Contato", entrada:dISO(-9), ultimoContato:dISO(-5), obs:"Pediu fotos do quintal e da garagem."},
+      {id:"l3", nome:"Patrícia Gomes", fone:"5511998123403", origem:"Indicação", imovelId:"i4", corretorId:"c3", etapa:"Proposta", entrada:dISO(-14), ultimoContato:dISO(0), obs:"Proposta de R$ 1.180.000 em análise pelo proprietário."},
+      {id:"l4", nome:"André Luiz Santos", fone:"5511998123404", origem:"OLX", imovelId:"i5", corretorId:"c4", etapa:"Novo", entrada:dISO(0), ultimoContato:null, obs:"Primeiro imóvel, usa FGTS."},
+      {id:"l5", nome:"Beatriz Nogueira", fone:"5511998123405", origem:"Instagram", imovelId:"i3", corretorId:"c1", etapa:"Visita", entrada:dISO(-4), ultimoContato:dISO(-3), obs:"Gostou do apartamento, quer levar a mãe para ver."},
+      {id:"l6", nome:"Roberto Vieira", fone:"5511998123406", origem:"ZAP Imóveis", imovelId:"i8", corretorId:"c2", etapa:"Contato", entrada:dISO(-2), ultimoContato:dISO(-2), obs:"Procura casa para alugar perto do trabalho."},
+      {id:"l7", nome:"Camila Duarte", fone:"5511998123407", origem:"Site da imobiliária", imovelId:"i1", corretorId:"c3", etapa:"Novo", entrada:dISO(-1), ultimoContato:null, obs:"Pediu simulação de financiamento."},
+    ],
+    vendas: [
+      {id:"v1", imovelId:"i6", cliente:"Família Tavares", corretorId:"c1", valor:705000, comissaoPct:6, corretorPct:40, data:dISO(-12), status:"Recebida"},
+      {id:"v2", imovelId:"i3", cliente:"Beatriz Nogueira", corretorId:"c1", valor:382000, comissaoPct:6, corretorPct:40, data:dISO(-3), status:"A receber"},
+    ],
+    contas: [
+      {id:"f1", tipo:"Receber", descricao:"Comissão venda CA-0418 (parcela 1/2)", valor:21150, vencimento:dISO(-10), status:"Pago", categoria:"Comissões"},
+      {id:"f2", tipo:"Receber", descricao:"Comissão venda AP-2210", valor:22920, vencimento:dISO(9), status:"Aberto", categoria:"Comissões"},
+      {id:"f3", tipo:"Receber", descricao:"Taxas de administração de locação", valor:1840, vencimento:dISO(4), status:"Aberto", categoria:"Locação"},
+      {id:"f4", tipo:"Pagar", descricao:"Aluguel do escritório", valor:3800, vencimento:dISO(6), status:"Aberto", categoria:"Estrutura"},
+      {id:"f5", tipo:"Pagar", descricao:"Anúncios nos portais (ZAP/Viva Real)", valor:1290, vencimento:dISO(2), status:"Aberto", categoria:"Marketing"},
+      {id:"f6", tipo:"Pagar", descricao:"Repasse comissões — Mariana Costa", valor:8460, vencimento:dISO(5), status:"Aberto", categoria:"Comissões"},
+      {id:"f7", tipo:"Pagar", descricao:"Internet e telefones", valor:420, vencimento:dISO(-4), status:"Pago", categoria:"Estrutura"},
+    ],
+    contratos: [
+      {id:"k1", imovelId:"i7", inquilino:"Lucas Pereira", fone:"5511998123411", proprietario:"Sra. Helena Duarte", aluguel:2200, taxaAdmPct:10, vencimentoDia:10, proximoVencimento:dISO(2), status:"A vencer", repasseStatus:"Aguardando aluguel"},
+      {id:"k2", imovelId:"i8", inquilino:"Família Oliveira", fone:"5511998123412", proprietario:"Sr. Marcos Antunes", aluguel:3100, taxaAdmPct:10, vencimentoDia:5, proximoVencimento:dISO(-3), status:"Atrasado", repasseStatus:"Aguardando aluguel"},
+      {id:"k3", imovelId:"i3", inquilino:"—", fone:"", proprietario:"Sr. Paulo Ribeiro", aluguel:1950, taxaAdmPct:10, vencimentoDia:15, proximoVencimento:dISO(12), status:"Em dia", repasseStatus:"Repasse feito"},
+    ],
+    portalPool: 0,
+  };
+}
+const PORTAL_NOVOS = [
+  {nome:"Thiago Martins", fone:"5511998123421", portal:"ZAP Imóveis", imovelId:"i2", msg:"Olá, tenho interesse neste imóvel. Ainda está disponível? Consigo visitar esta semana?"},
+  {nome:"Larissa Freitas", fone:"5511998123422", portal:"Viva Real", imovelId:"i1", msg:"Boa tarde! O condomínio já está incluso? Aceita financiamento?"},
+  {nome:"Marcos Vinícius Silva", fone:"5511998123423", portal:"OLX", imovelId:"i5", msg:"Olá, o studio aceita pet pequeno? Qual o valor do condomínio?"},
+  {nome:"Aline Cardoso", fone:"5511998123424", portal:"ZAP Imóveis", imovelId:"i4", msg:"Tenho interesse no sobrado. Podemos agendar uma visita no sábado?"},
+];
+const ETAPAS = ["Novo","Contato","Visita","Proposta","Fechado"];
+
+/* ================= estado ================= */
+let db;
+try { db = JSON.parse(localStorage.getItem(KEY)) || seed(); }
+catch(e){ db = seed(); }
+let tela = "painel";
+let filtroImovel = "Todos";
+let filtroLead = "Todos";
+const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = v => Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const brl2 = v => Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2});
+const fmtData = iso => iso ? iso.split("-").reverse().join("/") : "—";
+const diasDesde = iso => iso ? Math.round((HOJE - new Date(iso+"T00:00:00"))/86400000) : 999;
+const corretor = id => db.corretores.find(c=>c.id===id) || {nome:"—",cor:"#888"};
+const imovel = id => db.imoveis.find(i=>i.id===id) || {titulo:"Imóvel removido",codigo:"—",preco:0};
+const iniciais = nome => nome.split(" ").filter(Boolean).slice(0,2).map(p=>p[0]).join("").toUpperCase();
+const uid = p => p + Date.now().toString(36) + Math.floor(Math.random()*999);
+const semRetorno = l => l.etapa!=="Fechado" && (l.ultimoContato ? diasDesde(l.ultimoContato)>=3 : diasDesde(l.entrada)>=1);
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 3400);
+}
+function abrirSheet(html){ $("#sheet").innerHTML = html; $("#overlay").classList.add("open"); }
+function fecharSheet(){ $("#overlay").classList.remove("open"); }
+$("#overlay").addEventListener("click", e => { if(e.target.id==="overlay") fecharSheet(); });
+$("#resetBtn").addEventListener("click", () => {
+  if(confirm("Restaurar os dados de demonstração? Suas alterações neste aparelho serão apagadas.")){
+    db = seed(); save(); render(); toast("Demonstração restaurada.");
+  }
+});
+
+/* ================= navegação ================= */
+const TELAS = [
+  ["painel","🏠","Painel"], ["imoveis","🔑","Imóveis"], ["leads","🎯","Leads"],
+  ["comissoes","💰","Comissões"], ["financeiro","🧾","Financeiro"], ["locacao","📄","Locação"],
+];
+function navHTML(){
+  const alertas = db.leads.filter(semRetorno).length;
+  return TELAS.map(([id,ico,nome]) =>
+    `<button class="navbtn ${tela===id?"active":""}" data-tela="${id}"><span class="ico">${ico}</span>${nome}
+     ${id==="leads"&&alertas?`<span class="badge">${alertas}</span>`:""}</button>`).join("");
+}
+function bottomHTML(){
+  const alertas = db.leads.filter(semRetorno).length;
+  return TELAS.map(([id,ico,nome]) =>
+    `<button class="${tela===id?"active":""}" data-tela="${id}"><span class="ico">${ico}</span>${nome}
+     ${id==="leads"&&alertas?`<span class="badge">${alertas}</span>`:""}</button>`).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tela]");
+  if(b){ tela = b.dataset.tela; render(); window.scrollTo(0,0); }
+});
+
+/* ================= peças comuns ================= */
+const pillStatus = s => ({
+  "Disponível":"green","Reservado":"amber","Vendido":"gray","Alugado":"blue",
+  "Em dia":"green","A vencer":"amber","Atrasado":"red","Pago":"green","Aberto":"amber",
+  "Recebida":"green","A receber":"amber","Repasse feito":"green","Aguardando aluguel":"amber",
+}[s] || "gray");
+const pill = s => `<span class="pill ${pillStatus(s)}">${esc(s)}</span>`;
+const avatar = c => `<div class="avatar" style="background:${c.cor}">${iniciais(c.nome)}</div>`;
+const waLink = (fone, texto) => `https://wa.me/${fone}?text=${encodeURIComponent(texto)}`;
+
+/* ================= PAINEL ================= */
+function telaPainel(){
+  const leadsAtivos = db.leads.filter(l=>l.etapa!=="Fechado");
+  const parados = db.leads.filter(semRetorno);
+  const disponiveis = db.imoveis.filter(i=>i.status==="Disponível").length;
+  const receber = db.contas.filter(c=>c.tipo==="Receber"&&c.status==="Aberto").reduce((s,c)=>s+c.valor,0);
+  const pagar = db.contas.filter(c=>c.tipo==="Pagar"&&c.status==="Aberto").reduce((s,c)=>s+c.valor,0);
+  const alugueis = db.contratos.filter(k=>k.status!=="Em dia");
+  const proximo = db.corretores[db.rodizio % db.corretores.length];
+  return `
+  <div class="topbar"><div class="grow">
+    <h1>Olá, ${esc(db.agencia)} 👋</h1>
+    <p class="muted">${esc(db.cidade)} · ${new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</p>
+  </div>
+  <button class="btn navy" onclick="simularPortal()">📩 Simular lead de portal</button></div>
+
+  ${parados.length?`<div class="alertbar">⚠️<div class="grow"><b>${parados.length} lead(s) sem retorno</b>
+    <div class="muted">${parados.map(l=>esc(l.nome.split(" ")[0])+" ("+esc(corretor(l.corretorId).nome.split(" ")[0])+")").join(" · ")}</div></div>
+    <button class="btn small" onclick="irLeadsSemRetorno()">Cobrar retorno</button></div>`:""}
+  ${alugueis.length?`<div class="alertbar ${alugueis.some(k=>k.status==="Atrasado")?"red":""}">📄<div class="grow">
+    <b>${alugueis.length} aluguel(is) para acompanhar</b>
+    <div class="muted">${alugueis.map(k=>esc(k.inquilino)+" · vence "+fmtData(k.proximoVencimento)).join(" · ")}</div></div>
+    <button class="btn small ghost" data-tela="locacao">Ver locação</button></div>`:""}
+
+  <div class="grid kpis">
+    <div class="card kpi"><div class="lbl">Leads ativos</div><div class="val">${leadsAtivos.length}</div>
+      <div class="sub">${db.leads.filter(l=>l.etapa==="Novo").length} novo(s) aguardando 1º contato</div></div>
+    <div class="card kpi ${parados.length?"alert":""}"><div class="lbl">Sem retorno</div><div class="val">${parados.length}</div>
+      <div class="sub">há 3 dias ou mais</div></div>
+    <div class="card kpi"><div class="lbl">Imóveis disponíveis</div><div class="val">${disponiveis}</div>
+      <div class="sub">de ${db.imoveis.length} na carteira</div></div>
+    <div class="card kpi"><div class="lbl">A receber − a pagar</div><div class="val money">${brl(receber-pagar)}</div>
+      <div class="sub">${brl(receber)} a receber · ${brl(pagar)} a pagar</div></div>
+  </div>
+
+  <div class="section"><h2>Rodízio de leads</h2>
+    <div class="card"><div class="row">${avatar(proximo)}
+      <div class="grow"><b>Próximo lead vai para ${esc(proximo.nome)}</b>
+      <div class="muted">A fila gira entre os corretores ativos, na ordem. Ninguém fica sem lead e ninguém pega dois seguidos.</div></div>
+    </div>
+    <details class="more"><summary>Ver detalhes da fila</summary>
+      ${db.corretores.map((c,i)=>`<div class="kv"><span>${i+1}º · ${esc(c.nome)}</span>
+        <span>${db.leads.filter(l=>l.corretorId===c.id&&l.etapa!=="Fechado").length} lead(s) ativo(s)${c.id===proximo.id?" · <b>é o próximo</b>":""}</span></div>`).join("")}
+    </details></div>
+  </div>
+
+  <div class="section"><h2>Funil de vendas</h2>
+    <div class="card"><div class="row" style="flex-wrap:wrap;gap:8px">
+      ${ETAPAS.map(e=>`<span class="pill ${e==="Fechado"?"green":"blue"}" style="font-size:13px;padding:6px 12px">
+        ${e}: ${db.leads.filter(l=>l.etapa===e).length}</span>`).join('<span class="muted">→</span>')}
+      <span class="grow"></span><button class="btn small ghost" data-tela="leads">Abrir funil</button>
+    </div></div>
+  </div>`;
+}
+function irLeadsSemRetorno(){ filtroLead = "Sem retorno"; tela = "leads"; render(); }
+
+/* ================= IMÓVEIS ================= */
+function telaImoveis(){
+  const filtros = ["Todos","Venda","Locação","Disponível","Reservado","Vendido","Alugado"];
+  const lista = db.imoveis.filter(i =>
+    filtroImovel==="Todos" || i.finalidade===filtroImovel || i.status===filtroImovel);
+  return `
+  <div class="topbar"><div class="grow"><h1>Imóveis</h1>
+    <p class="muted">${db.imoveis.length} na carteira · ${db.imoveis.filter(i=>i.status==="Disponível").length} disponíveis</p></div>
+    <button class="btn" onclick="formImovel()">+ Novo imóvel</button></div>
+  <div class="chips">${filtros.map(f=>`<button class="chip ${filtroImovel===f?"active":""}"
+    onclick="filtroImovel='${f}';render()">${f}</button>`).join("")}</div>
+  ${lista.length?`<div class="grid props">${lista.map(i=>`
+    <div class="card prop">
+      <div class="photo" style="background:linear-gradient(135deg,${i.cor[0]},${i.cor[1]})">
+        <span class="house">${i.emoji}</span>${pill(i.status)}<span class="code">${esc(i.codigo)}</span></div>
+      <div class="body">
+        <div class="title" style="font-weight:700">${esc(i.titulo)}</div>
+        <div class="price money">${brl(i.preco)}${i.finalidade==="Locação"?'<span class="muted" style="font-size:13px">/mês</span>':""}</div>
+        <div class="specs">🛏 ${i.quartos} · 🚿 ${i.banheiros} · 🚗 ${i.vagas} · 📐 ${i.area} m² · ${esc(i.finalidade)}</div>
+        <details class="more"><summary>Ver detalhes</summary>
+          <div class="kv"><span>Bairro</span><span>${esc(i.bairro)}</span></div>
+          <div class="kv"><span>Tipo</span><span>${esc(i.tipo)}</span></div>
+          <div class="kv"><span>Leads interessados</span><span>${db.leads.filter(l=>l.imovelId===i.id).length}</span></div>
+          <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+            <button class="mini" onclick="mudarStatusImovel('${i.id}')">Mudar status</button>
+            <button class="mini green" onclick="novoLead('${i.id}')">+ Lead neste imóvel</button>
+          </div>
+        </details>
+      </div>
+    </div>`).join("")}</div>`
+  :`<div class="empty">Nenhum imóvel neste filtro.</div>`}`;
+}
+function mudarStatusImovel(id){
+  const i = imovel(id);
+  const opcoes = ["Disponível","Reservado","Vendido","Alugado"].filter(s=>s!==i.status);
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button>
+    <h2>${esc(i.codigo)} — ${esc(i.titulo)}</h2>
+    <p class="muted" style="margin:6px 0 14px">Status atual: ${pill(i.status)}</p>
+    <div class="list">${opcoes.map(s=>`<button class="btn ghost" style="justify-content:center"
+      onclick="definirStatusImovel('${id}','${s}')">${s}</button>`).join("")}</div>`);
+}
+function definirStatusImovel(id, status){
+  imovel(id).status = status; save(); fecharSheet(); render();
+  toast("Imóvel marcado como " + status + ".");
+}
+function formImovel(){
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button><h2>Novo imóvel</h2>
+  <form onsubmit="salvarImovel(event)">
+    <label>Título</label><input name="titulo" required placeholder="Ex.: Apartamento 3 dorm. — Centro">
+    <div class="formgrid">
+      <div><label>Bairro</label><input name="bairro" required></div>
+      <div><label>Finalidade</label><select name="finalidade"><option>Venda</option><option>Locação</option></select></div>
+      <div><label>Preço (R$)</label><input name="preco" type="number" min="1" required></div>
+      <div><label>Tipo</label><select name="tipo"><option>Apartamento</option><option>Casa</option><option>Sobrado</option><option>Studio</option><option>Terreno</option><option>Comercial</option></select></div>
+      <div><label>Quartos</label><input name="quartos" type="number" min="0" value="3"></div>
+      <div><label>Banheiros</label><input name="banheiros" type="number" min="0" value="2"></div>
+      <div><label>Vagas</label><input name="vagas" type="number" min="0" value="1"></div>
+      <div><label>Área (m²)</label><input name="area" type="number" min="1" value="80"></div>
+    </div>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:18px">Cadastrar imóvel</button>
+  </form>`);
+}
+function salvarImovel(ev){
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const cores = [["#2e6fb7","#7fb2e0"],["#2e9e6b","#8fd0ae"],["#e08a2e","#f2c184"],["#5b4dbd","#a79ae0"],["#c2185b","#ef8fb8"]];
+  db.imoveis.unshift({
+    id: uid("i"), codigo: (f.get("finalidade")==="Locação"?"LO-":"IM-") + Math.floor(1000+Math.random()*9000),
+    titulo: f.get("titulo"), bairro: f.get("bairro"), preco: +f.get("preco"), tipo: f.get("tipo"),
+    quartos:+f.get("quartos"), banheiros:+f.get("banheiros"), vagas:+f.get("vagas"), area:+f.get("area"),
+    status:"Disponível", finalidade:f.get("finalidade"),
+    cor: cores[db.imoveis.length % cores.length], emoji: f.get("tipo")==="Casa"||f.get("tipo")==="Sobrado" ? "🏡" : "🏢",
+  });
+  save(); fecharSheet(); render(); toast("Imóvel cadastrado.");
+}
+
+/* ================= LEADS / FUNIL ================= */
+function leadCard(l){
+  const c = corretor(l.corretorId), i = imovel(l.imovelId);
+  const parado = semRetorno(l);
+  const idx = ETAPAS.indexOf(l.etapa);
+  return `<div class="lead ${parado?"stale":""}">
+    <div class="row">${avatar(c)}<div class="grow">
+      <div class="name">${esc(l.nome)}</div>
+      <div class="muted">${esc(i.codigo)} · ${esc(l.origem)}</div>
+    </div>${parado?'<span class="pill amber">sem retorno</span>':""}</div>
+    <div class="muted" style="margin-top:8px">Corretor: <b>${esc(c.nome)}</b><br>
+      Entrou em ${fmtData(l.entrada)}${l.ultimoContato?` · último contato ${fmtData(l.ultimoContato)}`:" · sem contato ainda"}</div>
+    <div class="acts">
+      <button class="mini wa" onclick="whatsLead('${l.id}')">💬 WhatsApp</button>
+      ${idx<ETAPAS.length-1?`<button class="mini green" onclick="avancarLead('${l.id}')">Avançar → ${ETAPAS[idx+1]}</button>`:""}
+      <button class="mini" onclick="detalheLead('${l.id}')">Detalhes</button>
+    </div>
+  </div>`;
+}
+function telaLeads(){
+  const filtros = ["Todos","Sem retorno",...db.corretores.map(c=>c.nome)];
+  let lista = db.leads;
+  if(filtroLead==="Sem retorno") lista = lista.filter(semRetorno);
+  else if(filtroLead!=="Todos") lista = lista.filter(l=>corretor(l.corretorId).nome===filtroLead);
+  const proximo = db.corretores[db.rodizio % db.corretores.length];
+  return `
+  <div class="topbar"><div class="grow"><h1>Leads e funil</h1>
+    <p class="muted">Próximo lead do rodízio: <b>${esc(proximo.nome)}</b></p></div>
+    <button class="btn navy" onclick="simularPortal()">📩 Simular lead de portal</button>
+    <button class="btn" onclick="novoLead()">+ Novo lead</button></div>
+  <div class="chips">${filtros.map(f=>`<button class="chip ${filtroLead===f?"active":""}"
+    onclick="filtroLead='${f.replace(/'/g,"\\'")}';render()">${f}${f==="Sem retorno"?" ("+db.leads.filter(semRetorno).length+")":""}</button>`).join("")}</div>
+  <div class="funnel">${ETAPAS.map(e=>{
+    const col = lista.filter(l=>l.etapa===e);
+    return `<div class="col"><h3>${e}<span class="count">${col.length}</span></h3>
+      ${col.map(leadCard).join("") || '<p class="muted" style="padding:4px">Nenhum lead aqui.</p>'}</div>`;
+  }).join("")}</div>
+  <p class="muted" style="margin-top:14px">Lead com borda amarela está sem retorno há 3 dias ou mais (ou entrou e ninguém falou com ele). O gestor cobra o corretor daqui mesmo.</p>`;
+}
+function avancarLead(id){
+  const l = db.leads.find(x=>x.id===id);
+  const idx = ETAPAS.indexOf(l.etapa);
+  if(idx >= ETAPAS.length-1) return;
+  const nova = ETAPAS[idx+1];
+  if(nova==="Fechado"){ fecharVenda(id); return; }
+  l.etapa = nova; l.ultimoContato = dISO(0); save(); render();
+  toast(l.nome.split(" ")[0] + " avançou para " + nova + ".");
+}
+function detalheLead(id){
+  const l = db.leads.find(x=>x.id===id), c = corretor(l.corretorId), i = imovel(l.imovelId);
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button>
+    <div class="row">${avatar(c)}<div><h2>${esc(l.nome)}</h2>
+    <p class="muted">${esc(l.origem)} · entrou em ${fmtData(l.entrada)}</p></div></div>
+    <div style="margin-top:14px">
+      <div class="kv"><span>Imóvel de interesse</span><span><b>${esc(i.codigo)}</b> — ${esc(i.titulo)}</span></div>
+      <div class="kv"><span>Preço</span><span class="money">${brl(i.preco)}${i.finalidade==="Locação"?"/mês":""}</span></div>
+      <div class="kv"><span>Corretor (rodízio)</span><span>${esc(c.nome)}</span></div>
+      <div class="kv"><span>Etapa</span><span>${esc(l.etapa)}</span></div>
+      <div class="kv"><span>Último contato</span><span>${l.ultimoContato?fmtData(l.ultimoContato):"nenhum ainda"}</span></div>
+    </div>
+    <label>Observações</label>
+    <textarea id="obsLead" rows="3">${esc(l.obs||"")}</textarea>
+    <div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn wa" onclick="whatsLead('${l.id}')">💬 WhatsApp</button>
+      <button class="btn ghost" onclick="registrarContato('${l.id}')">Registrar contato hoje</button>
+      <button class="btn navy" onclick="salvarObsLead('${l.id}')">Salvar</button>
+    </div>
+    <details class="more"><summary>Trocar corretor</summary>
+      <div class="list" style="margin-top:10px">${db.corretores.filter(x=>x.id!==l.corretorId).map(x=>
+        `<button class="btn ghost" style="justify-content:flex-start" onclick="trocarCorretor('${l.id}','${x.id}')">Passar para ${esc(x.nome)}</button>`).join("")}
+      </div></details>`);
+}
+function salvarObsLead(id){
+  db.leads.find(x=>x.id===id).obs = $("#obsLead").value; save(); fecharSheet(); render(); toast("Observações salvas.");
+}
+function registrarContato(id){
+  const l = db.leads.find(x=>x.id===id);
+  l.ultimoContato = dISO(0);
+  if(l.etapa==="Novo") l.etapa = "Contato";
+  save(); fecharSheet(); render(); toast("Contato registrado. Lead saiu da lista de sem retorno.");
+}
+function trocarCorretor(id, corretorId){
+  db.leads.find(x=>x.id===id).corretorId = corretorId; save(); fecharSheet(); render();
+  toast("Lead passado para " + corretor(corretorId).nome + ".");
+}
+function whatsLead(id){
+  const l = db.leads.find(x=>x.id===id), c = corretor(l.corretorId), i = imovel(l.imovelId);
+  const primeiro = l.nome.split(" ")[0];
+  const texto = l.etapa==="Novo"
+    ? `Olá, ${primeiro}! Sou ${c.nome.split(" ")[0]}, da ${db.agencia}. Vi seu interesse no imóvel ${i.codigo} (${i.titulo}) por ${brl(i.preco)}. Posso te passar mais detalhes e agendar uma visita?`
+    : `Olá, ${primeiro}! Sou ${c.nome.split(" ")[0]}, da ${db.agencia}. Passando para saber se você conseguiu pensar sobre o imóvel ${i.codigo}. Quer que eu agende uma visita ou tire alguma dúvida?`;
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button>
+    <h2>Cobrança organizada pelo WhatsApp</h2>
+    <p class="muted" style="margin-top:6px">Mensagem pronta para <b>${esc(l.nome)}</b>. Você confere e envia um a um, com um toque — sem disparo em lote.</p>
+    <div class="msgbox">${esc(texto)}</div>
+    <a class="btn wa" style="width:100%;justify-content:center" target="_blank" rel="noopener"
+       href="${waLink(l.fone, texto)}" onclick="marcarContatoWa('${l.id}')">Abrir no WhatsApp e enviar</a>
+    <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px"
+      onclick="copiarTexto(this)" data-texto="${esc(texto)}">Copiar mensagem</button>`);
+}
+function marcarContatoWa(id){
+  const l = db.leads.find(x=>x.id===id);
+  l.ultimoContato = dISO(0);
+  if(l.etapa==="Novo") l.etapa = "Contato";
+  save(); setTimeout(()=>{ fecharSheet(); render(); }, 400);
+}
+function copiarTexto(btn){
+  navigator.clipboard && navigator.clipboard.writeText(btn.dataset.texto);
+  toast("Mensagem copiada.");
+}
+function novoLead(imovelId){
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button><h2>Novo lead</h2>
+  <p class="muted" style="margin-top:6px">Entra no funil e vai para o próximo corretor do rodízio: <b>${esc(db.corretores[db.rodizio % db.corretores.length].nome)}</b>.</p>
+  <form onsubmit="salvarLead(event)">
+    <label>Nome</label><input name="nome" required>
+    <label>WhatsApp (com DDD)</label><input name="fone" required placeholder="11 99999-9999" inputmode="tel">
+    <label>Origem</label><select name="origem">
+      <option>ZAP Imóveis</option><option>Viva Real</option><option>OLX</option>
+      <option>Instagram</option><option>Indicação</option><option>Site da imobiliária</option><option>Porta da loja</option></select>
+    <label>Imóvel de interesse</label><select name="imovelId">
+      ${db.imoveis.map(i=>`<option value="${i.id}" ${i.id===imovelId?"selected":""}>${esc(i.codigo)} — ${esc(i.titulo)}</option>`).join("")}</select>
+    <label>Observações</label><textarea name="obs" rows="2"></textarea>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:18px">Adicionar ao funil</button>
+  </form>`);
+}
+function salvarLead(ev){
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const c = db.corretores[db.rodizio % db.corretores.length];
+  db.rodizio++;
+  db.leads.unshift({
+    id: uid("l"), nome: f.get("nome"),
+    fone: "55" + String(f.get("fone")).replace(/\D/g,"").replace(/^55/,""),
+    origem: f.get("origem"), imovelId: f.get("imovelId"), corretorId: c.id,
+    etapa: "Novo", entrada: dISO(0), ultimoContato: null, obs: f.get("obs") || "",
+  });
+  save(); fecharSheet(); tela = "leads"; filtroLead = "Todos"; render();
+  toast("Lead criado e entregue para " + c.nome + " (rodízio).");
+}
+/* entrada simulada por e-mail de portal */
+function simularPortal(){
+  const novo = PORTAL_NOVOS[db.portalPool % PORTAL_NOVOS.length];
+  const i = imovel(novo.imovelId);
+  const c = db.corretores[db.rodizio % db.corretores.length];
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button>
+    <h2>📩 E-mail de lead do portal</h2>
+    <p class="muted" style="margin-top:6px">Demonstração de como a entrada funciona: o portal manda o lead por e-mail, o sistema lê nome, telefone e imóvel, cria o lead no funil e entrega pelo rodízio.</p>
+    <div class="emailbox">
+      <div class="kv"><span>De</span><span>leads@${novo.portal.toLowerCase().replace(/[^a-z]/g,"")}.com.br</span></div>
+      <div class="kv"><span>Assunto</span><span>Novo interessado — ${esc(i.codigo)}</span></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
+      <b>${esc(novo.nome)}</b> demonstrou interesse no imóvel <b>${esc(i.codigo)} — ${esc(i.titulo)}</b> (${brl(i.preco)}).<br>
+      <i>“${esc(novo.msg)}”</i>
+    </div>
+    <div class="kv"><span>Lead criado para</span><span><b>${esc(novo.nome)}</b></span></div>
+    <div class="kv"><span>Entregue pelo rodízio para</span><span><b>${esc(c.nome)}</b></span></div>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:16px"
+      onclick="confirmarPortal()">Receber lead e entregar no rodízio</button>
+    <p class="muted" style="margin-top:12px">Sem integração oficial com o portal: na implantação, os e-mails de lead são direcionados para o sistema. O corretor recebe o lead pronto, sem ninguém copiar de e-mail para planilha.</p>`);
+}
+function confirmarPortal(){
+  const novo = PORTAL_NOVOS[db.portalPool % PORTAL_NOVOS.length];
+  db.portalPool++;
+  const c = db.corretores[db.rodizio % db.corretores.length];
+  db.rodizio++;
+  db.leads.unshift({
+    id: uid("l"), nome: novo.nome, fone: novo.fone, origem: novo.portal,
+    imovelId: novo.imovelId, corretorId: c.id, etapa: "Novo",
+    entrada: dISO(0), ultimoContato: null, obs: "Mensagem do portal: “" + novo.msg + "”",
+  });
+  save(); fecharSheet(); tela = "leads"; filtroLead = "Todos"; render();
+  toast("Lead do " + novo.portal + " entregue para " + c.nome + ".");
+}
+function fecharVenda(id){
+  const l = db.leads.find(x=>x.id===id), i = imovel(l.imovelId), c = corretor(l.corretorId);
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button><h2>Fechar venda 🎉</h2>
+  <p class="muted" style="margin-top:6px">${esc(l.nome)} · ${esc(i.codigo)} — ${esc(i.titulo)}<br>Corretor: ${esc(c.nome)}</p>
+  <form onsubmit="confirmarVenda(event,'${id}')">
+    <label>Valor fechado (R$)</label><input name="valor" type="number" min="1" value="${i.preco}" required>
+    <div class="formgrid">
+      <div><label>Comissão total (%)</label><input name="comissaoPct" type="number" step="0.5" min="0" value="6"></div>
+      <div><label>Parte do corretor (%)</label><input name="corretorPct" type="number" step="5" min="0" max="100" value="40"></div>
+    </div>
+    <p class="muted" style="margin-top:12px">Ao confirmar: lead vai para <b>Fechado</b>, imóvel vira <b>Vendido</b>, a comissão entra em Comissões e o valor a receber entra no Financeiro.</p>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:16px">Confirmar venda</button>
+  </form>`);
+}
+function confirmarVenda(ev, id){
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const l = db.leads.find(x=>x.id===id), i = imovel(l.imovelId);
+  const valor = +f.get("valor"), pct = +f.get("comissaoPct"), cpct = +f.get("corretorPct");
+  l.etapa = "Fechado"; l.ultimoContato = dISO(0);
+  i.status = "Vendido";
+  db.vendas.unshift({id:uid("v"), imovelId:i.id, cliente:l.nome, corretorId:l.corretorId,
+    valor, comissaoPct:pct, corretorPct:cpct, data:dISO(0), status:"A receber"});
+  db.contas.unshift({id:uid("f"), tipo:"Receber", descricao:"Comissão venda " + i.codigo + " — " + l.nome,
+    valor: Math.round(valor*pct/100), vencimento:dISO(15), status:"Aberto", categoria:"Comissões"});
+  save(); fecharSheet(); render();
+  toast("Venda fechada! Comissão de " + brl(valor*pct/100) + " registrada.");
+}
+
+/* ================= COMISSÕES ================= */
+const comissaoTotal = v => v.valor * v.comissaoPct / 100;
+const comissaoCorretor = v => comissaoTotal(v) * v.corretorPct / 100;
+const comissaoImobiliaria = v => comissaoTotal(v) - comissaoCorretor(v);
+function telaComissoes(){
+  const totalVendas = db.vendas.reduce((s,v)=>s+v.valor,0);
+  const totalComissao = db.vendas.reduce((s,v)=>s+comissaoTotal(v),0);
+  const totalImob = db.vendas.reduce((s,v)=>s+comissaoImobiliaria(v),0);
+  return `
+  <div class="topbar"><div class="grow"><h1>Comissões</h1>
+    <p class="muted">Cada venda fechada no funil cai aqui, com a parte do corretor e a da imobiliária.</p></div></div>
+  <div class="grid kpis kpis3">
+    <div class="card kpi"><div class="lbl">Vendas fechadas</div><div class="val money">${brl(totalVendas)}</div>
+      <div class="sub">${db.vendas.length} venda(s)</div></div>
+    <div class="card kpi"><div class="lbl">Comissão total</div><div class="val money">${brl(totalComissao)}</div>
+      <div class="sub">${brl(db.vendas.filter(v=>v.status==="A receber").reduce((s,v)=>s+comissaoTotal(v),0))} ainda a receber</div></div>
+    <div class="card kpi"><div class="lbl">Parte da imobiliária</div><div class="val money">${brl(totalImob)}</div>
+      <div class="sub">o restante é dos corretores</div></div>
+  </div>
+  <div class="section"><h2>Por corretor</h2><div class="list">
+    ${db.corretores.map(c=>{
+      const vs = db.vendas.filter(v=>v.corretorId===c.id);
+      return `<div class="item"><div class="row">${avatar(c)}
+        <div class="grow"><div class="title">${esc(c.nome)}</div>
+        <div class="muted">${vs.length} venda(s) · ${db.leads.filter(l=>l.corretorId===c.id&&l.etapa!=="Fechado").length} lead(s) ativo(s)</div></div>
+        <div style="text-align:right"><b class="money">${brl(vs.reduce((s,v)=>s+comissaoCorretor(v),0))}</b>
+        <div class="muted">de comissão</div></div></div></div>`;
+    }).join("")}
+  </div></div>
+  <div class="section"><h2>Vendas</h2>
+  ${db.vendas.length?`<table><thead><tr><th>Imóvel / cliente</th><th>Corretor</th><th class="r">Valor</th>
+    <th class="r">Comissão</th><th class="r">Corretor</th><th class="r">Imobiliária</th><th>Status</th></tr></thead>
+    <tbody>${db.vendas.map(v=>`<tr>
+      <td><b>${esc(imovel(v.imovelId).codigo)}</b> · ${esc(v.cliente)}<div class="muted">${fmtData(v.data)}</div></td>
+      <td>${esc(corretor(v.corretorId).nome)}</td>
+      <td class="r money">${brl(v.valor)}</td>
+      <td class="r money">${brl(comissaoTotal(v))}<div class="muted">${v.comissaoPct}%</div></td>
+      <td class="r money">${brl(comissaoCorretor(v))}<div class="muted">${v.corretorPct}%</div></td>
+      <td class="r money">${brl(comissaoImobiliaria(v))}</td>
+      <td>${pill(v.status)}${v.status==="A receber"?`<div style="margin-top:6px">
+        <button class="mini green" onclick="receberComissao('${v.id}')">Marcar recebida</button></div>`:""}</td>
+    </tr>`).join("")}</tbody></table>`
+  :`<div class="empty">Nenhuma venda fechada ainda. Feche um lead no funil para ver a comissão aqui.</div>`}
+  </div>`;
+}
+function receberComissao(id){
+  db.vendas.find(v=>v.id===id).status = "Recebida"; save(); render(); toast("Comissão marcada como recebida.");
+}
+
+/* ================= FINANCEIRO ================= */
+function telaFinanceiro(){
+  const abertas = db.contas.filter(c=>c.status==="Aberto");
+  const receber = abertas.filter(c=>c.tipo==="Receber").reduce((s,c)=>s+c.valor,0);
+  const pagar = abertas.filter(c=>c.tipo==="Pagar").reduce((s,c)=>s+c.valor,0);
+  const ordenadas = [...db.contas].sort((a,b)=>a.vencimento.localeCompare(b.vencimento));
+  const linha = c => {
+    const vencida = c.status==="Aberto" && diasDesde(c.vencimento) > 0;
+    return `<div class="item"><div class="row">
+      <div class="avatar" style="background:${c.tipo==="Receber"?"var(--green)":"#c0392b"}">${c.tipo==="Receber"?"↓":"↑"}</div>
+      <div class="grow"><div class="title">${esc(c.descricao)}</div>
+        <div class="muted">${esc(c.categoria)} · vence ${fmtData(c.vencimento)}${vencida?' · <b style="color:var(--red)">vencida</b>':""}</div></div>
+      <div style="text-align:right"><b class="money" style="color:${c.tipo==="Receber"?"#11733a":"var(--red)"}">
+        ${c.tipo==="Receber"?"+":"−"} ${brl2(c.valor)}</b>
+        <div>${pill(c.status)}</div></div>
+      ${c.status==="Aberto"?`<button class="mini green" onclick="baixarConta('${c.id}')">Baixar</button>`:""}
+    </div></div>`;
+  };
+  return `
+  <div class="topbar"><div class="grow"><h1>Financeiro</h1>
+    <p class="muted">Contas a pagar e a receber da imobiliária.</p></div>
+    <button class="btn" onclick="formConta()">+ Nova conta</button></div>
+  <div class="grid kpis kpis3">
+    <div class="card kpi"><div class="lbl">A receber</div><div class="val money" style="color:#11733a">${brl(receber)}</div>
+      <div class="sub">${abertas.filter(c=>c.tipo==="Receber").length} título(s) aberto(s)</div></div>
+    <div class="card kpi"><div class="lbl">A pagar</div><div class="val money" style="color:var(--red)">${brl(pagar)}</div>
+      <div class="sub">${abertas.filter(c=>c.tipo==="Pagar").length} título(s) aberto(s)</div></div>
+    <div class="card kpi"><div class="lbl">Saldo previsto</div><div class="val money">${brl(receber-pagar)}</div>
+      <div class="sub">receber menos pagar</div></div>
+  </div>
+  <div class="section"><h2>Lançamentos</h2><div class="list">${ordenadas.map(linha).join("")}</div></div>`;
+}
+function baixarConta(id){
+  const c = db.contas.find(x=>x.id===id);
+  c.status = "Pago"; save(); render();
+  toast(c.tipo==="Receber" ? "Recebimento registrado." : "Pagamento registrado.");
+}
+function formConta(){
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button><h2>Nova conta</h2>
+  <form onsubmit="salvarConta(event)">
+    <label>Tipo</label><select name="tipo"><option>Receber</option><option>Pagar</option></select>
+    <label>Descrição</label><input name="descricao" required>
+    <div class="formgrid">
+      <div><label>Valor (R$)</label><input name="valor" type="number" step="0.01" min="0.01" required></div>
+      <div><label>Vencimento</label><input name="vencimento" type="date" value="${dISO(7)}" required></div>
+    </div>
+    <label>Categoria</label><select name="categoria">
+      <option>Comissões</option><option>Locação</option><option>Estrutura</option>
+      <option>Marketing</option><option>Pessoal</option><option>Outros</option></select>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:18px">Lançar</button>
+  </form>`);
+}
+function salvarConta(ev){
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  db.contas.unshift({id:uid("f"), tipo:f.get("tipo"), descricao:f.get("descricao"),
+    valor:+f.get("valor"), vencimento:f.get("vencimento"), status:"Aberto", categoria:f.get("categoria")});
+  save(); fecharSheet(); render(); toast("Conta lançada.");
+}
+
+/* ================= LOCAÇÃO ================= */
+const repasse = k => k.aluguel * (1 - k.taxaAdmPct/100);
+function telaLocacao(){
+  const totalAlugueis = db.contratos.reduce((s,k)=>s+k.aluguel,0);
+  const totalTaxas = db.contratos.reduce((s,k)=>s+k.aluguel*k.taxaAdmPct/100,0);
+  const pendentes = db.contratos.filter(k=>k.repasseStatus!=="Repasse feito");
+  return `
+  <div class="topbar"><div class="grow"><h1>Locação</h1>
+    <p class="muted">Contratos, aluguel vencendo e repasse ao proprietário.</p></div>
+    <button class="btn" onclick="formContrato()">+ Novo contrato</button></div>
+  <div class="grid kpis kpis3">
+    <div class="card kpi"><div class="lbl">Contratos ativos</div><div class="val">${db.contratos.length}</div>
+      <div class="sub">${brl(totalAlugueis)}/mês em aluguéis</div></div>
+    <div class="card kpi"><div class="lbl">Taxa de administração</div><div class="val money">${brl(totalTaxas)}<span class="muted" style="font-size:13px">/mês</span></div>
+      <div class="sub">receita recorrente da imobiliária</div></div>
+    <div class="card kpi ${pendentes.length?"alert":""}"><div class="lbl">Repasses pendentes</div><div class="val">${pendentes.length}</div>
+      <div class="sub">${brl(pendentes.reduce((s,k)=>s+repasse(k),0))} para repassar</div></div>
+  </div>
+  <div class="section"><h2>Contratos</h2><div class="list">
+  ${db.contratos.map(k=>{
+    const i = imovel(k.imovelId);
+    return `<div class="item">
+      <div class="row"><div class="grow">
+        <div class="title">${esc(i.codigo)} — ${esc(i.titulo)}</div>
+        <div class="muted">Inquilino: ${esc(k.inquilino)} · Proprietário: ${esc(k.proprietario)}</div>
+      </div>${pill(k.status)}</div>
+      <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:16px">
+        <div><div class="muted">Aluguel</div><b class="money">${brl2(k.aluguel)}</b></div>
+        <div><div class="muted">Vence</div><b>${fmtData(k.proximoVencimento)}</b></div>
+        <div><div class="muted">Taxa adm. (${k.taxaAdmPct}%)</div><b class="money">${brl2(k.aluguel*k.taxaAdmPct/100)}</b></div>
+        <div><div class="muted">Repasse ao proprietário</div><b class="money">${brl2(repasse(k))}</b></div>
+        <div><div class="muted">Repasse</div>${pill(k.repasseStatus)}</div>
+      </div>
+      <div class="acts" style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap">
+        ${k.fone?`<button class="mini wa" onclick="whatsAluguel('${k.id}')">💬 Cobrar pelo WhatsApp</button>`:""}
+        ${k.status!=="Em dia"?`<button class="mini green" onclick="receberAluguel('${k.id}')">Registrar aluguel recebido</button>`:""}
+        ${k.repasseStatus!=="Repasse feito"?`<button class="mini" onclick="fazerRepasse('${k.id}')">Registrar repasse de ${brl(repasse(k))}</button>`:""}
+      </div>
+    </div>`;
+  }).join("")}
+  </div></div>`;
+}
+function whatsAluguel(id){
+  const k = db.contratos.find(x=>x.id===id), i = imovel(k.imovelId);
+  const primeiro = k.inquilino.split(" ")[0];
+  const texto = k.status==="Atrasado"
+    ? `Olá, ${primeiro}! Aqui é da ${db.agencia}. O aluguel do imóvel ${i.codigo}, de ${brl2(k.aluguel)}, venceu em ${fmtData(k.proximoVencimento)}. Consegue regularizar hoje? Se já pagou, desconsidere — e me avise, por favor.`
+    : `Olá, ${primeiro}! Aqui é da ${db.agencia}. Passando para lembrar que o aluguel do imóvel ${i.codigo}, de ${brl2(k.aluguel)}, vence em ${fmtData(k.proximoVencimento)}. Qualquer dúvida, estou à disposição.`;
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button>
+    <h2>Cobrança organizada pelo WhatsApp</h2>
+    <p class="muted" style="margin-top:6px">Mensagem pronta para <b>${esc(k.inquilino)}</b>. Você confere e envia um a um, com um toque — sem disparo em lote.</p>
+    <div class="msgbox">${esc(texto)}</div>
+    <a class="btn wa" style="width:100%;justify-content:center" target="_blank" rel="noopener"
+       href="${waLink(k.fone, texto)}">Abrir no WhatsApp e enviar</a>
+    <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px"
+      onclick="copiarTexto(this)" data-texto="${esc(texto)}">Copiar mensagem</button>`);
+}
+function receberAluguel(id){
+  const k = db.contratos.find(x=>x.id===id);
+  k.status = "Em dia";
+  const d = new Date(k.proximoVencimento+"T00:00:00"); d.setMonth(d.getMonth()+1);
+  k.proximoVencimento = d.toISOString().slice(0,10);
+  db.contas.unshift({id:uid("f"), tipo:"Receber",
+    descricao:"Taxa adm. locação " + imovel(k.imovelId).codigo + " — " + k.inquilino,
+    valor: Math.round(k.aluguel*k.taxaAdmPct)/100, vencimento:dISO(0), status:"Pago", categoria:"Locação"});
+  save(); render();
+  toast("Aluguel recebido. Agora é só registrar o repasse de " + brl(repasse(k)) + " ao proprietário.");
+}
+function fazerRepasse(id){
+  const k = db.contratos.find(x=>x.id===id);
+  k.repasseStatus = "Repasse feito";
+  db.contas.unshift({id:uid("f"), tipo:"Pagar",
+    descricao:"Repasse locação " + imovel(k.imovelId).codigo + " — " + k.proprietario,
+    valor: Math.round(repasse(k)*100)/100, vencimento:dISO(0), status:"Pago", categoria:"Locação"});
+  save(); render();
+  toast("Repasse de " + brl2(repasse(k)) + " registrado e lançado no Financeiro.");
+}
+function formContrato(){
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button><h2>Novo contrato de locação</h2>
+  <form onsubmit="salvarContrato(event)">
+    <label>Imóvel</label><select name="imovelId">
+      ${db.imoveis.map(i=>`<option value="${i.id}">${esc(i.codigo)} — ${esc(i.titulo)}</option>`).join("")}</select>
+    <div class="formgrid">
+      <div><label>Inquilino</label><input name="inquilino" required></div>
+      <div><label>WhatsApp do inquilino</label><input name="fone" placeholder="11 99999-9999" inputmode="tel"></div>
+      <div><label>Proprietário</label><input name="proprietario" required></div>
+      <div><label>Aluguel mensal (R$)</label><input name="aluguel" type="number" step="0.01" min="1" required></div>
+      <div><label>Taxa de administração (%)</label><input name="taxaAdmPct" type="number" step="0.5" min="0" value="10"></div>
+      <div><label>Próximo vencimento</label><input name="vencimento" type="date" value="${dISO(10)}" required></div>
+    </div>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:18px">Cadastrar contrato</button>
+  </form>`);
+}
+function salvarContrato(ev){
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const venc = f.get("vencimento");
+  db.contratos.unshift({
+    id: uid("k"), imovelId: f.get("imovelId"), inquilino: f.get("inquilino"),
+    fone: f.get("fone") ? "55" + String(f.get("fone")).replace(/\D/g,"").replace(/^55/,"") : "",
+    proprietario: f.get("proprietario"), aluguel: +f.get("aluguel"),
+    taxaAdmPct: +f.get("taxaAdmPct"), vencimentoDia: +venc.slice(8,10),
+    proximoVencimento: venc,
+    status: diasDesde(venc) > 0 ? "Atrasado" : (diasDesde(venc) >= -5 ? "A vencer" : "Em dia"),
+    repasseStatus: "Aguardando aluguel",
+  });
+  imovel(f.get("imovelId")).status = "Alugado";
+  save(); fecharSheet(); render(); toast("Contrato cadastrado.");
+}
+
+/* ================= render ================= */
+function render(){
+  $("#sidenav").innerHTML = navHTML();
+  $("#bottomnav").innerHTML = bottomHTML();
+  $("#sideAgency").textContent = db.agencia + " · " + db.cidade;
+  $("#main").innerHTML = {
+    painel: telaPainel, imoveis: telaImoveis, leads: telaLeads,
+    comissoes: telaComissoes, financeiro: telaFinanceiro, locacao: telaLocacao,
+  }[tela]();
+}
+save();
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+</script>
+</body>
+</html>
