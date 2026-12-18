@@ -194,6 +194,40 @@ td.r,th.r{text-align:right}
 .ofx-actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
 .ofx-actions .btn{flex:1;justify-content:center;padding:13px;min-width:150px}
 .ofx-actions .btn:disabled{opacity:.45;cursor:default}
+/* ---------- relatório do período (tela = documento; PDF = impressão limpa) ---------- */
+.rep-actions{display:flex;gap:10px;flex-wrap:wrap}
+.rep-datas{display:flex;gap:12px;flex-wrap:wrap;margin:-4px 0 14px}
+.rep-datas label{margin:0 0 5px}
+.rep-datas input{width:auto;max-width:100%}
+.rep-sec{margin-top:22px}
+.rep-sec>h2{margin-bottom:4px}
+.rep-sec .rep-sub{margin-bottom:12px}
+.rep-list{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 16px}
+.rep-row{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rep-row:last-child{border-bottom:0}
+.rep-row .rep-main{flex:1;min-width:min(220px,100%)}
+.rep-row .rep-main b{overflow-wrap:anywhere}
+.rep-row .rep-val{font-weight:800;white-space:nowrap;text-align:right;margin-left:auto}
+.rep-total{display:flex;justify-content:space-between;gap:12px;padding:12px 0 10px;font-weight:800;flex-wrap:wrap;border-top:2px solid var(--line)}
+.rep-total>*{min-width:0;overflow-wrap:anywhere}
+.rep-total .money{white-space:normal;text-align:right}
+.rep-bar{height:8px;background:#e3eaf3;border-radius:99px;overflow:hidden;margin-top:6px}
+.rep-bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.print-only{display:none}
+@media print{
+  body{background:#fff}
+  .sidebar,.bottomnav,.demo-banner,.no-print,.toast,.overlay{display:none!important}
+  .app{display:block}
+  .main{padding:0;max-width:none}
+  .card,.rep-list,.item{box-shadow:none;border:1px solid #d5dde8}
+  .rep-sec,.kpi{break-inside:avoid}
+  .grid.kpis.kpis3{grid-template-columns:repeat(3,1fr)}
+  .grid.kpis3 .kpi:last-child{grid-column:auto}
+  .kpi .val{font-size:19px}
+  .print-only{display:block;margin-bottom:16px;border-bottom:3px solid var(--navy);padding-bottom:10px}
+  .print-only h1{color:var(--navy)}
+  @page{margin:14mm}
+}
 @media(max-width:760px){.conc-grid{grid-template-columns:minmax(0,1fr)}.conc-blue-btns .btn.blue{width:100%}}
 
 @media(max-width:900px){
@@ -331,6 +365,7 @@ let showBancos = false, showConferidos = false;
 let ofxPreview = null, ofxError = "", ofxBancoId = null, lancOrigem = "extrato";
 let filtroImovel = "Todos";
 let filtroLead = "Todos";
+let relPeriodo = "30d", relDe = dISO(-29), relAte = dISO(0);
 const save = () => localStorage.setItem(KEY, JSON.stringify(db));
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -362,6 +397,7 @@ $("#resetBtn").addEventListener("click", () => {
 const TELAS = [
   ["painel","🏠","Painel"], ["imoveis","🔑","Imóveis"], ["leads","🎯","Leads"],
   ["comissoes","💰","Comissões"], ["financeiro","🧾","Financeiro"], ["conciliacao","✓","Conciliação"], ["locacao","📄","Locação"],
+  ["relatorio","📊","Relatório"],
 ];
 function navHTML(){
   const alertas = db.leads.filter(semRetorno).length;
@@ -1305,6 +1341,9 @@ function telaConciliacao(){
       </select>
       <small class="muted" style="flex:1;min-width:200px">Arquivo do banco lido aqui no aparelho, sem sair dele.</small>
     </div>
+    <div style="margin-top:14px">
+      <button class="btn small ghost" onclick="irPara('relatorio')">📊 Conferiu? Tirar relatório do período (PDF / Excel)</button>
+    </div>
   </div>
   ${ofxError?`<div class="ofx-error" role="alert">
     <b>Não consegui ler esse arquivo.</b> ${esc(ofxError)}<br>
@@ -1714,6 +1753,294 @@ function confirmOfxImport(){
 }
 
 
+/* ================= RELATÓRIO DO PERÍODO =================
+   Depois de lançar, baixar e conferir: entrou / saiu / sobrou, quem deve,
+   para onde foi, vendas e comissões, locação/repasse e conciliação conferida.
+   Uma fonte só (relatorioDados) alimenta a tela, a impressão (PDF) e o
+   Excel (CSV), para os três nunca desencontrarem. Entrou/saiu contam só
+   conta baixada, pela data da baixa; quem deve / a pagar são foto de hoje. */
+function relIntervalo(){
+  const isoLocal = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  if(relPeriodo === "tudo") return {inicio:null, fim:null, rotulo:"Todo o período (desde o início)"};
+  if(relPeriodo === "mes"){
+    const ini = isoLocal(new Date(HOJE.getFullYear(), HOJE.getMonth(), 1));
+    return {inicio:ini, fim:dISO(0), rotulo:"Este mês (" + fmtData(ini) + " a " + fmtData(dISO(0)) + ")"};
+  }
+  if(relPeriodo === "mespassado"){
+    const ini = isoLocal(new Date(HOJE.getFullYear(), HOJE.getMonth()-1, 1));
+    const fim = isoLocal(new Date(HOJE.getFullYear(), HOJE.getMonth(), 0));
+    return {inicio:ini, fim:fim, rotulo:"Mês passado (" + fmtData(ini) + " a " + fmtData(fim) + ")"};
+  }
+  if(relPeriodo === "custom"){
+    let de = relDe || dISO(-29), ate = relAte || dISO(0);
+    if(de > ate){ const t = de; de = ate; ate = t; }
+    return {inicio:de, fim:ate, rotulo:fmtData(de) + " a " + fmtData(ate)};
+  }
+  return {inicio:dISO(-29), fim:dISO(0),
+    rotulo:"Últimos 30 dias (" + fmtData(dISO(-29)) + " a " + fmtData(dISO(0)) + ")"};
+}
+function relatorioDados(){
+  const iv = relIntervalo();
+  const dentro = iso => !!iso && (!iv.inicio || (iso >= iv.inicio && iso <= iv.fim));
+  const soma = arr => arr.reduce((s,c)=>s+c.valor,0);
+  const baixadas = db.contas.filter(c=>c.status==="Pago" && dentro(dataConta(c)))
+    .sort((a,b)=>dataConta(a).localeCompare(dataConta(b)));
+  const entradas = baixadas.filter(c=>c.tipo==="Receber");
+  const saidas = baixadas.filter(c=>c.tipo==="Pagar");
+  const entrou = soma(entradas), saiu = soma(saidas);
+  const porCategoria = {};
+  saidas.forEach(c=>{ const k = c.categoria || "Outros"; porCategoria[k] = (porCategoria[k]||0) + c.valor; });
+  const categorias = Object.entries(porCategoria)
+    .map(([nome,valor])=>({nome, valor, pct: saiu ? valor/saiu*100 : 0}))
+    .sort((a,b)=>b.valor-a.valor);
+  const quemDeve = db.contas.filter(c=>c.tipo==="Receber" && c.status==="Aberto")
+    .sort((a,b)=>a.vencimento.localeCompare(b.vencimento));
+  const aPagar = db.contas.filter(c=>c.tipo==="Pagar" && c.status==="Aberto")
+    .sort((a,b)=>a.vencimento.localeCompare(b.vencimento));
+  const vendas = db.vendas.filter(v=>dentro(v.data)).sort((a,b)=>a.data.localeCompare(b.data));
+  const porCorretor = db.corretores.map(c=>{
+    const vs = vendas.filter(v=>v.corretorId===c.id);
+    return {corretor:c, vendas:vs.length,
+      valorVendido: vs.reduce((s,v)=>s+v.valor,0),
+      comissaoCorretor: vs.reduce((s,v)=>s+comissaoCorretor(v),0),
+      comissaoImobiliaria: vs.reduce((s,v)=>s+comissaoImobiliaria(v),0)};
+  }).filter(x=>x.vendas);
+  const locTaxas = soma(entradas.filter(c=>c.origemTipo==="locacao"));
+  const locRepasses = soma(saidas.filter(c=>c.origemTipo==="locacao"));
+  const extratoPeriodo = db.extrato.filter(e=>dentro(e.date)).sort((a,b)=>a.date.localeCompare(b.date));
+  const conferidos = extratoPeriodo.filter(e=>e.conferido);
+  const pendentesExtrato = extratoPeriodo.filter(e=>!e.conferido);
+  return {iv, baixadas, entradas, saidas, entrou, saiu, sobrou:entrou-saiu, categorias,
+    quemDeve, totalQuemDeve:soma(quemDeve), aPagar, totalAPagar:soma(aPagar),
+    vendas, porCorretor, locTaxas, locRepasses, extratoPeriodo, conferidos, pendentesExtrato};
+}
+function telaRelatorio(){
+  const d = relatorioDados();
+  const periodos = [["30d","Últimos 30 dias"],["mes","Este mês"],["mespassado","Mês passado"],
+                    ["tudo","Tudo"],["custom","Escolher datas"]];
+  const linha = (main, sub, valor, cor) => `<div class="rep-row">
+    <div class="rep-main"><b>${main}</b>${sub?`<div class="muted">${sub}</div>`:""}</div>
+    <div class="rep-val money" ${cor?`style="color:${cor}"`:""}>${valor}</div></div>`;
+  const situacao = c => diasDesde(c.vencimento) > 0
+    ? ' <span class="pill red">vencida</span>' : "";
+  const totalVendido = d.vendas.reduce((s,v)=>s+v.valor,0);
+  const totalComissao = d.vendas.reduce((s,v)=>s+comissaoTotal(v),0);
+  const totalCorretores = d.vendas.reduce((s,v)=>s+comissaoCorretor(v),0);
+  const totalImob = d.vendas.reduce((s,v)=>s+comissaoImobiliaria(v),0);
+  const pctConf = d.extratoPeriodo.length
+    ? Math.round(d.conferidos.length/d.extratoPeriodo.length*100) : 100;
+  return `
+  <div class="print-only">
+    <h1>${esc(db.agencia)} — Relatório do período</h1>
+    <p>${esc(db.cidade)} · ${esc(d.iv.rotulo)}<br>
+    Gerado em ${new Date().toLocaleString("pt-BR")} pelo ImobPro Imobiliária (Tá ConferidoPro).
+    Demonstração com dados de exemplo, salvos neste aparelho.</p>
+  </div>
+  <div class="topbar no-print"><div class="grow"><h1>Relatório do período</h1>
+    <p class="muted">Depois de lançar, baixar e conferir: quanto entrou, quanto saiu, quanto sobrou — e quem ainda deve.</p></div>
+    <div class="rep-actions">
+      <button class="btn navy" onclick="window.print()">🖨 PDF (imprimir)</button>
+      <button class="btn" onclick="exportarRelatorioCSV()">⬇ Excel (CSV)</button>
+    </div></div>
+  <div class="chips no-print">${periodos.map(([id,nome])=>
+    `<button class="chip ${relPeriodo===id?"active":""}" onclick="relPeriodo='${id}';render()">${nome}</button>`).join("")}</div>
+  ${relPeriodo==="custom"?`<div class="rep-datas no-print">
+    <div><label for="relDe">De</label><input type="date" id="relDe" value="${relDe}" onchange="relDe=this.value;render()"></div>
+    <div><label for="relAte">Até</label><input type="date" id="relAte" value="${relAte}" onchange="relAte=this.value;render()"></div>
+  </div>`:""}
+  <p class="muted no-print" style="margin:-4px 0 14px"><b>${esc(d.iv.rotulo)}.</b>
+    PDF abre a impressão limpa deste relatório (escolha “Salvar como PDF”).
+    Excel (CSV) baixa um arquivo que abre no Excel, com as colunas separadas por ponto e vírgula.</p>
+
+  <div class="grid kpis kpis3">
+    <div class="card kpi"><div class="lbl">Entrou</div>
+      <div class="val money" style="color:#11733a">${brl2(d.entrou)}</div>
+      <div class="sub">${d.entradas.length} recebimento(s) baixado(s) no período</div></div>
+    <div class="card kpi"><div class="lbl">Saiu</div>
+      <div class="val money" style="color:var(--red)">${brl2(d.saiu)}</div>
+      <div class="sub">${d.saidas.length} pagamento(s) baixado(s) no período</div></div>
+    <div class="card kpi"><div class="lbl">Sobrou (entrou − saiu)</div>
+      <div class="val money" style="color:${d.sobrou>=0?"#11733a":"var(--red)"}">${brl2(d.sobrou)}</div>
+      <div class="sub">só conta baixada, pela data da baixa</div></div>
+  </div>
+
+  <div class="rep-sec"><h2>Quem deve</h2>
+    <p class="muted rep-sub">Contas a receber em aberto hoje, da mais antiga para a mais nova — é quem ainda deve para a imobiliária (independe do período escolhido).</p>
+    <div class="rep-list">
+    ${d.quemDeve.length ? d.quemDeve.map(c=>linha(esc(c.descricao)+situacao(c),
+        esc(c.categoria) + " · vence " + fmtData(c.vencimento), brl2(c.valor), "#11733a")).join("")
+      : `<div class="rep-row"><div class="rep-main">Ninguém devendo: nenhuma conta a receber em aberto. ✓</div></div>`}
+    <div class="rep-total"><span>Total a receber</span><span class="money">${brl2(d.totalQuemDeve)}</span></div>
+    </div></div>
+
+  <div class="rep-sec"><h2>O que temos a pagar</h2>
+    <p class="muted rep-sub">Contas a pagar em aberto hoje.</p>
+    <div class="rep-list">
+    ${d.aPagar.length ? d.aPagar.map(c=>linha(esc(c.descricao)+situacao(c),
+        esc(c.categoria) + " · vence " + fmtData(c.vencimento), brl2(c.valor), "var(--red)")).join("")
+      : `<div class="rep-row"><div class="rep-main">Nada a pagar em aberto. ✓</div></div>`}
+    <div class="rep-total"><span>Total a pagar</span><span class="money">${brl2(d.totalAPagar)}</span></div>
+    </div></div>
+
+  <div class="rep-sec"><h2>Para onde foi o dinheiro</h2>
+    <p class="muted rep-sub">Saídas baixadas no período, agrupadas por categoria.</p>
+    <div class="rep-list">
+    ${d.categorias.length ? d.categorias.map(cat=>`<div class="rep-row">
+        <div class="rep-main"><b>${esc(cat.nome)}</b>
+          <div class="rep-bar"><i style="width:${Math.max(2,Math.round(cat.pct))}%"></i></div></div>
+        <div class="rep-val money">${brl2(cat.valor)}<div class="muted" style="font-weight:400">${cat.pct.toLocaleString("pt-BR",{maximumFractionDigits:1})}% das saídas</div></div>
+      </div>`).join("")
+      : `<div class="rep-row"><div class="rep-main">Nenhuma saída baixada neste período.</div></div>`}
+    <div class="rep-total"><span>Total que saiu</span><span class="money">${brl2(d.saiu)}</span></div>
+    </div></div>
+
+  <div class="rep-sec"><h2>Movimento do período</h2>
+    <p class="muted rep-sub">Toda conta baixada no período, na ordem da data da baixa.</p>
+    <div class="rep-list">
+    ${d.baixadas.length ? d.baixadas.map(c=>linha(esc(c.descricao),
+        fmtData(dataConta(c)) + " · " + esc(c.categoria) + " · " + (c.tipo==="Receber"?"entrada":"saída"),
+        (c.tipo==="Receber"?"+":"−") + brl2(c.valor),
+        c.tipo==="Receber"?"#11733a":"var(--red)")).join("")
+      : `<div class="rep-row"><div class="rep-main">Nenhuma conta baixada neste período. Baixe no Financeiro ou confira na Conciliação para o movimento aparecer aqui.</div></div>`}
+    <div class="rep-total"><span>Entrou ${brl2(d.entrou)} · Saiu ${brl2(d.saiu)}</span>
+      <span class="money" style="color:${d.sobrou>=0?"#11733a":"var(--red)"}">Sobrou ${brl2(d.sobrou)}</span></div>
+    </div></div>
+
+  <div class="rep-sec"><h2>Vendas e comissões</h2>
+    <p class="muted rep-sub">Vendas fechadas no período, com a parte do corretor e a da imobiliária.</p>
+    <div class="rep-list">
+    ${d.vendas.length ? d.vendas.map(v=>linha(
+        esc(imovel(v.imovelId).codigo) + " · " + esc(v.cliente) + " " + pill(v.status),
+        fmtData(v.data) + " · corretor " + esc(corretor(v.corretorId).nome) +
+        " · venda " + brl2(v.valor) + " · comissão " + v.comissaoPct + "% = " + brl2(comissaoTotal(v)) +
+        " · corretor (" + v.corretorPct + "%) " + brl2(comissaoCorretor(v)) +
+        " · imobiliária " + brl2(comissaoImobiliaria(v)),
+        brl2(comissaoTotal(v)))).join("")
+      : `<div class="rep-row"><div class="rep-main">Nenhuma venda fechada neste período.</div></div>`}
+    ${d.porCorretor.map(x=>linha("Por corretor: " + esc(x.corretor.nome),
+        x.vendas + " venda(s) · vendido " + brl2(x.valorVendido) +
+        " · parte da imobiliária " + brl2(x.comissaoImobiliaria),
+        brl2(x.comissaoCorretor))).join("")}
+    <div class="rep-total"><span>Vendido ${brl2(totalVendido)} · comissão ${brl2(totalComissao)}</span>
+      <span class="money">Corretores ${brl2(totalCorretores)} · Imobiliária ${brl2(totalImob)}</span></div>
+    </div></div>
+
+  <div class="rep-sec"><h2>Locação e repasses</h2>
+    <p class="muted rep-sub">No período: taxas de administração recebidas e repasses pagos ao proprietário. Abaixo, os contratos de hoje.</p>
+    <div class="rep-list">
+    ${linha("Taxas de administração recebidas no período","lançadas ao registrar o aluguel recebido","+"+brl2(d.locTaxas),"#11733a")}
+    ${linha("Repasses pagos ao proprietário no período","lançados ao registrar o repasse","−"+brl2(d.locRepasses),"var(--red)")}
+    ${db.contratos.length ? db.contratos.map(k=>linha(
+        esc(imovel(k.imovelId).codigo) + " · " + esc(k.inquilino) + " " + pill(k.status) + " " + pill(k.repasseStatus),
+        "Proprietário: " + esc(k.proprietario) + " · aluguel " + brl2(k.aluguel) +
+        " · taxa adm. (" + k.taxaAdmPct + "%) " + brl2(k.aluguel*k.taxaAdmPct/100) +
+        " · repasse " + brl2(repasse(k)) + " · próximo vencimento " + fmtData(k.proximoVencimento),
+        brl2(repasse(k)))).join("")
+      : `<div class="rep-row"><div class="rep-main">Nenhum contrato de locação cadastrado.</div></div>`}
+    <div class="rep-total"><span>Repasses pendentes hoje</span>
+      <span class="money">${brl2(db.contratos.filter(k=>k.repasseStatus!=="Repasse feito").reduce((s,k)=>s+repasse(k),0))}</span></div>
+    </div></div>
+
+  <div class="rep-sec"><h2>Conciliação conferida</h2>
+    <p class="muted rep-sub">Itens do extrato com data no período: <b>${d.conferidos.length} de ${d.extratoPeriodo.length} conferidos (${pctConf}%)</b>${d.pendentesExtrato.length ? " · " + d.pendentesExtrato.length + " ainda a conferir" : ""}.</p>
+    <div class="rep-list">
+    ${d.extratoPeriodo.length ? d.extratoPeriodo.map(e=>{
+        const lc = e.contaId ? db.contas.find(c=>c.id===e.contaId) : null;
+        return linha(esc(e.desc) + (e.conferido
+            ? ' <span class="tag ok">✓ Conferido</span>' : ' <span class="tag pend">A conferir</span>'),
+          fmtData(e.date) + " · " + esc(bancoNomeDe(e)) +
+          (e.conferido ? (lc ? " · conferido com “" + esc(lc.descricao) + "”" : " · conferido avulso, sem lançamento ligado")
+                       : " · esperando conferência na tela Conciliação"),
+          (e.value>=0?"+":"−") + brl2(Math.abs(e.value)),
+          e.value>=0?"#11733a":"var(--red)");
+      }).join("")
+      : `<div class="rep-row"><div class="rep-main">Nenhum item de extrato neste período. Importe o OFX do banco na tela Conciliação para conferir e ele aparecer aqui.</div></div>`}
+    </div>
+    ${d.pendentesExtrato.length?`<p class="no-print" style="margin-top:12px">
+      <button class="btn small ghost" onclick="irPara('conciliacao')">Ir conferir os ${d.pendentesExtrato.length} pendente(s)</button></p>`:""}
+  </div>`;
+}
+/* Excel (CSV): ponto e vírgula, número com vírgula decimal (dá para somar no
+   Excel), BOM para o acento abrir certo. Nome do botão diz a verdade: é CSV. */
+const csvCampo = v => { const s = String(v ?? ""); return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
+const csvNum = v => Number(v||0).toFixed(2).replace(".",",");
+function exportarRelatorioCSV(){
+  const d = relatorioDados();
+  const L = [];
+  const linha = (...cols) => L.push(cols.map(csvCampo).join(";"));
+  linha("ImobPro Imobiliária — Relatório do período");
+  linha("Imobiliária", db.agencia + " · " + db.cidade);
+  linha("Período", d.iv.rotulo);
+  linha("Gerado em", new Date().toLocaleString("pt-BR"));
+  linha("Observação", "Demonstração com dados de exemplo, salvos neste aparelho. Valores em R$, sem o símbolo, para somar no Excel.");
+  linha("");
+  linha("RESUMO DO PERÍODO");
+  linha("Entrou (recebido/baixado)", csvNum(d.entrou));
+  linha("Saiu (pago/baixado)", csvNum(d.saiu));
+  linha("Sobrou (entrou - saiu)", csvNum(d.sobrou));
+  linha("");
+  linha("QUEM DEVE (contas a receber em aberto hoje)");
+  linha("Vencimento","Descrição","Categoria","Situação","Valor");
+  d.quemDeve.forEach(c=>linha(fmtData(c.vencimento), c.descricao, c.categoria,
+    diasDesde(c.vencimento)>0 ? "Vencida" : "A vencer", csvNum(c.valor)));
+  linha("","","","Total a receber", csvNum(d.totalQuemDeve));
+  linha("");
+  linha("O QUE TEMOS A PAGAR (em aberto hoje)");
+  linha("Vencimento","Descrição","Categoria","Situação","Valor");
+  d.aPagar.forEach(c=>linha(fmtData(c.vencimento), c.descricao, c.categoria,
+    diasDesde(c.vencimento)>0 ? "Vencida" : "A vencer", csvNum(c.valor)));
+  linha("","","","Total a pagar", csvNum(d.totalAPagar));
+  linha("");
+  linha("PARA ONDE FOI O DINHEIRO (saídas do período por categoria)");
+  linha("Categoria","Valor","% das saídas");
+  d.categorias.forEach(cat=>linha(cat.nome, csvNum(cat.valor), csvNum(cat.pct)));
+  linha("Total que saiu", csvNum(d.saiu), d.saiu ? csvNum(100) : csvNum(0));
+  linha("");
+  linha("MOVIMENTO DO PERÍODO (contas baixadas)");
+  linha("Data da baixa","Descrição","Categoria","Tipo","Valor");
+  d.baixadas.forEach(c=>linha(fmtData(dataConta(c)), c.descricao, c.categoria,
+    c.tipo==="Receber" ? "Entrada" : "Saída",
+    csvNum(c.tipo==="Receber" ? c.valor : -c.valor)));
+  linha("");
+  linha("VENDAS E COMISSÕES DO PERÍODO");
+  linha("Data","Imóvel","Cliente","Corretor","Valor da venda","Comissão %","Comissão total",
+        "Parte do corretor","Parte da imobiliária","Status da comissão");
+  d.vendas.forEach(v=>linha(fmtData(v.data), imovel(v.imovelId).codigo, v.cliente,
+    corretor(v.corretorId).nome, csvNum(v.valor), csvNum(v.comissaoPct),
+    csvNum(comissaoTotal(v)), csvNum(comissaoCorretor(v)),
+    csvNum(comissaoImobiliaria(v)), v.status));
+  linha("POR CORRETOR NO PERÍODO");
+  linha("Corretor","Vendas","Valor vendido","Comissão do corretor","Parte da imobiliária");
+  d.porCorretor.forEach(x=>linha(x.corretor.nome, x.vendas, csvNum(x.valorVendido),
+    csvNum(x.comissaoCorretor), csvNum(x.comissaoImobiliaria)));
+  linha("");
+  linha("LOCAÇÃO E REPASSES");
+  linha("Taxas de administração recebidas no período", csvNum(d.locTaxas));
+  linha("Repasses pagos ao proprietário no período", csvNum(d.locRepasses));
+  linha("Imóvel","Inquilino","Proprietário","Aluguel","Taxa adm. %","Taxa adm. R$",
+        "Repasse ao proprietário","Status do aluguel","Status do repasse","Próximo vencimento");
+  db.contratos.forEach(k=>linha(imovel(k.imovelId).codigo, k.inquilino, k.proprietario,
+    csvNum(k.aluguel), csvNum(k.taxaAdmPct), csvNum(k.aluguel*k.taxaAdmPct/100),
+    csvNum(repasse(k)), k.status, k.repasseStatus, fmtData(k.proximoVencimento)));
+  linha("");
+  linha("CONCILIAÇÃO (extrato com data no período)");
+  linha("Conferidos", d.conferidos.length + " de " + d.extratoPeriodo.length);
+  linha("Data","Item do extrato","Banco","Valor","Situação","Lançamento ligado");
+  d.extratoPeriodo.forEach(e=>{
+    const lc = e.contaId ? db.contas.find(c=>c.id===e.contaId) : null;
+    linha(fmtData(e.date), e.desc, bancoNomeDe(e), csvNum(e.value),
+      e.conferido ? "Conferido" : "A conferir", lc ? lc.descricao : "");
+  });
+  const conteudo = "\uFEFFsep=;\r\n" + L.join("\r\n") + "\r\n";
+  const nome = "relatorio-imobpro-" + (d.iv.inicio || "inicio") + "_" + (d.iv.fim || dISO(0)) + ".csv";
+  const url = URL.createObjectURL(new Blob([conteudo], {type:"text/csv;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  toast("Relatório baixado em Excel (CSV): " + nome);
+}
+
 /* ================= render ================= */
 function render(){
   $("#sidenav").innerHTML = navHTML();
@@ -1722,6 +2049,7 @@ function render(){
   $("#main").innerHTML = {
     painel: telaPainel, imoveis: telaImoveis, leads: telaLeads,
     comissoes: telaComissoes, financeiro: telaFinanceiro, conciliacao: telaConciliacao, locacao: telaLocacao,
+    relatorio: telaRelatorio,
   }[tela]();
   if(ofxPreview) refreshOfxSummary();
   $("#main").insertAdjacentHTML("afterbegin", `<div class="demo-banner" role="note"><span><b>Demonstração</b> com dados de exemplo, só neste aparelho e sem login. No plano pago: login da equipe, dados na nuvem e backup automático.</span><a class="demo-banner-btn" href="https://wa.me/5511952316451?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20ImobPro%20Imobili%C3%A1ria%20e%20quero%20assinar%20o%20plano%20pago." target="_blank" rel="noopener">Assinar no WhatsApp</a></div>`);

@@ -38,6 +38,15 @@ Preço de referência do produto: **R$ 149/mês até 3 usuários · R$ 249/mês 
   direto: mostra a origem e leva à tela certa.
 - **Locação** — contratos, aluguel vencendo/atrasado, taxa de administração,
   repasse ao proprietário e registro de aluguel recebido/repasse (lança no Financeiro).
+- **Relatório** — relatório do período (últimos 30 dias, este mês, mês
+  passado, tudo ou datas escolhidas): entrou / saiu / sobrou, quem deve
+  (a receber em aberto), o que temos a pagar, para onde foi o dinheiro
+  (saídas por categoria), movimento do período, vendas e comissões
+  (corretor e imobiliária, com resumo por corretor), locação/repasses e
+  conciliação conferida. Exporta em **PDF** (impressão limpa do relatório,
+  "Salvar como PDF") e **Excel (CSV)** — arquivo CSV com ponto e vírgula e
+  número com vírgula decimal, que abre e soma no Excel. Atalho também no
+  cartão da Conciliação ("Conferiu? Tirar relatório do período").
 
 ## Regras do modelo
 
@@ -76,6 +85,12 @@ Preço de referência do produto: **R$ 149/mês até 3 usuários · R$ 249/mês 
   Dados antigos salvos no aparelho são migrados: ganham banco/extrato vazios
   e a data da baixa das contas já pagas (vale o vencimento, melhor registro
   disponível).
+- **Relatório (2026-12-18)**: entrou/saiu contam só conta **baixada**, pela
+  data da baixa dentro do período; quem deve / a pagar e os contratos são a
+  foto de hoje (rotulado na tela), para não fingir que título em aberto é do
+  período. Tela, PDF e Excel (CSV) saem da mesma conta
+  (`relatorioDados`), então não desencontram. O botão diz "Excel (CSV)"
+  porque o arquivo é CSV — não prometer .xlsx.
 - Dados ficam só no aparelho (localStorage). "Restaurar demonstração" (rodapé
   do menu no PC) volta aos dados de exemplo.
 
