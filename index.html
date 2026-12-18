@@ -84,6 +84,10 @@ details.more summary::-webkit-details-marker{display:none}
 .empty{text-align:center;color:var(--muted);padding:34px 16px;background:#fff;border-radius:var(--radius)}
 .section{margin-top:22px}
 .section>h2{margin-bottom:12px}
+/* aviso permanente da demonstração */
+.demo-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:14px;padding:11px 14px;margin-bottom:16px;font-size:13.5px;line-height:1.45}
+.demo-banner span{flex:1;min-width:220px}
+.demo-banner-btn{flex:none;background:#15803d;color:#fff!important;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:10px;text-decoration:none;white-space:nowrap}
 .alertbar{display:flex;gap:12px;align-items:center;background:var(--amberbg);border:1px solid #f0dcb2;border-radius:14px;padding:14px 16px;margin-bottom:14px}
 .alertbar.red{background:var(--redbg);border-color:#f3c6c0}
 
@@ -866,6 +870,7 @@ function render(){
     painel: telaPainel, imoveis: telaImoveis, leads: telaLeads,
     comissoes: telaComissoes, financeiro: telaFinanceiro, locacao: telaLocacao,
   }[tela]();
+  $("#main").insertAdjacentHTML("afterbegin", `<div class="demo-banner" role="note"><span><b>Demonstração</b> com dados de exemplo, só neste aparelho e sem login. No plano pago: login da equipe, dados na nuvem e backup automático.</span><a class="demo-banner-btn" href="https://wa.me/5511952316451?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20ImobPro%20Imobili%C3%A1ria%20e%20quero%20assinar%20o%20plano%20pago." target="_blank" rel="noopener">Assinar no WhatsApp</a></div>`);
 }
 save();
 render();
