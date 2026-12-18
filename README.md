@@ -46,6 +46,16 @@ Preço de referência do produto: **R$ 149/mês até 3 usuários · R$ 249/mês 
 - **Cobrança organizada pelo WhatsApp**: mensagem pronta (lead ou inquilino),
   conferida e enviada **um a um** pelo botão. Nunca chamar de "automação" —
   disparo em lote é proibido pelo WhatsApp e pode banir o número do cliente.
+- **Editar/excluir (regra de 2026-12-18)**: todo registro cadastrado pela
+  pessoa tem ✏️ Editar e 🗑 Excluir no próprio cartão/linha — imóveis, leads
+  do funil, corretores (em Comissões → Por corretor), contas manuais do
+  Financeiro e contratos de locação. A exclusão pede confirmação explicando
+  o efeito: imóvel com contrato/venda não exclui (lead interessado sai junto,
+  avisado); lead fechado e contrato podem sair sem apagar venda, comissão,
+  taxa/repasse já lançados (histórico financeiro fica); corretor com lead ou
+  venda não exclui. Registro **automático** (venda/comissão em Comissões,
+  comissão/taxa/repasse no Financeiro) não se edita nem exclui direto: mostra
+  a origem e leva à tela certa (funil/imóvel, Comissões ou Locação).
 - Dados ficam só no aparelho (localStorage). "Restaurar demonstração" (rodapé
   do menu no PC) volta aos dados de exemplo.
 
