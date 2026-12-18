@@ -28,10 +28,12 @@ Preço de referência do produto: **R$ 149/mês até 3 usuários · R$ 249/mês 
   de um lado, **Lançamentos do sistema** (contas baixadas) do outro, cartões
   compactos de uma linha, botão só **Conferido** com par sugerido por valor e
   data da baixa, Editar/Excluir dos dois lados, par conferido sai dos
-  pendentes (histórico em "Ver conferidos", com desfazer), botão azul
-  **Lançamento Bancário** (lançamento único: item do extrato ou manual
-  a pagar/receber, com baixa opcional) e, abaixo, botão azul
-  **Cadastro de bancos** (contas com saldo informado, editar/excluir).
+  pendentes (histórico em "Ver conferidos", com desfazer). No topo da tela,
+  dois painéis abertos o tempo todo, título em negrito: **Lançamento
+  Bancário** (lançamento único: item do extrato ou manual a pagar/receber,
+  com baixa opcional) e **Cadastro de bancos** (contas com saldo informado,
+  editar/excluir). Salvar limpa o formulário e o painel continua aberto;
+  Editar item do extrato ou banco preenche o painel aberto.
   Importação de extrato **OFX** lida no aparelho, com prévia e
   anti-duplicidade. Item do extrato sem par tem "+ Criar lançamento e
   conferir". Lançamento automático (comissão/taxa/repasse) não se edita
