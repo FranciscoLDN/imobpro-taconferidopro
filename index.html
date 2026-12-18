@@ -139,6 +139,63 @@ td.r,th.r{text-align:right}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .full{grid-column:1/-1}
 
+
+/* ---------- conciliação bancária (padrão Caixa v2) ---------- */
+.btn.blue{background:#1a56db;color:#fff;justify-content:center}
+.btn.blue:hover{background:#1748b5}
+.mini.danger{background:var(--redbg);color:var(--red)}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.tag.pend{background:var(--amberbg);color:var(--amber)}
+.tag.sem{background:#edf1f6;color:var(--muted)}
+.tag.ok{background:var(--green2);color:#11733a}
+.tag.ofx{background:var(--bluebg);color:var(--blue)}
+.tag.dup{background:var(--amberbg);color:var(--amber)}
+.progress{height:10px;background:#e3eaf3;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.progress i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.conc-blue-btns{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:15px}
+.conc-blue-btns .btn.blue{min-width:min(280px,100%);padding:13px 20px;font-size:15.5px;border-radius:12px}
+.conc-panel{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;background:#fbfdff}
+.conc-panel h3{font-size:16px;margin-bottom:12px}
+.bank-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.bank-card{background:#fff;border:1px solid var(--line);border-top:4px solid #1a56db;border-radius:13px;padding:14px;box-shadow:var(--shadow);text-align:left;width:100%}
+.bank-card small{color:var(--muted);text-transform:uppercase;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.bank-card .saldo{font-size:21px;font-weight:800;margin:4px 0 2px}
+.bank-card .meta{color:var(--muted);font-size:13px}
+.conc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:6px}
+.conc-col{min-width:0}
+.conc-col h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--navy);margin:14px 0 10px}
+.compact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow);margin-bottom:9px}
+.compact.pend{border-color:#f0dcb2;background:#fffdf5}
+.compact-line{display:flex;align-items:baseline;gap:9px;min-width:0;flex-wrap:wrap}
+.compact-line .v{font-weight:800;font-size:15.5px;white-space:nowrap}
+.compact-line .d{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.compact-line .desc{flex:1;min-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.compact-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.compact-detail{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+.compact-detail.open{display:block}
+.link-btn{color:var(--blue);font-weight:700;font-size:13px;padding:6px 4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+.seg button{padding:12px 8px;border-radius:11px;border:1.5px solid var(--line);font-weight:700;font-size:14px;color:var(--muted)}
+.seg button.on{border-color:#1a56db;background:var(--bluebg);color:var(--navy)}
+.conc-check{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;margin-top:14px}
+.conc-check input{width:20px;height:20px;accent-color:var(--green)}
+.ofx-row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ofx-row-actions select{width:auto;max-width:100%;padding:10px 11px}
+.ofx-error{background:var(--redbg);border:1px solid #f3c6c0;color:#7c1d12;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14.5px;line-height:1.55}
+.ofx-preview{margin-top:14px;border:1px solid #bfe8cd}
+.ofx-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:420px;overflow:auto;padding-right:2px}
+.ofx-row{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fbfdff;cursor:pointer;min-width:0;margin:0}
+.ofx-row.dup{opacity:.65;background:var(--amberbg)}
+.ofx-row input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:var(--green)}
+.ofx-row .ofx-main{flex:1;min-width:0}
+.ofx-row .ofx-main b{display:block;font-size:14.5px;overflow-wrap:anywhere}
+.ofx-row .ofx-main small{color:var(--muted);font-size:12.5px;font-weight:400}
+.ofx-row .ofx-val{flex:0 0 auto;font-size:15px;white-space:nowrap}
+.ofx-actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.ofx-actions .btn{flex:1;justify-content:center;padding:13px;min-width:150px}
+.ofx-actions .btn:disabled{opacity:.45;cursor:default}
+@media(max-width:760px){.conc-grid{grid-template-columns:minmax(0,1fr)}.conc-blue-btns .btn.blue{width:100%}}
+
 @media(max-width:900px){
   .kpis{grid-template-columns:repeat(2,1fr)}
   .kpis3 .kpi:last-child{grid-column:span 2}
@@ -153,7 +210,7 @@ td.r,th.r{text-align:right}
   .formgrid{grid-template-columns:1fr}
   .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
     z-index:40;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
-  .bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:700;color:var(--muted);padding:5px 0;border-radius:10px;position:relative}
+  .bottomnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:9px;letter-spacing:-.2px;font-weight:700;color:var(--muted);padding:5px 0;border-radius:10px;position:relative}
   .bottomnav button .ico{font-size:20px}
   .bottomnav button.active{color:var(--navy);background:var(--green2)}
   .bottomnav .badge{position:absolute;top:0;right:calc(50% - 22px);background:var(--red);color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:0 6px}
@@ -177,6 +234,7 @@ td.r,th.r{text-align:right}
 <nav class="bottomnav" id="bottomnav"></nav>
 <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
+<input type="file" id="ofxFile" accept=".ofx,application/x-ofx" hidden aria-label="Arquivo de extrato OFX">
 
 <script>
 "use strict";
@@ -221,18 +279,26 @@ function seed(){
       {id:"v2", imovelId:"i3", cliente:"Beatriz Nogueira", corretorId:"c1", valor:382000, comissaoPct:6, corretorPct:40, data:dISO(-3), status:"A receber"},
     ],
     contas: [
-      {id:"f1", tipo:"Receber", descricao:"Comissão venda CA-0418 (parcela 1/2)", valor:21150, vencimento:dISO(-10), status:"Pago", origemTipo:"comissao", categoria:"Comissões"},
+      {id:"f1", tipo:"Receber", descricao:"Comissão venda CA-0418 (parcela 1/2)", valor:21150, vencimento:dISO(-10), status:"Pago", dataBaixa:dISO(-9), origemTipo:"comissao", categoria:"Comissões"},
       {id:"f2", tipo:"Receber", descricao:"Comissão venda AP-2210", valor:22920, vencimento:dISO(9), status:"Aberto", origemTipo:"comissao", categoria:"Comissões"},
       {id:"f3", tipo:"Receber", descricao:"Taxas de administração de locação", valor:1840, vencimento:dISO(4), status:"Aberto", origemTipo:"locacao", categoria:"Locação"},
       {id:"f4", tipo:"Pagar", descricao:"Aluguel do escritório", valor:3800, vencimento:dISO(6), status:"Aberto", origemTipo:"manual", categoria:"Estrutura"},
       {id:"f5", tipo:"Pagar", descricao:"Anúncios nos portais (ZAP/Viva Real)", valor:1290, vencimento:dISO(2), status:"Aberto", origemTipo:"manual", categoria:"Marketing"},
       {id:"f6", tipo:"Pagar", descricao:"Repasse comissões — Mariana Costa", valor:8460, vencimento:dISO(5), status:"Aberto", origemTipo:"comissao", categoria:"Comissões"},
-      {id:"f7", tipo:"Pagar", descricao:"Internet e telefones", valor:420, vencimento:dISO(-4), status:"Pago", origemTipo:"manual", categoria:"Estrutura"},
+      {id:"f7", tipo:"Pagar", descricao:"Internet e telefones", valor:420, vencimento:dISO(-4), status:"Pago", dataBaixa:dISO(-4), origemTipo:"manual", categoria:"Estrutura"},
     ],
     contratos: [
       {id:"k1", imovelId:"i7", inquilino:"Lucas Pereira", fone:"5511998123411", proprietario:"Sra. Helena Duarte", aluguel:2200, taxaAdmPct:10, vencimentoDia:10, proximoVencimento:dISO(2), status:"A vencer", repasseStatus:"Aguardando aluguel"},
       {id:"k2", imovelId:"i8", inquilino:"Família Oliveira", fone:"5511998123412", proprietario:"Sr. Marcos Antunes", aluguel:3100, taxaAdmPct:10, vencimentoDia:5, proximoVencimento:dISO(-3), status:"Atrasado", repasseStatus:"Aguardando aluguel"},
       {id:"k3", imovelId:"i3", inquilino:"—", fone:"", proprietario:"Sr. Paulo Ribeiro", aluguel:1950, taxaAdmPct:10, vencimentoDia:15, proximoVencimento:dISO(12), status:"Em dia", repasseStatus:"Repasse feito"},
+    ],
+    bancos: [
+      {id:"b1", nome:"Banco Exemplo", agencia:"0001", conta:"12345-6", saldo:18450, ativo:true},
+    ],
+    extrato: [
+      {id:"e1", desc:"CRÉDITO COMISSÃO CA-0418", value:21150, date:dISO(-9), contaId:"f1", conferido:true, origem:"exemplo", bancoId:"b1", bancoNome:"Banco Exemplo"},
+      {id:"e2", desc:"DÉBITO INTERNET E TELEFONES", value:-420, date:dISO(-4), contaId:null, conferido:false, origem:"exemplo", bancoId:"b1", bancoNome:"Banco Exemplo"},
+      {id:"e3", desc:"TARIFA BANCÁRIA", value:-49.90, date:dISO(-2), contaId:null, conferido:false, origem:"exemplo", bancoId:"b1", bancoNome:"Banco Exemplo"},
     ],
     portalPool: 0,
   };
@@ -254,7 +320,15 @@ catch(e){ db = seed(); }
   c.origemTipo = /^(Comissão venda|Repasse comissões)/.test(c.descricao) ? "comissao"
     : /^(Taxa adm\.|Taxas de administração|Repasse locação)/.test(c.descricao) ? "locacao" : "manual";
 }});
+/* conciliação: aparelho com dados antigos ganha bancos/extrato e data da baixa */
+if(!Array.isArray(db.bancos) || !db.bancos.length)
+  db.bancos = [{id:"b1", nome:"Banco Exemplo", agencia:"0001", conta:"12345-6", saldo:0, ativo:true}];
+if(!Array.isArray(db.extrato)) db.extrato = [];
+db.extrato.forEach(e=>{ if(!e.bancoId){ e.bancoId = db.bancos[0].id; e.bancoNome = e.bancoNome || db.bancos[0].nome; } });
+(db.contas||[]).forEach(c=>{ if(c.status==="Pago" && !c.dataBaixa) c.dataBaixa = c.vencimento; });
 let tela = "painel";
+let showBancos = false, showConferidos = false;
+let ofxPreview = null, ofxError = "", ofxBancoId = null, lancOrigem = "extrato";
 let filtroImovel = "Todos";
 let filtroLead = "Todos";
 const save = () => localStorage.setItem(KEY, JSON.stringify(db));
@@ -277,6 +351,7 @@ function toast(msg){
 function abrirSheet(html){ $("#sheet").innerHTML = html; $("#overlay").classList.add("open"); }
 function fecharSheet(){ $("#overlay").classList.remove("open"); }
 $("#overlay").addEventListener("click", e => { if(e.target.id==="overlay") fecharSheet(); });
+$("#ofxFile").addEventListener("change", e => { handleOfxFile(e.target.files[0]); e.target.value=""; });
 $("#resetBtn").addEventListener("click", () => {
   if(confirm("Restaurar os dados de demonstração? Suas alterações neste aparelho serão apagadas.")){
     db = seed(); save(); render(); toast("Demonstração restaurada.");
@@ -286,7 +361,7 @@ $("#resetBtn").addEventListener("click", () => {
 /* ================= navegação ================= */
 const TELAS = [
   ["painel","🏠","Painel"], ["imoveis","🔑","Imóveis"], ["leads","🎯","Leads"],
-  ["comissoes","💰","Comissões"], ["financeiro","🧾","Financeiro"], ["locacao","📄","Locação"],
+  ["comissoes","💰","Comissões"], ["financeiro","🧾","Financeiro"], ["conciliacao","✓","Conciliação"], ["locacao","📄","Locação"],
 ];
 function navHTML(){
   const alertas = db.leads.filter(semRetorno).length;
@@ -848,7 +923,7 @@ function telaFinanceiro(){
     return `<div class="item"><div class="row">
       <div class="avatar" style="background:${c.tipo==="Receber"?"var(--green)":"#c0392b"}">${c.tipo==="Receber"?"↓":"↑"}</div>
       <div class="grow"><div class="title">${esc(c.descricao)}</div>
-        <div class="muted">${esc(c.categoria)} · vence ${fmtData(c.vencimento)}${vencida?' · <b style="color:var(--red)">vencida</b>':""}</div>
+        <div class="muted">${esc(c.categoria)} · vence ${fmtData(c.vencimento)}${vencida?' · <b style="color:var(--red)">vencida</b>':""}${c.status==="Pago"&&c.dataBaixa?" · baixada em "+fmtData(c.dataBaixa):""}</div>
         ${automatica?`<div class="origem">${origemTxt} — não se edita direto aqui.</div>`:""}</div>
       <div style="text-align:right"><b class="money" style="color:${c.tipo==="Receber"?"#11733a":"var(--red)"}">
         ${c.tipo==="Receber"?"+":"−"} ${brl2(c.valor)}</b>
@@ -878,7 +953,7 @@ function telaFinanceiro(){
 }
 function baixarConta(id){
   const c = db.contas.find(x=>x.id===id);
-  c.status = "Pago"; save(); render();
+  c.status = "Pago"; c.dataBaixa = dISO(0); save(); render();
   toast(c.tipo==="Receber" ? "Recebimento registrado." : "Pagamento registrado.");
 }
 function formConta(id){
@@ -911,7 +986,15 @@ function salvarConta(ev, id){
   const dados = {tipo:f.get("tipo"), descricao:f.get("descricao"),
     valor:+f.get("valor"), vencimento:f.get("vencimento"), categoria:f.get("categoria")};
   if(id){
-    Object.assign(db.contas.find(x=>x.id===id), dados, {status:f.get("status")});
+    const c = db.contas.find(x=>x.id===id);
+    const novoStatus = f.get("status");
+    Object.assign(c, dados, {status:novoStatus});
+    if(novoStatus==="Pago" && !c.dataBaixa) c.dataBaixa = dISO(0);
+    if(novoStatus==="Aberto"){
+      delete c.dataBaixa;
+      const ligado = db.extrato.find(e=>e.conferido && e.contaId===id);
+      if(ligado){ ligado.conferido = false; ligado.contaId = null; }
+    }
     save(); fecharSheet(); render(); toast("Conta atualizada.");
     return;
   }
@@ -926,11 +1009,14 @@ function excluirConta(id){
       (c.origemTipo==="comissao"?"Comissões":"Locação") + ".");
     return;
   }
-  const efeito = c.status==="Aberto"
+  const ligado = db.extrato.find(e=>e.conferido && e.contaId===id);
+  const efeito = (c.status==="Aberto"
     ? "Ele sai das contas em aberto e do saldo previsto."
-    : "Ele já está baixado (Pago): excluir apaga esse registro do histórico financeiro.";
+    : "Ele já está baixado (Pago): excluir apaga esse registro do histórico financeiro.") +
+    (ligado ? "\n\nEle está CONFERIDO com a linha do extrato \"" + ligado.desc + "\". A linha do banco não é apagada: volta para conferir na Conciliação." : "");
   if(!confirm("Excluir a conta \"" + c.descricao + "\" de " + brl2(c.valor) + " (" + c.tipo + ")?\n\n" +
       efeito + "\n\nEssa ação não tem desfazer.")) return;
+  if(ligado){ ligado.conferido = false; ligado.contaId = null; }
   db.contas = db.contas.filter(x=>x.id!==id);
   save(); render(); toast("Conta excluída.");
 }
@@ -1001,7 +1087,7 @@ function receberAluguel(id){
   k.proximoVencimento = d.toISOString().slice(0,10);
   db.contas.unshift({id:uid("f"), tipo:"Receber",
     descricao:"Taxa adm. locação " + imovel(k.imovelId).codigo + " — " + k.inquilino,
-    valor: Math.round(k.aluguel*k.taxaAdmPct)/100, vencimento:dISO(0), status:"Pago",
+    valor: Math.round(k.aluguel*k.taxaAdmPct)/100, vencimento:dISO(0), status:"Pago", dataBaixa:dISO(0),
     origemTipo:"locacao", origemId:k.id, categoria:"Locação"});
   save(); render();
   toast("Aluguel recebido. Agora é só registrar o repasse de " + brl(repasse(k)) + " ao proprietário.");
@@ -1011,7 +1097,7 @@ function fazerRepasse(id){
   k.repasseStatus = "Repasse feito";
   db.contas.unshift({id:uid("f"), tipo:"Pagar",
     descricao:"Repasse locação " + imovel(k.imovelId).codigo + " — " + k.proprietario,
-    valor: Math.round(repasse(k)*100)/100, vencimento:dISO(0), status:"Pago",
+    valor: Math.round(repasse(k)*100)/100, vencimento:dISO(0), status:"Pago", dataBaixa:dISO(0),
     origemTipo:"locacao", origemId:k.id, categoria:"Locação"});
   save(); render();
   toast("Repasse de " + brl2(repasse(k)) + " registrado e lançado no Financeiro.");
@@ -1090,6 +1176,544 @@ function excluirContrato(id){
   save(); render(); toast("Contrato excluído.");
 }
 
+/* ================= CONCILIAÇÃO BANCÁRIA =================
+   Padrão aprovado (Caixa v2): extrato de um lado, lançamentos do sistema do
+   outro, cartões compactos de uma linha, botão só "Conferido", Editar/Excluir
+   dos dois lados, lançamento único e cadastro de bancos em caixa azul.
+   Lançamento do sistema = conta baixada (Pago), com a data real da baixa. */
+const valorConta = c => c.tipo==="Receber" ? c.valor : -c.valor;
+const dataConta = c => c.dataBaixa || c.vencimento;
+const bancoNomeDe = e => { const b = db.bancos.find(x=>x.id===e.bancoId); return b ? b.nome : (e.bancoNome || "—"); };
+const parseMoney = v => { const n = parseFloat(String(v||"").replace(/\./g,"").replace(",",".")); return isNaN(n) ? 0 : Math.round(n*100)/100; };
+
+/* Par sugerido: conta baixada com mesmo valor e sentido, ainda não conferida
+   com outra linha; entre as candidatas, a baixa mais perto da data do extrato. */
+function sugestoesConciliacao(pendentes){
+  const usadas = new Set(db.extrato.filter(e=>e.conferido && e.contaId).map(e=>e.contaId));
+  const map = new Map();
+  for(const e of pendentes){
+    const cents = Math.round(Math.abs(e.value)*100);
+    const cands = db.contas.filter(c => c.status==="Pago" && Math.round(c.valor*100)===cents &&
+      (e.value>=0) === (c.tipo==="Receber") && !usadas.has(c.id));
+    if(!cands.length) continue;
+    cands.sort((a,b) => Math.abs(new Date(dataConta(a)) - new Date(e.date)) -
+                        Math.abs(new Date(dataConta(b)) - new Date(e.date)));
+    map.set(e.id, cands[0]); usadas.add(cands[0].id);
+  }
+  return map;
+}
+
+function telaConciliacao(){
+  const total = db.extrato.length, done = db.extrato.filter(e=>e.conferido).length;
+  const pct = total ? Math.round(done/total*100) : 100;
+  const pendentes = db.extrato.filter(e=>!e.conferido).sort((a,b)=>a.date.localeCompare(b.date));
+  const conferidos = db.extrato.filter(e=>e.conferido).sort((a,b)=>b.date.localeCompare(a.date));
+  const sugestoes = sugestoesConciliacao(pendentes);
+  const conferidasIds = new Set(db.extrato.filter(e=>e.conferido && e.contaId).map(e=>e.contaId));
+  const sistema = db.contas.filter(c=>c.status==="Pago" && !conferidasIds.has(c.id))
+    .sort((a,b)=>dataConta(a).localeCompare(dataConta(b)));
+  const sugeridasIds = new Set([...sugestoes.values()].map(c=>c.id));
+  if(!ofxBancoId || !db.bancos.some(b=>b.id===ofxBancoId)) ofxBancoId = db.bancos[0] ? db.bancos[0].id : null;
+  const sinal = v => v>=0 ? "+" : "−";
+  const cor = v => v>=0 ? "#11733a" : "var(--red)";
+
+  const botoesSistema = c => {
+    const automatica = c.origemTipo && c.origemTipo!=="manual";
+    if(automatica){
+      const telaOrigem = c.origemTipo==="comissao" ? "comissoes" : "locacao";
+      return `<button class="mini" onclick="irPara('${telaOrigem}')">Ver origem</button>`;
+    }
+    return `<button class="mini" onclick="formConta('${c.id}')">✏️ Editar</button>
+            <button class="mini red" onclick="excluirConta('${c.id}')">🗑 Excluir</button>`;
+  };
+  const origemSistema = c => c.origemTipo==="comissao" ? "Automático · origem: comissão de venda"
+    : c.origemTipo==="locacao" ? "Automático · origem: locação (taxa/repasse)" : "Manual";
+
+  const cartaoExtrato = e => {
+    const s = sugestoes.get(e.id);
+    return `<div class="compact pend">
+      <div class="compact-line"><span class="v money" style="color:${cor(e.value)}">${sinal(e.value)}${brl2(Math.abs(e.value))}</span>
+        <span class="d">${fmtData(e.date)}</span>
+        <span class="desc" title="${esc(e.desc)}">${esc(e.desc)}</span>
+        ${e.origem==="ofx"?'<span class="tag ofx">OFX</span>':""}
+        <span class="tag ${s?"pend":"sem"}">${s?"A conferir":"Sem lançamento"}</span></div>
+      <div class="compact-actions">
+        <button class="mini green" onclick="conferirExtrato('${e.id}'${s?`,'${s.id}'`:""})">✓ Conferido</button>
+        ${s?"":`<button class="mini" onclick="criarEConferir('${e.id}')">+ Criar lançamento e conferir</button>`}
+        <button class="mini" onclick="formLancamentoBancario('${e.id}')">✏️ Editar</button>
+        <button class="mini red" onclick="excluirExtrato('${e.id}')">🗑 Excluir</button>
+        <button class="link-btn" onclick="document.getElementById('det-ext-${e.id}').classList.toggle('open')">Ver detalhes</button>
+      </div>
+      <div class="compact-detail" id="det-ext-${e.id}">
+        ${s?`Par sugerido: <b>${esc(s.descricao)}</b>, baixada em ${fmtData(dataConta(s))}. Toque em <b>Conferido</b> e o par sai dos pendentes.<br>`
+           :`Sem conta baixada com esse valor. Crie o lançamento a partir do extrato ou confira avulso.<br>`}
+        Banco: ${esc(bancoNomeDe(e))} · Origem: ${e.origem==="ofx"?"importado do OFX do banco":e.origem==="manual"?"lançado na mão":"extrato de exemplo"}.
+      </div>
+    </div>`;
+  };
+  const cartaoSistema = c => {
+    const v = valorConta(c);
+    return `<div class="compact ${sugeridasIds.has(c.id)?"pend":""}">
+      <div class="compact-line"><span class="v money" style="color:${cor(v)}">${sinal(v)}${brl2(c.valor)}</span>
+        <span class="d">${fmtData(dataConta(c))}</span>
+        <span class="desc" title="${esc(c.descricao)}">${esc(c.descricao)}</span>
+        <span class="tag ${sugeridasIds.has(c.id)?"pend":"sem"}">${sugeridasIds.has(c.id)?"A conferir":"Sem extrato"}</span></div>
+      <div class="compact-actions">
+        ${botoesSistema(c)}
+        <button class="link-btn" onclick="document.getElementById('det-sis-${c.id}').classList.toggle('open')">Ver detalhes</button>
+      </div>
+      <div class="compact-detail" id="det-sis-${c.id}">
+        Conta a ${c.tipo==="Receber"?"receber":"pagar"} baixada em ${fmtData(dataConta(c))} ·
+        Categoria: ${esc(c.categoria)} · Vencimento: ${fmtData(c.vencimento)} · ${origemSistema(c)}.
+      </div>
+    </div>`;
+  };
+
+  return `
+  <div class="topbar"><div class="grow"><h1>Conciliação bancária</h1>
+    <p class="muted">Extrato de um lado, lançamentos do sistema do outro. Quando bater, toque em <b>Conferido</b> e o par sai dos pendentes.</p></div></div>
+  <div class="card">
+    <div class="row" style="align-items:baseline;flex-wrap:wrap">
+      <b class="grow" style="font-size:16px">Conferência com o banco</b>
+      <span class="muted">${done} de ${total} conferidos · ${pct}%</span>
+    </div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="conc-blue-btns">
+      <button type="button" class="btn blue" onclick="formLancamentoBancario()">Lançamento Bancário</button>
+      <button type="button" class="btn blue" aria-expanded="${showBancos}" onclick="showBancos=!showBancos;render()">Cadastro de bancos</button>
+    </div>
+    ${showBancos?`<div class="conc-panel" id="painelBancos">
+      <h3>Bancos e contas cadastradas</h3>
+      <div class="bank-grid">
+        ${db.bancos.map(b=>`<div class="bank-card">
+          <small>${esc(b.nome)}${b.ativo?"":" (inativa)"}</small>
+          <div class="saldo money">${brl2(b.saldo||0)}</div>
+          <div class="meta">Ag. ${esc(b.agencia||"—")} · Conta ${esc(b.conta||"—")} · saldo informado</div>
+          <div class="compact-actions">
+            <button class="mini" onclick="formBanco('${b.id}')">✏️ Editar</button>
+            <button class="mini red" onclick="excluirBanco('${b.id}')">🗑 Excluir</button>
+          </div></div>`).join("")}
+        <button type="button" class="bank-card" style="text-align:center;font-weight:700;color:var(--navy);cursor:pointer"
+          onclick="formBanco()">+ Cadastrar banco / conta</button>
+      </div>
+      <p class="muted" style="margin-top:12px">O saldo é o informado na mão — na demonstração ele não anda sozinho quando você confere.</p>
+    </div>`:""}
+    <div class="ofx-row-actions">
+      <button class="btn" onclick="document.getElementById('ofxFile').click()">⤒ Importar extrato OFX</button>
+      <select id="ofxBanco" aria-label="Conta bancária do extrato OFX" onchange="ofxBancoId=this.value">
+        ${db.bancos.map(b=>`<option value="${b.id}" ${sel(ofxBancoId,b.id)}>${esc(b.nome)} · Conta ${esc(b.conta||"—")}</option>`).join("")}
+      </select>
+      <small class="muted" style="flex:1;min-width:200px">Arquivo do banco lido aqui no aparelho, sem sair dele.</small>
+    </div>
+  </div>
+  ${ofxError?`<div class="ofx-error" role="alert">
+    <b>Não consegui ler esse arquivo.</b> ${esc(ofxError)}<br>
+    <small>Exporte o extrato em formato OFX no app/site do banco (geralmente em Extrato → Exportar → OFX) e tente de novo. PDF e CSV não entram nesta importação.</small>
+  </div>`:""}
+  ${ofxPreviewHtml()}
+  <div class="conc-grid" id="paraConferir">
+    <div class="conc-col"><h3>Extrato do banco</h3>
+      ${pendentes.length ? pendentes.map(cartaoExtrato).join("")
+        : `<div class="empty">✓<br>Extrato todo conferido.</div>`}
+    </div>
+    <div class="conc-col"><h3>Lançamentos do sistema</h3>
+      ${sistema.length ? sistema.map(cartaoSistema).join("")
+        : `<div class="empty">✓<br>Nenhum lançamento baixado esperando extrato.</div>`}
+    </div>
+  </div>
+  ${done?`<div style="margin-top:18px">
+    <button class="btn small ghost" aria-expanded="${showConferidos}" onclick="showConferidos=!showConferidos;render()">${showConferidos?"Ocultar conferidos":"Ver conferidos ("+done+")"}</button>
+    ${showConferidos?`<div style="margin-top:12px">${conferidos.map(e=>{
+      const lc = e.contaId ? db.contas.find(c=>c.id===e.contaId) : null;
+      return `<div class="compact">
+        <div class="compact-line"><span class="v money" style="color:${cor(e.value)}">${sinal(e.value)}${brl2(Math.abs(e.value))}</span>
+          <span class="d">${fmtData(e.date)}</span>
+          <span class="desc" title="${esc(e.desc)}">${esc(e.desc)}${lc?" ↔ "+esc(lc.descricao):""}</span>
+          <span class="tag ok">✓ Conferido</span></div>
+        <div class="compact-actions">
+          <button class="mini" onclick="desfazerConferencia('${e.id}')">Desfazer conferência</button>
+          <button class="mini" onclick="formLancamentoBancario('${e.id}')">✏️ Editar</button>
+          <button class="mini red" onclick="excluirExtrato('${e.id}')">🗑 Excluir</button>
+          ${lc?botoesSistema(lc):""}
+        </div>
+        <div class="compact-detail open">${lc?"Conferido com o lançamento "+esc(lc.descricao)+", baixado em "+fmtData(dataConta(lc))+".":"Conferido avulso, sem lançamento ligado."} Banco: ${esc(bancoNomeDe(e))}.</div>
+      </div>`;}).join("")}</div>`:""}
+  </div>`:""}`;
+}
+
+function conferirExtrato(id, contaId){
+  const e = db.extrato.find(x=>x.id===id);
+  e.conferido = true; e.contaId = contaId || null;
+  save(); render(); toast("Conferido. O par saiu dos pendentes. ✓");
+}
+function criarEConferir(id){
+  const e = db.extrato.find(x=>x.id===id);
+  if(!e) return;
+  if(!confirm("Criar o lançamento do sistema a partir de \"" + e.desc + "\" (" + brl2(Math.abs(e.value)) + ") e já conferir?\n\nEle entra baixado no Financeiro, na data do extrato.")) return;
+  const c = {id:uid("f"), tipo:e.value>=0?"Receber":"Pagar", descricao:e.desc,
+    valor:Math.abs(e.value), vencimento:e.date, status:"Pago", dataBaixa:e.date,
+    origemTipo:"manual", categoria:"Outros"};
+  db.contas.unshift(c);
+  e.conferido = true; e.contaId = c.id;
+  save(); render(); toast("Lançamento criado e conferido. ✓");
+}
+function desfazerConferencia(id){
+  const e = db.extrato.find(x=>x.id===id);
+  if(!e) return;
+  if(!confirm("Desfazer a conferência de \"" + e.desc + "\" (" + brl2(Math.abs(e.value)) + ")?\n\nO item volta para os pendentes e o lançamento continua baixado.")) return;
+  e.conferido = false; e.contaId = null;
+  save(); render(); toast("Conferência desfeita. Voltou para os pendentes.");
+}
+function excluirExtrato(id){
+  const e = db.extrato.find(x=>x.id===id);
+  if(!e) return;
+  const lc = e.contaId ? db.contas.find(c=>c.id===e.contaId) : null;
+  let msg = "Excluir o item do extrato \"" + e.desc + "\" de " + brl2(Math.abs(e.value)) + "?\n\nEle sai da conciliação. O lançamento do sistema não é apagado.";
+  if(e.origem==="ofx") msg += "\n\nSe importar o mesmo OFX de novo, ele volta (a prévia avisa o que já existe).";
+  if(e.conferido) msg += "\n\nAtenção: ele está CONFERIDO" + (lc ? " com o lançamento " + lc.descricao : "") + ". A conferência acaba junto.";
+  if(!confirm(msg)) return;
+  db.extrato = db.extrato.filter(x=>x.id!==id);
+  save(); render(); toast("Item do extrato excluído.");
+}
+
+/* lançamento único: item do extrato ou manual (a pagar/receber);
+   com id, edita o item do extrato */
+function formLancamentoBancario(id){
+  const e = id ? db.extrato.find(x=>x.id===id) : null;
+  if(!e) lancOrigem = "extrato";
+  const valFmt = v => Math.abs(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button>
+  <h2>${e?"Editar lançamento bancário":"Lançamento Bancário"}</h2>
+  ${e?"":`<div class="seg" role="group" aria-label="Origem do lançamento">
+    <button type="button" id="origemExtrato" class="${lancOrigem==="extrato"?"on":""}" onclick="mudarOrigemLancamento('extrato')">Item do extrato</button>
+    <button type="button" id="origemManual" class="${lancOrigem==="manual"?"on":""}" onclick="mudarOrigemLancamento('manual')">Manual (a pagar / receber)</button>
+  </div>
+  <p class="muted" id="origemNota">${lancOrigem==="extrato"
+    ? "O que o banco mostrou: tarifa, taxa, crédito."
+    : "O que você sabe que vai pagar ou receber. Entra no Financeiro e, baixado, aparece nos lançamentos do sistema."}</p>`}
+  <form onsubmit="salvarLancamentoBancario(event${e?`,'${e.id}'`:""})">
+    <div class="formgrid">
+      <div><label>Tipo</label><select name="tipo">
+        <option value="entrada" ${e&&e.value>=0?"selected":""}>Entrada</option>
+        <option value="saida" ${e&&e.value<0?"selected":""}>Saída</option></select></div>
+      <div><label id="lblDataLanc">${e||lancOrigem==="extrato"?"Data no extrato":"Vencimento"}</label>
+        <input name="data" type="date" required value="${e?e.date:dISO(0)}"></div>
+    </div>
+    <label>Descrição</label><input name="descricao" required placeholder="Ex.: Tarifa bancária, PIX cliente" value="${e?esc(e.desc):""}">
+    <div class="formgrid">
+      <div><label>Valor (R$)</label><input name="valor" required inputmode="decimal" placeholder="0,00" value="${e?valFmt(e.value):""}"></div>
+      <div id="campoBancoLanc" style="display:${e||lancOrigem==="extrato"?"block":"none"}">
+        <label>Banco / conta</label><select name="bancoId">
+        ${db.bancos.map(b=>`<option value="${b.id}" ${sel(e?e.bancoId:ofxBancoId,b.id)}>${esc(b.nome)} · Ag. ${esc(b.agencia||"—")} · Conta ${esc(b.conta||"—")}${b.ativo?"":" (inativa)"}</option>`).join("")}
+        </select></div>
+      <div id="campoCatLanc" style="display:${!e&&lancOrigem==="manual"?"block":"none"}">
+        <label>Categoria</label><select name="categoria">
+        ${["Comissões","Locação","Estrutura","Marketing","Pessoal","Outros"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+    </div>
+    <label class="conc-check" id="campoBaixaLanc" style="display:${!e&&lancOrigem==="manual"?"flex":"none"}">
+      <input type="checkbox" name="baixa" checked> Já entrou/saiu da conta (dar baixa e mostrar nos lançamentos do sistema)</label>
+    <button class="btn blue" id="btnSalvarLanc" style="width:100%;margin-top:18px">${e?"Salvar item do extrato":lancOrigem==="extrato"?"Lançar item do extrato":"Lançar manual"}</button>
+  </form>`);
+}
+function mudarOrigemLancamento(o){
+  lancOrigem = o;
+  const be = $("#origemExtrato"), bm = $("#origemManual");
+  if(be) be.className = o==="extrato" ? "on" : "";
+  if(bm) bm.className = o==="manual" ? "on" : "";
+  const nota = $("#origemNota");
+  if(nota) nota.textContent = o==="extrato"
+    ? "O que o banco mostrou: tarifa, taxa, crédito."
+    : "O que você sabe que vai pagar ou receber. Entra no Financeiro e, baixado, aparece nos lançamentos do sistema.";
+  const show = (id,on,flex) => { const el = $(id); if(el) el.style.display = on ? (flex?"flex":"block") : "none"; };
+  show("#campoBancoLanc", o==="extrato");
+  show("#campoCatLanc", o==="manual");
+  show("#campoBaixaLanc", o==="manual", true);
+  const lbl = $("#lblDataLanc"); if(lbl) lbl.textContent = o==="extrato" ? "Data no extrato" : "Vencimento";
+  const btn = $("#btnSalvarLanc"); if(btn) btn.textContent = o==="extrato" ? "Lançar item do extrato" : "Lançar manual";
+}
+function salvarLancamentoBancario(ev, id){
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const valor = parseMoney(f.get("valor"));
+  if(!valor || valor<=0){ toast("Confira o valor do lançamento."); return; }
+  const entrada = f.get("tipo")==="entrada";
+  const desc = String(f.get("descricao")||"").trim(), data = f.get("data");
+  if(id){
+    const e = db.extrato.find(x=>x.id===id);
+    if(!e){ fecharSheet(); render(); return; }
+    const novoValor = entrada ? valor : -valor;
+    const mudou = Math.round(e.value*100) !== Math.round(novoValor*100);
+    if(e.conferido && mudou && !confirm(
+      "Editar o item CONFERIDO \"" + e.desc + "\" mudando o valor/tipo desfaz a conferência e ele volta para os pendentes.\n\nContinuar?")) return;
+    e.desc = desc; e.value = novoValor; e.date = data;
+    const banco = db.bancos.find(b=>b.id===f.get("bancoId"));
+    e.bancoId = banco ? banco.id : null; e.bancoNome = banco ? banco.nome : "";
+    if(e.conferido && mudou){ e.conferido = false; e.contaId = null; }
+    save(); fecharSheet(); render();
+    toast(mudou ? "Item do extrato atualizado. Confira de novo nos pendentes." : "Item do extrato atualizado. ✓");
+    return;
+  }
+  if(lancOrigem==="extrato"){
+    const banco = db.bancos.find(b=>b.id===f.get("bancoId"));
+    db.extrato.push({id:uid("e"), desc, value:entrada?valor:-valor, date:data,
+      contaId:null, conferido:false, origem:"manual",
+      bancoId:banco?banco.id:null, bancoNome:banco?banco.nome:""});
+    save(); fecharSheet(); render(); toast("Item do extrato lançado. ✓");
+  }else{
+    const baixa = !!f.get("baixa");
+    db.contas.unshift({id:uid("f"), tipo:entrada?"Receber":"Pagar", descricao:desc,
+      valor, vencimento:data, status:baixa?"Pago":"Aberto",
+      ...(baixa?{dataBaixa:data}:{}), origemTipo:"manual", categoria:f.get("categoria")});
+    save(); fecharSheet(); render();
+    toast(baixa ? "Lançamento manual baixado — já está nos lançamentos do sistema. ✓"
+                : "Conta lançada no Financeiro. Ao dar baixa, aparece nos lançamentos do sistema. ✓");
+  }
+}
+
+/* cadastro de bancos */
+function formBanco(id){
+  const b = id ? db.bancos.find(x=>x.id===id) : null;
+  const valFmt = v => Math.abs(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button><h2>${b?"Editar conta":"Nova conta"}</h2>
+  <form onsubmit="salvarBanco(event${b?`,'${b.id}'`:""})">
+    <div class="formgrid">
+      <div><label>Nome do banco</label><input name="nome" required placeholder="Ex.: Bradesco" value="${b?esc(b.nome):""}"></div>
+      <div><label>Saldo informado (R$)</label><input name="saldo" inputmode="decimal" placeholder="0,00" value="${b?valFmt(b.saldo):""}"></div>
+      <div><label>Agência</label><input name="agencia" placeholder="Ex.: 1234-5" value="${b?esc(b.agencia||""):""}"></div>
+      <div><label>Conta</label><input name="conta" placeholder="Ex.: 12345-6" value="${b?esc(b.conta||""):""}"></div>
+    </div>
+    <label class="conc-check"><input type="checkbox" name="ativo" ${!b||b.ativo?"checked":""}> Conta ativa</label>
+    <button class="btn blue" style="width:100%;margin-top:18px">${b?"Salvar conta":"Cadastrar banco/conta"}</button>
+  </form>`);
+}
+function salvarBanco(ev, id){
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const dados = {nome:String(f.get("nome")||"").trim(), agencia:String(f.get("agencia")||"").trim(),
+    conta:String(f.get("conta")||"").trim(), saldo:parseMoney(f.get("saldo")), ativo:!!f.get("ativo")};
+  if(id){
+    Object.assign(db.bancos.find(b=>b.id===id), dados);
+    toast("Conta bancária atualizada. ✓");
+  }else{
+    db.bancos.push(Object.assign({id:uid("b")}, dados));
+    toast("Banco/conta cadastrado. ✓");
+  }
+  save(); fecharSheet(); render();
+}
+function excluirBanco(id){
+  const banco = db.bancos.find(x=>x.id===id);
+  if(!banco) return;
+  if(db.bancos.length<=1){
+    alert("Não dá para excluir " + banco.nome + ": é a única conta cadastrada e a conciliação precisa de pelo menos uma. Cadastre outra antes ou edite esta.");
+    return;
+  }
+  const ligados = db.extrato.filter(e=>e.bancoId===id).length;
+  if(!confirm("Excluir o banco/conta \"" + banco.nome + "\" (Ag. " + (banco.agencia||"—") + " · Conta " + (banco.conta||"—") + ")?" +
+    (ligados ? "\n\n" + ligados + " item(ns) do extrato estão ligados a ele: os itens ficam, só perdem o vínculo com o cadastro." : "") +
+    "\n\nEssa ação não tem desfazer.")) return;
+  db.extrato.forEach(e=>{ if(e.bancoId===id){ e.bancoNome = banco.nome; e.bancoId = null; } });
+  db.bancos = db.bancos.filter(x=>x.id!==id);
+  if(ofxBancoId===id) ofxBancoId = db.bancos[0].id;
+  save(); render(); toast("Banco/conta excluído.");
+}
+
+/* ================= importação de extrato OFX =================
+   O arquivo é lido só neste aparelho e nada é enviado para servidor nenhum;
+   os lançamentos confirmados entram no mesmo extrato salvo no aparelho. */
+/* OFX-PARSER-START */
+function ofxNormDesc(s){
+  return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+function ofxDecodeEntities(s){
+  return String(s||"")
+    .replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n))
+    .replace(/&#x([0-9a-f]+);/gi,(m,n)=>String.fromCharCode(parseInt(n,16)))
+    .replace(/&quot;/gi,'"').replace(/&apos;/gi,"'")
+    .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&amp;/gi,"&");
+}
+/* Campo OFX nos dois formatos: SGML <TAG>valor (sem fechar) e XML <TAG>valor</TAG> */
+function ofxField(block,tag){
+  const m=block.match(new RegExp("<"+tag+">\\s*([^<\\r\\n]*)","i"));
+  return m?ofxDecodeEntities(m[1]).trim():"";
+}
+/* DTPOSTED: 20261218, 20261218103000, 20261218103000[-3:BRT] — vale o dia do banco */
+function ofxParseDate(raw){
+  const m=String(raw||"").match(/(\d{4})(\d{2})(\d{2})/);
+  if(!m) return null;
+  const y=+m[1],mo=+m[2],d=+m[3];
+  const dt=new Date(Date.UTC(y,mo-1,d));
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d) return null;
+  return m[1]+"-"+m[2]+"-"+m[3];
+}
+/* TRNAMT: -1234.56 (padrão OFX), -1234,56 e -1.234,56 (variações de banco brasileiro) */
+function ofxParseAmount(raw){
+  let s=String(raw||"").trim().replace(/\s/g,"").replace(/^R\$/i,"");
+  if(!s) return null;
+  let neg=false;
+  if(s.startsWith("(")&&s.endsWith(")")){ neg=true; s=s.slice(1,-1); }
+  if(s.startsWith("-")){ neg=true; s=s.slice(1); }
+  else if(s.startsWith("+")) s=s.slice(1);
+  const lastDot=s.lastIndexOf("."), lastComma=s.lastIndexOf(",");
+  if(lastDot>=0&&lastComma>=0){           // o último separador é o decimal
+    if(lastComma>lastDot) s=s.replace(/\./g,"").replace(",",".");
+    else s=s.replace(/,/g,"");
+  } else if(lastComma>=0) s=s.replace(",",".");
+  if(!/^\d+(\.\d+)?$/.test(s)) return null;
+  return Math.round((neg?-parseFloat(s):parseFloat(s))*100)/100;
+}
+const OFX_DEBIT_TYPES=["DEBIT","PAYMENT","FEE","SRVCHG","CHECK","ATM","POS","DIRECTDEBIT","REPEATPMT","CASH"];
+function parseOFX(text){
+  const src=String(text||"");
+  if(!/<OFX[\s>]/i.test(src)&&!/<STMTTRN>/i.test(src))
+    throw new Error("Esse arquivo não parece um extrato OFX do banco.");
+  const blocks=src.split(/<STMTTRN>/i).slice(1);
+  if(!blocks.length)
+    throw new Error("Não encontrei lançamentos (STMTTRN) nesse arquivo OFX.");
+  const items=[]; let skipped=0;
+  for(const rawBlock of blocks){
+    const block=rawBlock.split(/<\/STMTTRN>|<\/BANKTRANLIST>/i)[0];
+    const date=ofxParseDate(ofxField(block,"DTPOSTED")||ofxField(block,"DTUSER")||ofxField(block,"DTAVAIL"));
+    let value=ofxParseAmount(ofxField(block,"TRNAMT"));
+    const type=(ofxField(block,"TRNTYPE")||"").toUpperCase();
+    if(!date||value===null){ skipped++; continue; }
+    if(value>0&&OFX_DEBIT_TYPES.includes(type)) value=-value; // banco que exporta débito sem sinal
+    const memo=ofxField(block,"MEMO"), name=ofxField(block,"NAME");
+    let desc;
+    if(memo&&name&&ofxNormDesc(memo)!==ofxNormDesc(name)
+       &&!ofxNormDesc(memo).includes(ofxNormDesc(name))
+       &&!ofxNormDesc(name).includes(ofxNormDesc(memo)))
+      desc=memo+" — "+name;
+    else desc=memo||name;
+    if(!desc){
+      const chk=ofxField(block,"CHECKNUM");
+      desc=chk?("Documento "+chk):"Lançamento do extrato";
+    }
+    items.push({date,desc:desc.replace(/\s+/g," ").trim(),value,
+      type:type||(value>=0?"CREDIT":"DEBIT"),fitid:ofxField(block,"FITID")||null});
+  }
+  if(!items.length)
+    throw new Error("Encontrei o arquivo OFX, mas nenhum lançamento válido (com data e valor) para importar.");
+  items.sort((a,b)=>a.date.localeCompare(b.date));
+  return {items,skipped};
+}
+/* OFX-PARSER-END */
+
+function decodeOfxBytes(buf){
+  const bytes = new Uint8Array(buf);
+  if(bytes[0]===0xFF && bytes[1]===0xFE) return new TextDecoder("utf-16le").decode(bytes);
+  if(bytes[0]===0xFE && bytes[1]===0xFF) return new TextDecoder("utf-16be").decode(bytes);
+  const head = new TextDecoder("windows-1252").decode(bytes.slice(0,2048));
+  if(/CHARSET:\s*(1252|ISO-8859)/i.test(head)) return new TextDecoder("windows-1252").decode(bytes);
+  try{ return new TextDecoder("utf-8",{fatal:true}).decode(bytes); }
+  catch(e){ return new TextDecoder("windows-1252").decode(bytes); }
+}
+/* Duplicado = mesmo FITID do banco OU mesma data + valor + descrição normalizada.
+   Vem desmarcado na prévia; dá para remarcar se for repetido de verdade. */
+function markOfxDuplicates(items){
+  const keyOf = e => e.date + "|" + Math.round(e.value*100) + "|" + ofxNormDesc(e.desc);
+  const existingKeys = new Set(db.extrato.map(keyOf));
+  const existingFit = new Set(db.extrato.map(e=>e.fitid).filter(Boolean));
+  const seenKeys = new Set(), seenFit = new Set();
+  return items.map(it=>{
+    let dupReason = "";
+    if(it.fitid && existingFit.has(it.fitid)) dupReason = "Já importado antes";
+    else if(existingKeys.has(keyOf(it))) dupReason = "Já existe no extrato";
+    else if((it.fitid && seenFit.has(it.fitid)) || seenKeys.has(keyOf(it))) dupReason = "Repetido neste arquivo";
+    seenKeys.add(keyOf(it)); if(it.fitid) seenFit.add(it.fitid);
+    return {...it, dup:!!dupReason, dupReason, selected:!dupReason};
+  });
+}
+async function handleOfxFile(file){
+  if(!file) return;
+  ofxError = "";
+  try{
+    if(file.size > 10*1024*1024)
+      throw new Error("Arquivo muito grande para um extrato OFX (acima de 10 MB). Confira se escolheu o arquivo certo.");
+    const text = decodeOfxBytes(await file.arrayBuffer());
+    const {items, skipped} = parseOFX(text);
+    ofxPreview = {fileName:file.name, skipped, items:markOfxDuplicates(items)};
+  }catch(err){
+    ofxPreview = null;
+    ofxError = (err && err.message) || "Não consegui ler esse arquivo.";
+  }
+  render();
+  const alvo = $("#ofxPreview") || $(".ofx-error");
+  if(alvo) alvo.scrollIntoView({behavior:"smooth", block:"start"});
+  if(ofxError) toast("Não consegui importar esse arquivo. Veja o aviso na tela.");
+}
+function ofxSelected(){ return ofxPreview ? ofxPreview.items.filter(i=>i.selected) : []; }
+function refreshOfxSummary(){
+  if(!ofxPreview) return;
+  const selItems = ofxSelected();
+  const entradas = selItems.filter(i=>i.value>=0).reduce((a,i)=>a+i.value,0);
+  const saidas = selItems.filter(i=>i.value<0).reduce((a,i)=>a-i.value,0);
+  const sum = $("#ofxSummary"), btn = $("#ofxConfirm");
+  if(sum) sum.innerHTML = "<b>" + selItems.length + " de " + ofxPreview.items.length + " selecionados</b> · " +
+    'entradas <b style="color:#11733a">' + brl2(entradas) + '</b> · ' +
+    'saídas <b style="color:var(--red)">' + brl2(saidas) + "</b>";
+  if(btn){ btn.disabled = !selItems.length;
+    btn.textContent = selItems.length ? "Importar " + selItems.length + " " + (selItems.length===1?"lançamento":"lançamentos") : "Selecione ao menos um lançamento"; }
+}
+function ofxPreviewHtml(){
+  if(!ofxPreview) return "";
+  const dups = ofxPreview.items.filter(i=>i.dup).length;
+  return `<div class="card ofx-preview" id="ofxPreview">
+    <div class="row" style="align-items:baseline;flex-wrap:wrap">
+      <b class="grow" style="font-size:16px">Prévia da importação</b>
+      <span class="muted" style="overflow-wrap:anywhere">${esc(ofxPreview.fileName)} · ${ofxPreview.items.length} lançamentos encontrados</span>
+    </div>
+    <p class="muted" style="margin-top:7px;font-size:14px">
+      Confira e desmarque o que não quer importar. Nada entra antes de você confirmar.
+      ${dups?`<b style="color:var(--amber)">${dups} ${dups===1?"lançamento já existe":"lançamentos já existem"} e ${dups===1?"veio desmarcado":"vieram desmarcados"}</b> para não duplicar.`:""}
+      ${ofxPreview.skipped?ofxPreview.skipped + " " + (ofxPreview.skipped===1?"lançamento sem data/valor foi ignorado":"lançamentos sem data/valor foram ignorados") + ".":""}
+    </p>
+    <div class="row" style="flex-wrap:wrap;margin-top:11px">
+      <span class="grow" id="ofxSummary" style="font-size:14px"></span>
+      <button class="btn small ghost" onclick="ofxMarcarTodos(true)">Marcar todos</button>
+      <button class="btn small ghost" onclick="ofxMarcarTodos(false)">Desmarcar todos</button>
+    </div>
+    <div class="ofx-list">${ofxPreview.items.map((i,idx)=>`
+      <label class="ofx-row ${i.dup?"dup":""}">
+        <input type="checkbox" ${i.selected?"checked":""} aria-label="Importar ${esc(i.desc)}"
+          onchange="ofxPreview.items[${idx}].selected=this.checked;refreshOfxSummary()">
+        <span class="ofx-main"><b>${esc(i.desc)}</b>
+          <small>${fmtData(i.date)} · ${i.value>=0?"Entrada":"Saída"}${i.type?" · "+esc(i.type):""}
+          ${i.dup?` <span class="tag dup">${esc(i.dupReason)} — não importar</span>`:""}</small></span>
+        <b class="ofx-val money" style="color:${i.value>=0?"#11733a":"var(--red)"}">${i.value>=0?"+":"−"}${brl2(Math.abs(i.value))}</b>
+      </label>`).join("")}
+    </div>
+    <div class="ofx-actions">
+      <button class="btn ghost" onclick="ofxPreview=null;render();toast('Importação cancelada. Nada foi importado.')">Cancelar</button>
+      <button class="btn" id="ofxConfirm" onclick="confirmOfxImport()">Importar</button>
+    </div>
+  </div>`;
+}
+function ofxMarcarTodos(v){
+  if(!ofxPreview) return;
+  ofxPreview.items.forEach(i=>{ i.selected = v && !i.dup; });
+  render();
+}
+function confirmOfxImport(){
+  const selItems = ofxSelected();
+  if(!selItems.length) return;
+  const bancoOfx = db.bancos.find(b=>b.id===ofxBancoId) || db.bancos[0];
+  const novos = selItems.map(i=>({id:uid("e"), desc:i.desc, value:i.value, date:i.date,
+    contaId:null, conferido:false, fitid:i.fitid, origem:"ofx",
+    bancoId:bancoOfx?bancoOfx.id:null, bancoNome:bancoOfx?bancoOfx.nome:""}));
+  db.extrato.push(...novos);
+  ofxPreview = null; ofxError = "";
+  save(); render();
+  const pendentes = db.extrato.filter(e=>!e.conferido).sort((a,b)=>a.date.localeCompare(b.date));
+  const sug = sugestoesConciliacao(pendentes);
+  const comPar = novos.filter(e=>sug.has(e.id)).length;
+  toast("Extrato importado: " + novos.length + " " + (novos.length===1?"lançamento":"lançamentos") + "." +
+    (comPar ? " " + comPar + " já " + (comPar===1?"tem":"têm") + " lançamento baixado para conferir." : ""));
+  const alvo = $("#paraConferir");
+  if(alvo) alvo.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+
 /* ================= render ================= */
 function render(){
   $("#sidenav").innerHTML = navHTML();
@@ -1097,8 +1721,9 @@ function render(){
   $("#sideAgency").textContent = db.agencia + " · " + db.cidade;
   $("#main").innerHTML = {
     painel: telaPainel, imoveis: telaImoveis, leads: telaLeads,
-    comissoes: telaComissoes, financeiro: telaFinanceiro, locacao: telaLocacao,
+    comissoes: telaComissoes, financeiro: telaFinanceiro, conciliacao: telaConciliacao, locacao: telaLocacao,
   }[tela]();
+  if(ofxPreview) refreshOfxSummary();
   $("#main").insertAdjacentHTML("afterbegin", `<div class="demo-banner" role="note"><span><b>Demonstração</b> com dados de exemplo, só neste aparelho e sem login. No plano pago: login da equipe, dados na nuvem e backup automático.</span><a class="demo-banner-btn" href="https://wa.me/5511952316451?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20ImobPro%20Imobili%C3%A1ria%20e%20quero%20assinar%20o%20plano%20pago." target="_blank" rel="noopener">Assinar no WhatsApp</a></div>`);
 }
 save();

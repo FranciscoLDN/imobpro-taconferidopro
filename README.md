@@ -23,7 +23,19 @@ Preço de referência do produto: **R$ 149/mês até 3 usuários · R$ 249/mês 
 - **Comissões** — vendas fechadas, comissão total, parte do corretor e parte da
   imobiliária, resumo por corretor e baixa de comissão recebida.
 - **Financeiro** — contas a pagar/receber da imobiliária, saldo previsto,
-  lançamento e baixa de títulos.
+  lançamento e baixa de títulos (a baixa grava a data real do pagamento).
+- **Conciliação** — conciliação bancária no padrão aprovado: extrato do banco
+  de um lado, **Lançamentos do sistema** (contas baixadas) do outro, cartões
+  compactos de uma linha, botão só **Conferido** com par sugerido por valor e
+  data da baixa, Editar/Excluir dos dois lados, par conferido sai dos
+  pendentes (histórico em "Ver conferidos", com desfazer), botão azul
+  **Lançamento Bancário** (lançamento único: item do extrato ou manual
+  a pagar/receber, com baixa opcional) e, abaixo, botão azul
+  **Cadastro de bancos** (contas com saldo informado, editar/excluir).
+  Importação de extrato **OFX** lida no aparelho, com prévia e
+  anti-duplicidade. Item do extrato sem par tem "+ Criar lançamento e
+  conferir". Lançamento automático (comissão/taxa/repasse) não se edita
+  direto: mostra a origem e leva à tela certa.
 - **Locação** — contratos, aluguel vencendo/atrasado, taxa de administração,
   repasse ao proprietário e registro de aluguel recebido/repasse (lança no Financeiro).
 
@@ -56,6 +68,14 @@ Preço de referência do produto: **R$ 149/mês até 3 usuários · R$ 249/mês 
   venda não exclui. Registro **automático** (venda/comissão em Comissões,
   comissão/taxa/repasse no Financeiro) não se edita nem exclui direto: mostra
   a origem e leva à tela certa (funil/imóvel, Comissões ou Locação).
+- **Conciliação (2026-12-18)**: conferir cruza item do extrato com conta
+  baixada de mesmo valor/sentido; excluir conta conferida ou reabrir a conta
+  devolve o item do extrato para os pendentes; editar item conferido mudando
+  valor/tipo desfaz a conferência (com aviso). O saldo do banco cadastrado é
+  **informado** na mão — na demonstração ele não anda sozinho ao conferir.
+  Dados antigos salvos no aparelho são migrados: ganham banco/extrato vazios
+  e a data da baixa das contas já pagas (vale o vencimento, melhor registro
+  disponível).
 - Dados ficam só no aparelho (localStorage). "Restaurar demonstração" (rodapé
   do menu no PC) volta aos dados de exemplo.
 
