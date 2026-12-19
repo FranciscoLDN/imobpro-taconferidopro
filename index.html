@@ -266,8 +266,8 @@ td.r,th.r{text-align:right}
 }
 
 /* Padrão logo Tá ConferidoPro: Pro + check verdes */
-.tcp-pro{color:#00a85c;display:inline !important}
-.tcp-check{color:#17c964;font-weight:900;margin-left:1px;display:inline !important}
+.tcp-pro{color:#00a85c !important;display:inline !important}
+.tcp-check{color:#17c964 !important;font-weight:900;margin-left:1px;display:inline !important}
 </style>
 </head>
 <body>
@@ -1908,7 +1908,7 @@ function telaRelatorio(){
   <div class="print-only">
     <h1>${esc(db.agencia)} — Relatório do período</h1>
     <p>${esc(db.cidade)} · ${esc(d.iv.rotulo)}<br>
-    Gerado em ${new Date().toLocaleString("pt-BR")} pelo ImobPro Imobiliária (Tá ConferidoPro).
+    Gerado em ${new Date().toLocaleString("pt-BR")} pelo ImobPro Imobiliária (Tá Conferido<span class="tcp-pro">Pro</span><span class="tcp-check" aria-hidden="true">✓</span>).
     Demonstração com dados de exemplo, salvos neste aparelho.</p>
   </div>
   <div class="topbar no-print"><div class="grow"><h1>Relatório do período</h1>
