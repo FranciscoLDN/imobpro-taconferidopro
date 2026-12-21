@@ -6,8 +6,9 @@ roda 100% no navegador, com dados de exemplo de uma imobiliária fictícia
 Serve para mostrar, vender e validar antes de construir a versão com login,
 nuvem, assinatura e painel de controle (base do ContemplaPro).
 
-Preço de referência do produto: **R$ 149/mês até 3 usuários · R$ 249/mês até 10 usuários**
-(preço de lançamento). O modelo não mostra preço na tela — quem apresenta é o Francisco.
+Preço de referência do produto: **R$ 179/mês (gerente + até 2 corretores) ·
+R$ 279/mês (gerente + até 9 corretores)**, preço de lançamento, com **Analisar IA PRO
+completa incluída** (limite mensal simples; na demonstração, IA é exemplo de modelo). O modelo não mostra preço na tela — quem apresenta é o Francisco.
 
 ## Telas
 

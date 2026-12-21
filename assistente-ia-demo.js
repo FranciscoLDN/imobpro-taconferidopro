@@ -1,26 +1,22 @@
-/* Analisar IA de exemplo para demonstração — Tá ConferidoPro.
-   Modelo visual e de uso do Analisar IA na demonstração, somente com informações do modelo.
-   IA exclusiva por empresa: no sistema do cliente aparece só um — sem o adicional,
-   só o Analisar IA (incluído no plano: comandos simples, navegação até as telas,
-   lembrete simples e pop-up de pendências); com o Analisar IA PRO (adicional no
-   plano pago: análises e perguntas complexas e executar ações), o incluído some
-   e fica só o PRO, que também faz os comandos simples. Como a demonstração não
-   tem cadastro de empresa, o seletor "Ver como" mostra um de cada vez (padrão:
-   Analisar IA incluído).
-   respostas de exemplo por foco e lembrete simulado salvo só neste aparelho.
-   No primeiro acesso do dia, se houver lembrete vencido/de hoje ou alerta do
-   modelo ainda não tratado, abre um pop-up de lembrete (uma vez por dia, por
-   demonstração, guardado no aparelho).
-   "Executar (modelo)" numa ação move só a pendência do modelo neste aparelho
-   (conclui alerta/tarefa ou muda a etapa do lead/cliente de exemplo) e, quando
-   houver texto final, copia esse texto e mostra o botão de abrir o WhatsApp
-   de exemplo — nunca envia nada sozinho nem altera dados reais.
-   A pergunta opcional também navega: comandos simples ("abrir cadastro de
-   cliente", "contas a pagar", "caixa", "nova venda"...) geram o cartão
-   "Ir para a tela (modelo)"; o botão Ir fecha o Analisar IA e abre a tela ou
-   o formulário de exemplo desta demonstração. O Analisar IA só navega — não cria,
-   salva, cobra nem envia nada; quem preenche e salva é a pessoa, neste
-   aparelho. Pergunta sem tela reconhecida mostra atalhos do modelo.
+/* Analisar IA PRO de exemplo para demonstração — Tá ConferidoPro.
+   Modelo visual e de uso do Analisar IA PRO na demonstração, somente com
+   informações do modelo. Nos planos com IA (Gestão Pro, ImobPro Imobiliária e
+   ContemplaPro) o Analisar IA PRO completa já vem incluído: análises e
+   perguntas complexas e do dia a dia — data/hora, taxa atualizada com
+   fonte/data, rota sugerida sem trânsito ao vivo —, comandos e navegação
+   até as telas, lembrete, aviso de pendências no primeiro acesso do dia e
+   executar ações com a confirmação da pessoa. Na demonstração é só modelo:
+   nenhum valor atual nem link de rota real é mostrado, e executar move só a
+   pendência do modelo neste aparelho (quando é conta a pagar/receber, abre a
+   tela destacando o assunto, sem pagar nem marcar recebido) — nunca envia
+   nada sozinho nem altera dados reais.
+   A pergunta opcional também navega: comandos ("abrir cadastro de cliente",
+   "contas a pagar", "caixa", "nova venda"...) geram o cartão "Ir para a tela
+   (modelo)"; o botão Ir fecha o Analisar IA PRO e abre a tela ou o
+   formulário de exemplo desta demonstração, destacando o título da tela.
+   Nada é criado, salvo, cobrado ou enviado: quem preenche e salva é a
+   pessoa, neste aparelho. Pergunta geral cai no exemplo de modelo honesto;
+   pergunta sem tela reconhecida mostra atalhos do modelo.
    A configuração de cada produto vem de window.TCP_IA_DEMO (index.html). */
 (function () {
   "use strict";
@@ -29,42 +25,21 @@
   var CHAVE = "tcp-ia-demo-" + (cfg.slug || "demo") + "-lembretes";
   var CHAVE_PEND = "tcp-ia-demo-" + (cfg.slug || "demo") + "-pendencias-modelo";
   var CHAVE_POPUP = "tcp-ia-demo-" + (cfg.slug || "demo") + "-popup-primeiro-acesso";
-  /* Ver como (modelo): "incluido" = só Analisar IA; "pro" = só Analisar IA
-     PRO. Padrão inicial sempre o incluído; a escolha vale nesta visita. */
-  var modoIA = /[?&]ia-modo=pro\b/.test(location.search) ? "pro" : "incluido";
-  function nomeIA() { return modoIA === "pro" ? "Analisar IA PRO" : "Analisar IA"; }
+  /* Só Analisar IA PRO: nos planos com IA ela já vem incluída, completa.
+     Não há seletor nem botão de IA simples nesta demonstração. */
+  function nomeIA() { return "Analisar IA PRO"; }
   /* Pendência do modelo de cada ação (por produto/foco/ordem da ação):
      tipo, nome de exemplo, etapa de -> para, alerta tratado e texto final.
      Tudo fictício: nenhum cliente, valor ou número real é usado ou alterado. */
   var EFEITOS = {
-    "gestao-essencial": {
-      resumo: [
-        { tipo: "Tarefa", pendencia: "Horário de amanhã sem confirmação (exemplo)", de: "A confirmar", para: "Confirmação preparada", alerta: 1,
-          mensagem: "Olá! Tudo bem? Confirmando seu horário de amanhã aqui. Consegue vir? Se precisar remarcar, me chama por aqui. Obrigado!" },
-        { tipo: "Cliente", pendencia: "Fiado mais antigo — Maria (exemplo), R$ 180,00", de: "A cobrar", para: "Cobrança preparada", alerta: 0,
-          mensagem: "Olá, Maria! Tudo bem? Passando para lembrar do valor de R$ 180,00 que ficou em aberto aqui. Consegue acertar hoje no Pix? Qualquer dúvida me chama. Obrigado!" }
-      ],
-      agenda: [
-        { tipo: "Cliente", pendencia: "Cliente da lista de espera (exemplo)", de: "Aguardando horário", para: "Horário oferecido",
-          mensagem: "Olá! Tudo bem? Abriu um horário hoje à tarde aqui. Quer aproveitar? Me confirma por aqui que já deixo reservado para você." },
-        { tipo: "Tarefa", pendencia: "Preferência de horário dos clientes (exemplo)", de: "Pendente", para: "Concluído no modelo" }
-      ],
-      caixa: [
-        { tipo: "Tarefa", pendencia: "Limite de fiado por cliente (exemplo)", de: "Pendente", para: "Concluído no modelo" },
-        { tipo: "Tarefa", pendencia: "Fechamento do caixa do dia — Pix e cartão (exemplo)", de: "Pendente", para: "Concluído no modelo" }
-      ],
-      cobranca: [
-        { tipo: "Cliente", pendencia: "Fiado vencido há mais de 15 dias — Maria (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 0 }
-      ]
-    },
     "gestao-pro": {
       resumo: [
-        { tipo: "Cliente", pendencia: "Título vencido de maior valor (exemplo), R$ 1.250,00", de: "A cobrar", para: "Cobrança preparada", alerta: 0,
+        { tipo: "Cliente", pendencia: "Título vencido de maior valor (exemplo), R$ 1.250,00", de: "A cobrar", para: "Cobrança preparada", alerta: 0, abrir: "cobranca",
           mensagem: "Olá! Tudo bem? O título de R$ 1.250,00 venceu e ainda consta em aberto aqui. Consegue regularizar hoje? Se já pagou, me manda o comprovante que baixo na hora. Obrigado!" },
-        { tipo: "Tarefa", pendencia: "Conta a pagar de amanhã (exemplo)", de: "A programar", para: "Programada no modelo", alerta: 1 }
+        { tipo: "Tarefa", pendencia: "Conta a pagar de amanhã (exemplo)", de: "A programar", para: "Programada no modelo", alerta: 1, abrir: "contas-pagar" }
       ],
       contas: [
-        { tipo: "Cliente", pendencia: "2 recebimentos grandes da semana (exemplo)", de: "A cobrar", para: "Cobrança preparada",
+        { tipo: "Cliente", pendencia: "2 recebimentos grandes da semana (exemplo)", de: "A cobrar", para: "Cobrança preparada", abrir: "contas-receber",
           mensagem: "Olá! Tudo bem? Passando para confirmar o recebimento previsto para esta semana. Consegue me confirmar a data? Assim organizo o caixa aqui. Obrigado!" },
         { tipo: "Tarefa", pendencia: "Gastos não urgentes da semana (exemplo)", de: "Pendente", para: "Concluído no modelo" }
       ],
@@ -73,13 +48,13 @@
         { tipo: "Tarefa", pendencia: "Importar o OFX novo no fim da semana (exemplo)", de: "Pendente", para: "Agendado no modelo" }
       ],
       cobranca: [
-        { tipo: "Cliente", pendencia: "Título vencido há mais de 10 dias (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 0 }
+        { tipo: "Cliente", pendencia: "Título vencido há mais de 10 dias (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 0, abrir: "cobranca" }
       ]
     },
     "imobpro-imobiliaria": {
       resumo: [
         { tipo: "Lead", pendencia: "Lead novo do apartamento (exemplo)", de: "Novo", para: "Em contato (rodízio)", alerta: 0 },
-        { tipo: "Cliente", pendencia: "Aluguel vencido há 5 dias (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 1,
+        { tipo: "Cliente", pendencia: "Aluguel vencido há 5 dias (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 1, abrir: "financeiro",
           mensagem: "Olá! Tudo bem? O aluguel deste mês ainda consta em aberto aqui na imobiliária. Consegue regularizar hoje? Se já pagou, me manda o comprovante que baixo na hora. Obrigado!" }
       ],
       leads: [
@@ -93,7 +68,7 @@
         { tipo: "Tarefa", pendencia: "Preço e fotos dos imóveis parados há mais de 60 dias (exemplo)", de: "Pendente", para: "Concluído no modelo" }
       ],
       cobranca: [
-        { tipo: "Cliente", pendencia: "Aluguel vencido há 5 dias (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 0 }
+        { tipo: "Cliente", pendencia: "Aluguel vencido há 5 dias (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 0, abrir: "financeiro" }
       ]
     }
   };
@@ -292,15 +267,24 @@
       var descricao = feito
         ? '<span class="tcp-ia-acao-feito">' + esc(descricaoFeito(efeito, false, false)) + "</span>"
         : '<span class="tcp-ia-acao-feito" hidden></span>';
+      var destAbrir = feito && efeito.abrir ? destinoPorId(efeito.abrir) : null;
+      var abrirHtml = destAbrir
+        ? '<button type="button" class="tcp-ia-ir" data-ir-tela="' + esc(destAbrir.id) +
+          '" aria-label="Abrir ' + esc(destAbrir.rotulo) +
+          ' (modelo), sem pagar nem marcar recebido">Abrir ' + esc(destAbrir.rotulo) +
+          " (modelo)</button>" +
+          '<span class="tcp-ia-acao-feito">Abre a tela destacando o assunto — ' +
+          "sem pagar e sem marcar recebido; quem confirma é você.</span>"
+        : "";
       return '<li><span class="tcp-ia-acao-texto">' + esc(texto) + "</span>" + botao + descricao +
-        textoFinalHtml(foco, efeito, indice, feito) + "</li>";
+        abrirHtml + textoFinalHtml(foco, efeito, indice, feito) + "</li>";
     }).join("");
     return '<ul class="tcp-ia-acoes">' + itens + "</ul>" +
       '<p class="tcp-ia-acoes-nota">Na demonstração, executar move só a pendência do modelo ' +
       "neste aparelho (conclui o alerta/tarefa ou muda a etapa do exemplo)" +
-      " e copia o texto final, quando houver. Nada é enviado nem alterado em dados reais. " +
-      "No plano pago, executar ações é do Analisar IA PRO (adicional Analisar IA PRO), " +
-      "sempre com a sua confirmação.</p>";
+      " e copia o texto final, quando houver. Nada é enviado nem alterado em dados reais, " +
+      "e nada é pago nem marcado recebido sem você. No plano pago, o Analisar IA PRO " +
+      "já vem incluído e executar é sempre com a sua confirmação.</p>";
   }
   function pendenciasHtml(foco) {
     var algumFeito = false;
@@ -360,50 +344,6 @@
   }
   var NOVO = "(novo|nova|cadastr\\w*|criar|adicionar|incluir|registrar|lancar)";
   var NAVEGACAO = {
-    "gestao-essencial": [
-      destino("novo-cliente", "Clientes → Novo cliente", "",
-        [new RegExp(NOVO + "[^?]*cliente"), /cadastro de cliente/],
-        function () { chamar("irPara", "clientes"); chamar("novoCliente"); }),
-      destino("novo-agendamento", "Agenda → Novo agendamento", "",
-        [new RegExp(NOVO + "[^?]*(agendamento|horario|atendimento)"), /\bagendar\b/, /marcar[^?]*(horario|atendimento)/],
-        function () { chamar("irPara", "agenda"); chamar("novoAgendamento"); }),
-      destino("nova-venda", "Caixa → Novo recebimento (venda)", "",
-        [new RegExp(NOVO + "[^?]*(venda|recebimento|entrada|conta[^?]*receber)"), /\bvenda\b/, /\bvender\b/],
-        function () { chamar("irPara", "caixa"); chamar("lancamentoManual", "entrada"); }),
-      destino("contas-receber", "Caixa (contas a receber / fiado)",
-        "Nesta demonstração as contas a receber e o fiado ficam no Caixa.",
-        [/conta[^?]*receber/, /a receber/],
-        function () { chamar("irPara", "caixa"); }),
-      destino("nova-despesa", "Caixa → Nova despesa (conta a pagar)",
-        "Nesta demonstração não há tela separada de contas a pagar: a conta entra como despesa no Caixa.",
-        [new RegExp(NOVO + "[^?]*(conta[^?]*pagar|despesa)")],
-        function () { chamar("irPara", "caixa"); chamar("lancamentoManual", "saida"); }),
-      destino("contas-pagar", "Caixa (contas a pagar / despesas)",
-        "Nesta demonstração não há tela separada de contas a pagar: elas ficam no Caixa, como despesas.",
-        [/conta[^?]*pagar/, /a pagar/, /\bdespesa\b/, /pagar[^?]*conta/],
-        function () { chamar("irPara", "caixa"); }),
-      destino("fiado", "Caixa (fiado e cobrança)", "",
-        [/fiado/, /cobranca/, /\bcobrar\b/, /inadimpl/],
-        function () { chamar("irPara", "caixa"); }),
-      destino("agenda", "Agenda", "",
-        [/agenda/, /agendamento/, /horario/],
-        function () { chamar("irPara", "agenda"); }),
-      destino("clientes", "Clientes", "",
-        [/cliente/],
-        function () { chamar("irPara", "clientes"); }),
-      destino("caixa", "Caixa", "",
-        [/caixa/, /\bentrada/, /\bsaida/],
-        function () { chamar("irPara", "caixa"); }),
-      destino("comissoes", "Comissões", "",
-        [/comiss/],
-        function () { chamar("irPara", "comissoes"); }),
-      destino("relatorios", "Relatórios", "",
-        [/relatorio/, /\bpdf\b/, /excel/],
-        function () { chamar("irPara", "relatorios"); }),
-      destino("ajustes", "Ajustes (serviços e profissionais)", "",
-        [/ajuste/, /servico/, /profissional/, /equipe/, /configura/],
-        function () { chamar("irPara", "ajustes"); })
-    ],
     "gestao-pro": [
       destino("nova-conta-pagar", "Contas → Nova conta a pagar", "",
         [new RegExp(NOVO + "[^?]*(conta[^?]*pagar|despesa)"), /cadastr\\w*[^?]*pagar/],
@@ -518,12 +458,10 @@
     ]
   };
   var ATALHOS = {
-    "gestao-essencial": ["novo-cliente", "novo-agendamento", "nova-venda", "nova-despesa", "agenda", "caixa"],
     "gestao-pro": ["novo-cliente", "contas-pagar", "contas-receber", "caixa", "conciliacao", "relatorios"],
     "imobpro-imobiliaria": ["novo-lead", "novo-imovel", "leads", "financeiro", "locacao", "comissoes"]
   };
   var EXEMPLOS_NAV = {
-    "gestao-essencial": "abrir cadastro de cliente”, “nova venda”, “contas a pagar” ou “agenda",
     "gestao-pro": "abrir cadastro de cliente”, “contas a pagar”, “caixa” ou “conciliação",
     "imobpro-imobiliaria": "abrir cadastro de lead”, “novo imóvel”, “contas a pagar” ou “locação"
   };
@@ -545,8 +483,7 @@
       "Na demonstração, o botão Ir só abre a tela/formulário de exemplo neste " +
       "aparelho — o " + nomeIA() + " não cria, salva, cobra nem envia nada. Se preencher um " +
       "formulário, quem salva é você, só neste aparelho. No plano pago, o " + nomeIA() +
-      (modoIA === "pro" ? " (adicional)" : ", incluído no plano,") +
-      " abre a tela real da empresa com o mesmo pedido.";
+      ", já incluído, abre a tela real da empresa com o mesmo pedido.";
   }
   function navegacaoHtml(pergunta, mostrarGuia) {
     if ((!pergunta || !String(pergunta).trim()) && !mostrarGuia) return "";
@@ -560,6 +497,10 @@
         esc(dest.rotulo) + " (modelo)</button>" +
         '<p class="tcp-ia-nav-nota">' + esc(notaNavegacao(dest)) + "</p>");
     }
+    /* Pergunta geral (taxa, rota, curiosidade...) é respondida pelo exemplo
+       de modelo honesto acima — aqui não fingimos resposta nem tela. */
+    if (pergunta && /taxa|juros|rota|curiosidade|que dia|data de hoje|consorcio|ideia|texto|quanto (e|fica|custa)|previsao|tempo hoje/.test(semAcento(pergunta)))
+      return "";
     var atalhos = (ATALHOS[cfg.slug] || []).map(destinoPorId).filter(Boolean);
     if (!atalhos.length) return "";
     return cartao("navegacao", "Ir para uma tela (modelo)",
@@ -575,20 +516,34 @@
       '<p class="tcp-ia-nav-nota">' + esc(notaNavegacao(null)) + "</p>");
   }
 
+  /* Exemplo de modelo da pergunta complexa/do dia a dia:
+     rotulado como exemplo, SEM valor atual fingido e SEM link de rota real —
+     na empresa com PRO, a resposta vem com fonte/data e link do mapa. */
+  function exemploProHtml() {
+    return cartao("pergunta-pro", "Pergunta complexa e do dia a dia (exemplo de modelo)",
+      "<p><strong>Pergunte qualquer coisa (exemplo):</strong> sobre a empresa, " +
+      "consórcio, uma curiosidade, uma conta, um texto, uma ideia — “Que dia é " +
+      "hoje? Qual a taxa de juros atualizada? E qual a melhor rota até o cliente?”</p>" +
+      "<p><strong>No plano pago, com o Analisar IA PRO incluído, ele responde:</strong> a data e a " +
+      "hora de agora; a taxa atualizada <strong>com fonte e data</strong> (se não " +
+      "der para confirmar, ele avisa em vez de inventar); e uma rota sugerida com " +
+      "distância, tempo estimado e link do mapa — <strong>sem trânsito ao vivo</strong>, " +
+      "para você conferir no mapa antes de sair.</p>" +
+      "<p class=\"tcp-ia-nav-nota\">Nesta demonstração é só um exemplo de modelo: " +
+      "nenhum valor atual e nenhum link de rota são mostrados aqui. Os dados da " +
+      "empresa vêm do sistema; informação atual vem com fonte e data.</p>");
+  }
+
   function resultadoHtml(foco, pergunta, modo) {
     var html = '<div class="tcp-ia-exemplo"><strong>Demonstração</strong> — somente com informações do modelo. ' +
-      (modoIA === "pro"
-        ? "Você está vendo como <strong>Analisar IA PRO</strong> (adicional por empresa): " +
-          "no plano pago ele responde às análises e perguntas complexas com os dados " +
-          "reais da empresa e também faz os comandos simples, a navegação até as " +
-          "telas, o lembrete simples e o aviso de pendências. Com o PRO contratado, " +
-          "aparece só ele no sistema."
-        : "Você está vendo como <strong>Analisar IA</strong> (incluído no plano): " +
-          "comandos simples, navegação até as telas, lembrete simples e o aviso de " +
-          "pendências. Análises e perguntas complexas são do Analisar IA PRO " +
-          "(adicional) — troque no “Ver como” para conhecer. No sistema do cliente " +
-          "aparece só um: ou o incluído, ou o PRO.") + "</div>";
+      "Você está vendo o <strong>Analisar IA PRO</strong>, que nos planos com IA já vem " +
+      "<strong>incluído, completo</strong>: análises e perguntas complexas e do dia a dia " +
+      "(data/hora, taxa atualizada com fonte e data, rota sugerida sem trânsito ao vivo), " +
+      "comandos e navegação até as telas, lembrete, aviso de pendências e executar ações " +
+      "com a sua confirmação. Na demonstração é só exemplo de modelo; no plano pago, com " +
+      "os dados reais da empresa — o gerente vê a empresa e cada pessoa da equipe, só o seu.</div>";
     html += '<div class="tcp-ia-cards">';
+    html += exemploProHtml();
     html += navegacaoHtml(pergunta, modo === "livre");
     if (modo === "livre") return html + "</div>";
     html += cartao("destaque", "Resumo", "<p>" + esc(foco.resumo) + "</p>");
@@ -620,10 +575,31 @@
     }).join("") + "</ul>";
   }
 
+  /* Destaque visual temporário no título da tela aberta pelo Ir/Executar:
+     só chama a atenção para onde caiu — não paga, não marca, não salva. */
+  function destacarTela() {
+    setTimeout(function () {
+      var alvos = document.querySelectorAll("#pageTitle, main h1, main h2, .topbar h1");
+      for (var i = 0; i < alvos.length; i++) {
+        if (alvos[i].offsetParent !== null || alvos[i].getClientRects().length) {
+          alvos[i].classList.add("tcp-ia-destaque");
+          alvos[i].scrollIntoView({ behavior: "smooth", block: "center" });
+          (function (el) {
+            setTimeout(function () { el.classList.remove("tcp-ia-destaque"); }, 2600);
+          })(alvos[i]);
+          break;
+        }
+      }
+    }, 60);
+  }
+
   function abrir() {
     if (fundo) return;
     fundo = document.createElement("div");
     fundo.className = "tcp-ia-fundo";
+    /* Ordem do cartão (padrão Painel): cabeçalho navy/verde + Fechar; focos
+       em 2 colunas; campo opcional; explicação curta; botão grande único;
+       aviso de demonstração; resposta; agentes. */
     fundo.innerHTML =
       '<div class="tcp-ia-painel" role="dialog" aria-modal="true" aria-label="' + nomeIA() + ' (demonstração)">' +
       '<div class="tcp-ia-cabecalho"><div class="tcp-ia-marca">' +
@@ -632,20 +608,32 @@
       '<span class="tcp-ia-assinatura">Tá Conferido<span class="tcp-ia-pro">Pro</span>' +
       '<span class="tcp-ia-check" aria-hidden="true">✓</span></span></div></div>' +
       '<button type="button" class="tcp-ia-fechar" id="tcp-ia-fechar">Fechar</button></div>' +
-      '<span class="tcp-ia-selo">Demonstração — somente com informações do modelo</span>' +
+      '<div class="tcp-ia-focos" role="group" aria-label="Foco da análise do Analisar IA PRO">' +
+      cfg.focos.map(function (f) {
+        return '<button type="button" class="tcp-ia-foco' + (f.id === focoAtual ? " ativo" : "") +
+          '" data-foco="' + esc(f.id) + '" aria-pressed="' + (f.id === focoAtual) + '">' +
+          esc(f.label) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="tcp-ia-pergunta"><label class="tcp-ia-label" for="tcp-ia-pergunta">Pergunta (opcional)</label>' +
+      '<input type="text" id="tcp-ia-pergunta" placeholder="Ex.: ' +
+      esc("pergunte qualquer coisa — taxa atualizada, rota, uma conta, uma ideia…") + '">' +
+      '<p class="tcp-ia-pergunta-dica">O ' + nomeIA() + ' também navega nas telas do modelo: peça “' +
+      esc(EXEMPLOS_NAV[cfg.slug] || "abrir caixa") +
+      '” e toque em ' + nomeIA() + '.' +
+      ' Pergunte qualquer coisa: empresa, consórcio, curiosidade, conta, ' +
+      'texto, ideia, “que dia é hoje?”, “taxa de juros atualizada”, ' +
+      '“melhor rota até o cliente” — na demonstração, veja o exemplo de ' +
+      'modelo no resultado.</p></div>' +
       '<p class="tcp-ia-intro">' + esc(cfg.intro) + "</p>" +
-      '<p class="tcp-ia-planos">No sistema da empresa aparece <strong>só um</strong>: ' +
-      "sem o adicional, só o <strong>Analisar IA</strong> incluído (comandos simples, " +
-      "navegação até as telas, lembrete simples e aviso de pendências); com o " +
-      "<strong>Analisar IA PRO</strong> (adicional: análises e perguntas complexas e " +
-      "executar ações), o incluído some e fica só o PRO, que também faz os comandos " +
-      "simples. Nesta demonstração, escolha como quer ver:</p>" +
-      '<div class="tcp-ia-vercomo" role="group" aria-label="Ver como nesta demonstração">' +
-      '<span class="tcp-ia-vercomo-rotulo">Ver como:</span>' +
-      '<button type="button" class="tcp-ia-vercomo-opcao' + (modoIA === "incluido" ? " ativo" : "") +
-      '" data-ver-como="incluido" aria-pressed="' + (modoIA === "incluido") + '">Analisar IA (incluído)</button>' +
-      '<button type="button" class="tcp-ia-vercomo-opcao' + (modoIA === "pro" ? " ativo" : "") +
-      '" data-ver-como="pro" aria-pressed="' + (modoIA === "pro") + '">Analisar IA PRO (adicional)</button></div>' +
+      '<p class="tcp-ia-planos">Neste plano o <strong>Analisar IA PRO</strong> já vem ' +
+      "<strong>incluído, completo</strong> — pergunta qualquer coisa, navega nas telas " +
+      "e executa ações com a sua confirmação. Nesta demonstração, é um exemplo de modelo.</p>" +
+      '<div class="tcp-ia-botoes">' +
+      '<button type="button" class="tcp-ia-analisar" id="tcp-ia-analisar-pro" ' +
+      'title="Analisar IA PRO, já incluído neste plano: análises, perguntas complexas e do dia a dia, comandos e navegação">' +
+      '<span class="tcp-ia-spark"><svg class="tcp-ia-spark-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9L19 15zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg></span> Analisar IA PRO</button></div>' +
+      '<span class="tcp-ia-selo">Demonstração — somente com informações do modelo</span>' +
+      '<div class="tcp-ia-resultado" id="tcp-ia-resultado" aria-live="polite"></div>' +
       '<section class="tcp-ia-agentes" aria-label="Agentes de acompanhamento">' +
       '<div class="tcp-ia-agentes-titulo"><strong>Agentes de acompanhamento</strong>' +
       '<span id="tcp-ia-alertas"></span></div>' +
@@ -653,28 +641,6 @@
       '<input type="text" id="tcp-ia-pedido" placeholder="Ex.: ' + esc(cfg.exemploLembrete) + '">' +
       '<button type="button" class="tcp-ia-criar" id="tcp-ia-criar" disabled>Criar lembrete (simulado)</button>' +
       '<div id="tcp-ia-aviso"></div><div id="tcp-ia-lembretes"></div></section>' +
-      (modoIA === "pro"
-        ? '<div class="tcp-ia-focos" role="group" aria-label="Foco da análise do Analisar IA PRO">' +
-          cfg.focos.map(function (f) {
-            return '<button type="button" class="tcp-ia-foco' + (f.id === focoAtual ? " ativo" : "") +
-              '" data-foco="' + esc(f.id) + '" aria-pressed="' + (f.id === focoAtual) + '">' +
-              esc(f.label) + "</button>";
-          }).join("") + "</div>"
-        : "") +
-      '<div class="tcp-ia-pergunta"><label class="tcp-ia-label" for="tcp-ia-pergunta">Pergunta (opcional)</label>' +
-      '<input type="text" id="tcp-ia-pergunta" placeholder="Ex.: ' + esc(cfg.exemploPergunta) + '">' +
-      '<p class="tcp-ia-pergunta-dica">O ' + nomeIA() + ' também navega nas telas do modelo: peça “' +
-      esc(EXEMPLOS_NAV[cfg.slug] || "abrir caixa") +
-      '” e toque em ' + nomeIA() + '.</p></div>' +
-      '<div class="tcp-ia-botoes">' +
-      (modoIA === "pro"
-        ? '<button type="button" class="tcp-ia-analisar" id="tcp-ia-analisar-pro" ' +
-          'title="Analisar IA PRO, adicional no plano pago: análises e perguntas complexas e também comandos simples">' +
-          '<span class="tcp-ia-spark"><svg class="tcp-ia-spark-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9L19 15zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg></span> Analisar IA PRO</button>'
-        : '<button type="button" class="tcp-ia-analisar" id="tcp-ia-analisar" ' +
-          'title="Analisar IA, incluído no plano: comandos simples, sem consumir análises">' +
-          '<span class="tcp-ia-spark"><svg class="tcp-ia-spark-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9L19 15zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg></span> Analisar IA</button>') + "</div>" +
-      '<div class="tcp-ia-resultado" id="tcp-ia-resultado" aria-live="polite"></div>' +
       "</div>";
     document.body.appendChild(fundo);
     document.addEventListener("keydown", tecla);
@@ -759,7 +725,8 @@
             botaoIr.textContent = "Não consegui abrir essa tela aqui — toque para tentar de novo";
             return;
           }
-          fechar(); /* fecha o Analisar IA e deixa a tela aberta */
+          fechar(); /* fecha o Analisar IA PRO e deixa a tela aberta */
+          destacarTela(); /* destaca o título da tela aberta, sem alterar nada */
           var campo = document.querySelector(
             "#modal-root input, #sheet input, #overlay.open input, .sheet input");
           if (campo) setTimeout(function () { campo.focus({ preventScroll: true }); }, 80);
@@ -821,24 +788,7 @@
     }
     fundo.querySelector("#tcp-ia-pergunta").addEventListener("keydown", function (e) {
       if (e.key === "Enter")
-        fundo.querySelector(modoIA === "pro" ? "#tcp-ia-analisar-pro" : "#tcp-ia-analisar").click();
-    });
-    fundo.querySelectorAll("[data-ver-como]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var novo = b.getAttribute("data-ver-como");
-        if (novo === modoIA) return;
-        var pergunta = fundo.querySelector("#tcp-ia-pergunta").value;
-        var pedidoAtual = fundo.querySelector("#tcp-ia-pedido").value;
-        modoIA = novo;
-        fundo.remove(); fundo = null;
-        document.removeEventListener("keydown", tecla);
-        pintarBotao();
-        abrir();
-        fundo.querySelector("#tcp-ia-pergunta").value = pergunta;
-        var pedidoNovo = fundo.querySelector("#tcp-ia-pedido");
-        pedidoNovo.value = pedidoAtual;
-        pedidoNovo.dispatchEvent(new Event("input", { bubbles: true }));
-      });
+        fundo.querySelector("#tcp-ia-analisar-pro").click();
     });
     function mostrarResultado(modo) {
       var foco = cfg.focos.filter(function (f) { return f.id === focoAtual; })[0] || cfg.focos[0];
@@ -848,12 +798,9 @@
       ligarResultado(foco);
       alvo.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    /* Um botão de cada vez (Ver como): incluído = comando simples/navegação;
-       PRO = análise do modelo, que também navega por comando simples. */
-    var botaoAnalisar = fundo.querySelector(
-      modoIA === "pro" ? "#tcp-ia-analisar-pro" : "#tcp-ia-analisar");
-    botaoAnalisar.addEventListener("click", function () {
-      mostrarResultado(modoIA === "pro" ? "pro" : "livre");
+    /* Botão único: análise do modelo, que também navega por comando. */
+    fundo.querySelector("#tcp-ia-analisar-pro").addEventListener("click", function () {
+      mostrarResultado("pro");
     });
     var painel = fundo.querySelector(".tcp-ia-painel"); painel.setAttribute("tabindex", "-1"); painel.focus({ preventScroll: true });
   }
@@ -940,8 +887,7 @@
         : "") +
       '<p class="tcp-ia-popup-nota">Na demonstração, são informações do modelo ' +
       "salvas só neste aparelho — nada é enviado. No plano pago, o " + nomeIA() +
-      (modoIA === "pro" ? " (adicional)" : ", incluído no plano,") +
-      " mostra este aviso de pendências no primeiro acesso do " +
+      ", já incluído, mostra este aviso de pendências no primeiro acesso do " +
       "dia com os dados reais da empresa.</p>" +
       '<div class="tcp-ia-popup-botoes">' +
       '<button type="button" class="tcp-ia-popup-abrir" id="tcp-ia-popup-abrir">' +
@@ -972,10 +918,9 @@
   if (!/[?&]ia-foto=1\b/.test(location.search))
     setTimeout(mostrarPopupPrimeiroAcesso, 600);
 
-  /* Atalho para foto/divulgação: ?ia-foto=1 abre como Analisar IA PRO, cria
+  /* Atalho para foto/divulgação: ?ia-foto=1 abre o Analisar IA PRO, cria
      o lembrete de exemplo e analisa. */
   if (/[?&]ia-foto=1\b/.test(location.search)) {
-    modoIA = "pro"; pintarBotao();
     abrir();
     var pedidoFoto = fundo.querySelector("#tcp-ia-pedido");
     pedidoFoto.value = cfg.exemploLembrete;
