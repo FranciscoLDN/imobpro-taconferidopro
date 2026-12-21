@@ -269,6 +269,7 @@ td.r,th.r{text-align:right}
 .tcp-pro{color:#00a85c !important;display:inline !important}
 .tcp-check{color:#17c964 !important;font-weight:900;margin-left:1px;display:inline !important}
 </style>
+<link rel="stylesheet" href="assistente-ia-demo.css">
 </head>
 <body>
 <div class="app">
@@ -2136,5 +2137,76 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 }
 
 </script>
+<script>window.TCP_IA_DEMO = {
+ "slug": "imobpro-imobiliaria",
+ "intro": "Ajuda no sistema todo: leads e funil, imóveis, locações, comissões e financeiro. É apoio à decisão — confira antes de cobrar ou enviar qualquer mensagem.",
+ "exemploLembrete": "me lembra amanhã às 9h de ligar para o lead do apartamento",
+ "exemploPergunta": "quais leads estão parados?",
+ "focos": [
+  {
+   "id": "resumo",
+   "label": "Resumo do dia",
+   "resumo": "Retrato de exemplo: 4 leads novos aguardando primeiro contato, 1 aluguel vencido e 2 visitas marcadas para hoje.",
+   "alertas": [
+    "4 leads sem primeiro contato (exemplo).",
+    "1 aluguel vencido há 5 dias."
+   ],
+   "acoes": [
+    "Distribuir os leads novos pelo rodízio e ligar hoje.",
+    "Cobrar o aluguel vencido com a mensagem sugerida."
+   ],
+   "lembretes": [
+    "Confirmar as 2 visitas de hoje com os clientes."
+   ]
+  },
+  {
+   "id": "leads",
+   "label": "Leads e funil",
+   "resumo": "Exemplo: o funil está travado na etapa de visita — vários leads parados há mais de 14 dias.",
+   "alertas": [
+    "6 leads parados há mais de 14 dias (exemplo)."
+   ],
+   "acoes": [
+    "Retomar os leads parados com uma novidade de imóvel.",
+    "Mover para perdido quem não responde após 3 tentativas."
+   ],
+   "lembretes": [
+    "Revisar o rodízio de leads da equipe."
+   ]
+  },
+  {
+   "id": "locacoes",
+   "label": "Imóveis e locações",
+   "resumo": "Exemplo: 1 contrato vence no mês que vem e 2 imóveis estão parados há mais de 60 dias.",
+   "alertas": [
+    "1 contrato de locação perto do vencimento.",
+    "2 imóveis sem visita há mais de 60 dias."
+   ],
+   "acoes": [
+    "Falar com o inquilino sobre renovação.",
+    "Revisar preço e fotos dos imóveis parados."
+   ],
+   "lembretes": [
+    "Agendar vistoria do imóvel que vai vagar."
+   ]
+  },
+  {
+   "id": "cobranca",
+   "label": "Cobrança sugerida",
+   "resumo": "Exemplo: cobre o aluguel vencido hoje, com mensagem educada e prazo claro.",
+   "alertas": [
+    "1 aluguel vencido há 5 dias."
+   ],
+   "acoes": [
+    "Enviar a mensagem abaixo, conferir e mandar um a um."
+   ],
+   "lembretes": [
+    "Sem pagamento em 2 dias, acionar o fiador conforme o contrato."
+   ],
+   "cobranca": "Olá! Tudo bem? O aluguel deste mês ainda consta em aberto aqui na imobiliária. Consegue regularizar hoje? Se já pagou, me manda o comprovante que baixo na hora. Obrigado!"
+  }
+ ]
+};</script>
+<script src="assistente-ia-demo.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-const CACHE = "imobpro-imobiliaria-v10-email-contato";
-const ARQUIVOS = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
+const CACHE = "imobpro-imobiliaria-v12-assistente-ia-modelo";
+const ARQUIVOS = ["./", "index.html", "assistente-ia-demo.css", "assistente-ia-demo.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
 });
