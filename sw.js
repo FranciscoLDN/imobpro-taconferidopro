@@ -1,4 +1,4 @@
-const CACHE = "imobpro-imobiliaria-v15-ia-executar-pendencias";
+const CACHE = "imobpro-imobiliaria-v17-ia-pergunta-navega-telas";
 const ARQUIVOS = ["./", "index.html", "assistente-ia-demo.css", "assistente-ia-demo.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
