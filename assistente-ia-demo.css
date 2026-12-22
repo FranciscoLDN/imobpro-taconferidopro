@@ -138,3 +138,19 @@
 
 /* Destaque temporário da tela aberta pelo Ir/Executar (só visual). */
 .tcp-ia-destaque{outline:3px solid #1cc75c!important;outline-offset:4px;border-radius:8px;transition:outline-color .3s ease}
+
+/* Cartão de ação da IA no celular: texto em largura total e botão
+   embaixo — nunca texto espremido ao lado do botão. */
+@media(max-width:560px){
+  .tcp-ia-acoes li{flex-direction:column;align-items:stretch}
+  .tcp-ia-acao-texto{flex:none;width:100%;overflow-wrap:break-word}
+  .tcp-ia-acoes li .tcp-ia-executar{align-self:flex-start}
+  .tcp-ia-pendencias li{flex-direction:column;align-items:flex-start}
+  .tcp-ia-pend-nome{flex:none;width:100%}
+  .tcp-ia-popup-lista li{flex-direction:column;align-items:flex-start}
+  .tcp-ia-lista-lembretes li{flex-direction:column;align-items:stretch}
+  .tcp-ia-lista-lembretes .acoes{justify-content:flex-start}
+  .tcp-ia-lista-lembretes .acoes button{flex:1 1 0;min-width:0}
+  .tcp-ia-acao-feito,.tcp-ia-texto-final{flex:none;width:100%;box-sizing:border-box}
+  .tcp-ia-pend-etapa{flex:none;width:100%;box-sizing:border-box}
+}
