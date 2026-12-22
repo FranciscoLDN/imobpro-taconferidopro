@@ -154,3 +154,10 @@
   .tcp-ia-acao-feito,.tcp-ia-texto-final{flex:none;width:100%;box-sizing:border-box}
   .tcp-ia-pend-etapa{flex:none;width:100%;box-sizing:border-box}
 }
+
+/* Botão da IA acima do menu inferior no celular (menu: 66px medidos):
+   nunca cobre as opções de baixo. */
+@media(max-width:720px){
+  .tcp-ia-botao{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:.8rem}
+  body:has(.tcp-ia-botao) main.main{padding-bottom:calc(144px + env(safe-area-inset-bottom,0px))}
+}
