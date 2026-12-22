@@ -1,0 +1,32 @@
+{
+  "background_color": "#f4f6fa",
+  "description": "CRM gratuito para corretor imobiliário",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "purpose": "any maskable",
+      "sizes": "192x192",
+      "src": "./icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any maskable",
+      "sizes": "512x512",
+      "src": "./icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "ImobPro CRM",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "ImobPro",
+  "start_url": "./",
+  "theme_color": "#0b1f3a"
+}
