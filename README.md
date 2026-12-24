@@ -152,3 +152,14 @@ funciona offline depois da primeira abertura.
 - Preços preservados: R$ 179/mês e R$ 279/mês, Analisar IA PRO incluída com
   600 análises/mês, banner permanente de demonstração. Cache
   `imobpro-imobiliaria-v25-fase1-automacoes`.
+
+## Correção de nomenclatura (v26, 2026-12-24 — pacote local, não publicado)
+
+- Auditoria 2026-12-24, item 4: a frase do rodapé da tela Leads e funil
+  agora diz **"O gerente cobra o corretor daqui mesmo"**.
+  Nomenclatura do Francisco é **gerente** para esse cargo, sempre. Varredura em todas
+  as superfícies do cliente (tela, IA de modelo, PDF/Excel, mensagens
+  prontas de WhatsApp): era a única ocorrência; as demais já diziam gerente.
+- Sem preço velho: tela não mostra preço; referência segue R$ 179/mês e
+  R$ 279/mês, Analisar IA PRO incluída (600 análises/mês), modal da IA só
+  abre no clique (v25 preservado). Cache `imobpro-imobiliaria-v26-gerente`.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f3a">
-<meta name="tcp-version" content="imobpro-imobiliaria-v25-fase1-automacoes-2026-12-23">
+<meta name="tcp-version" content="imobpro-imobiliaria-v26-gerente-2026-12-24">
 <title>ImobPro Imobiliária — Tá ConferidoPro</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -851,7 +851,7 @@ function telaLeads(){
     return `<div class="col"><h3>${e}<span class="count">${col.length}</span></h3>
       ${col.map(leadCard).join("") || '<p class="muted" style="padding:4px">Nenhum lead aqui.</p>'}</div>`;
   }).join("")}</div>
-  <p class="muted" style="margin-top:14px">Lead com borda amarela está sem retorno há 3 dias ou mais (ou entrou e ninguém falou com ele). O gestor cobra o corretor daqui mesmo.</p>`;
+  <p class="muted" style="margin-top:14px">Lead com borda amarela está sem retorno há 3 dias ou mais (ou entrou e ninguém falou com ele). O gerente cobra o corretor daqui mesmo.</p>`;
 }
 function avancarLead(id){
   const l = db.leads.find(x=>x.id===id);
