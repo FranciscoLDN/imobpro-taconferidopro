@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f3a">
+<meta name="tcp-version" content="imobpro-imobiliaria-v25-fase1-automacoes-2026-12-23">
 <title>ImobPro Imobiliária — Tá ConferidoPro</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -127,14 +128,14 @@ tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right}
 
 /* modal / toast */
-.overlay{position:fixed;inset:0;background:rgba(8,20,40,.55);display:none;place-items:end center;z-index:50}
+.overlay{position:fixed;inset:0;background:rgba(8,20,40,.55);display:none;place-items:end center;z-index:9995}
 .overlay.open{display:grid}
 .sheet{background:#fff;width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:22px}
 .sheet .close{float:right;font-size:22px;color:var(--muted);padding:2px 8px}
 .msgbox{background:#e9fbeF;border:1px solid #bfe8cd;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:14.5px;margin:12px 0}
 .emailbox{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;margin:12px 0}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;
-  padding:13px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  padding:13px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:9996;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .full{grid-column:1/-1}
@@ -265,6 +266,19 @@ td.r,th.r{text-align:right}
   .kpi .val{font-size:21px}
 }
 
+
+/* Fase 1: fila Hoje, atalhos e memória da empresa */
+.atalhos{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.fila-card{border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.fila-card.urgente{border-left-color:var(--red)}
+.fila-card .fila-top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.fila-card .fila-titulo{font-weight:800;flex:1;min-width:min(220px,100%)}
+.fila-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.fila-acts .mini{padding:9px 13px;font-size:13px}
+.mini.aprovar{background:var(--green);color:#fff}
+.mini.ignorar{background:#fff;border:1px solid var(--line);color:var(--muted)}
+.memoria-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+@media(max-width:720px){.memoria-grid{grid-template-columns:1fr}.fila-acts .mini{flex:1;text-align:center}}
 /* Padrão logo Tá ConferidoPro: Pro + check verdes */
 .tcp-pro{color:#00a85c !important;display:inline !important}
 .tcp-check{color:#17c964 !important;font-weight:900;margin-left:1px;display:inline !important}
@@ -318,13 +332,13 @@ function seed(){
       {id:"i8", codigo:"LO-0915", titulo:"Casa 3 dorm. — Santa Gertrudes", bairro:"Santa Gertrudes", preco:3100, tipo:"Casa", quartos:3, banheiros:2, vagas:2, area:140, status:"Disponível", finalidade:"Locação", cor:["#8d6e63","#c9a99b"], emoji:"🏠"},
     ],
     leads: [
-      {id:"l1", nome:"Fernanda Rocha", fone:"5511998123401", origem:"ZAP Imóveis", imovelId:"i1", corretorId:"c1", etapa:"Visita", entrada:dISO(-6), ultimoContato:dISO(-1), obs:"Quer visitar no sábado de manhã. Financiamento pré-aprovado."},
-      {id:"l2", nome:"Carlos Eduardo Mendes", fone:"5511998123402", origem:"Viva Real", imovelId:"i2", corretorId:"c2", etapa:"Contato", entrada:dISO(-9), ultimoContato:dISO(-5), obs:"Pediu fotos do quintal e da garagem."},
-      {id:"l3", nome:"Patrícia Gomes", fone:"5511998123403", origem:"Indicação", imovelId:"i4", corretorId:"c3", etapa:"Proposta", entrada:dISO(-14), ultimoContato:dISO(0), obs:"Proposta de R$ 1.180.000 em análise pelo proprietário."},
-      {id:"l4", nome:"André Luiz Santos", fone:"5511998123404", origem:"OLX", imovelId:"i5", corretorId:"c4", etapa:"Novo", entrada:dISO(0), ultimoContato:null, obs:"Primeiro imóvel, usa FGTS."},
-      {id:"l5", nome:"Beatriz Nogueira", fone:"5511998123405", origem:"Instagram", imovelId:"i3", corretorId:"c1", etapa:"Visita", entrada:dISO(-4), ultimoContato:dISO(-3), obs:"Gostou do apartamento, quer levar a mãe para ver."},
-      {id:"l6", nome:"Roberto Vieira", fone:"5511998123406", origem:"ZAP Imóveis", imovelId:"i8", corretorId:"c2", etapa:"Contato", entrada:dISO(-2), ultimoContato:dISO(-2), obs:"Procura casa para alugar perto do trabalho."},
-      {id:"l7", nome:"Camila Duarte", fone:"5511998123407", origem:"Site da imobiliária", imovelId:"i1", corretorId:"c3", etapa:"Novo", entrada:dISO(-1), ultimoContato:null, obs:"Pediu simulação de financiamento."},
+      {id:"l1", nome:"Fernanda Rocha", fone:"5511998123401", origem:"ZAP Imóveis", imovelId:"i1", corretorId:"c1", etapa:"Visita", entrada:dISO(-6), ultimoContato:dISO(-1), obs:"Quer visitar no sábado de manhã. Financiamento pré-aprovado.", proximaAcao:"Confirmar visita de sábado", proximaData:dISO(0), tentativas:[{data:dISO(-1),canal:"WhatsApp",resultado:"Respondeu"}], promessa:null},
+      {id:"l2", nome:"Carlos Eduardo Mendes", fone:"5511998123402", origem:"Viva Real", imovelId:"i2", corretorId:"c2", etapa:"Contato", entrada:dISO(-9), ultimoContato:dISO(-5), obs:"Pediu fotos do quintal e da garagem.", proximaAcao:"Retomar e agendar visita", proximaData:dISO(-2), tentativas:[{data:dISO(-5),canal:"WhatsApp",resultado:"Enviou, sem resposta"}], promessa:{data:dISO(-1),texto:"Prometeu responder sobre a visita"}},
+      {id:"l3", nome:"Patrícia Gomes", fone:"5511998123403", origem:"Indicação", imovelId:"i4", corretorId:"c3", etapa:"Proposta", entrada:dISO(-14), ultimoContato:dISO(0), obs:"Proposta de R$ 1.180.000 em análise pelo proprietário.", proximaAcao:"Cobrar retorno da proposta", proximaData:dISO(1), tentativas:[{data:dISO(0),canal:"Ligação",resultado:"Respondeu"}], promessa:null},
+      {id:"l4", nome:"André Luiz Santos", fone:"5511998123404", origem:"OLX", imovelId:"i5", corretorId:"c4", etapa:"Novo", entrada:dISO(0), ultimoContato:null, obs:"Primeiro imóvel, usa FGTS.", proximaAcao:"Primeiro contato", proximaData:dISO(0), tentativas:[], promessa:null},
+      {id:"l5", nome:"Beatriz Nogueira", fone:"5511998123405", origem:"Instagram", imovelId:"i3", corretorId:"c1", etapa:"Visita", entrada:dISO(-4), ultimoContato:dISO(-3), obs:"Gostou do apartamento, quer levar a mãe para ver.", proximaAcao:"Confirmar visita com a mãe", proximaData:dISO(-1), tentativas:[{data:dISO(-3),canal:"WhatsApp",resultado:"Respondeu"}], promessa:null},
+      {id:"l6", nome:"Roberto Vieira", fone:"5511998123406", origem:"ZAP Imóveis", imovelId:"i8", corretorId:"c2", etapa:"Contato", entrada:dISO(-2), ultimoContato:dISO(-2), obs:"Procura casa para alugar perto do trabalho.", proximaAcao:"Agendar visita", proximaData:dISO(0), tentativas:[{data:dISO(-2),canal:"WhatsApp",resultado:"Respondeu"}], promessa:null},
+      {id:"l7", nome:"Camila Duarte", fone:"5511998123407", origem:"Site da imobiliária", imovelId:"i1", corretorId:"c3", etapa:"Novo", entrada:dISO(-1), ultimoContato:null, obs:"Pediu simulação de financiamento.", proximaAcao:"Primeiro contato com simulação", proximaData:dISO(-1), tentativas:[], promessa:null},
     ],
     vendas: [
       {id:"v1", imovelId:"i6", cliente:"Família Tavares", corretorId:"c1", valor:705000, comissaoPct:6, corretorPct:40, data:dISO(-12), status:"Recebida"},
@@ -332,7 +346,8 @@ function seed(){
     ],
     contas: [
       {id:"f1", tipo:"Receber", descricao:"Comissão venda CA-0418 (parcela 1/2)", valor:21150, vencimento:dISO(-10), status:"Pago", dataBaixa:dISO(-9), origemTipo:"comissao", categoria:"Comissões"},
-      {id:"f2", tipo:"Receber", descricao:"Comissão venda AP-2210", valor:22920, vencimento:dISO(9), status:"Aberto", origemTipo:"comissao", categoria:"Comissões"},
+      {id:"f2", tipo:"Receber", descricao:"Comissão venda AP-2210", valor:22920, vencimento:dISO(9), status:"Aberto", origemTipo:"comissao", origemId:"v2", categoria:"Comissões"},
+      {id:"f8", tipo:"Pagar", descricao:"Repasse comissões — Mariana Costa (AP-2210)", valor:9168, vencimento:dISO(14), status:"Aberto", origemTipo:"comissao", origemId:"v2", categoria:"Comissões"},
       {id:"f3", tipo:"Receber", descricao:"Taxas de administração de locação", valor:1840, vencimento:dISO(4), status:"Aberto", origemTipo:"locacao", categoria:"Locação"},
       {id:"f4", tipo:"Pagar", descricao:"Aluguel do escritório", valor:3800, vencimento:dISO(6), status:"Aberto", origemTipo:"manual", categoria:"Estrutura"},
       {id:"f5", tipo:"Pagar", descricao:"Anúncios nos portais (ZAP/Viva Real)", valor:1290, vencimento:dISO(2), status:"Aberto", origemTipo:"manual", categoria:"Marketing"},
@@ -340,9 +355,9 @@ function seed(){
       {id:"f7", tipo:"Pagar", descricao:"Internet e telefones", valor:420, vencimento:dISO(-4), status:"Pago", dataBaixa:dISO(-4), origemTipo:"manual", categoria:"Estrutura"},
     ],
     contratos: [
-      {id:"k1", imovelId:"i7", inquilino:"Lucas Pereira", fone:"5511998123411", proprietario:"Sra. Helena Duarte", aluguel:2200, taxaAdmPct:10, vencimentoDia:10, proximoVencimento:dISO(2), status:"A vencer", repasseStatus:"Aguardando aluguel"},
-      {id:"k2", imovelId:"i8", inquilino:"Família Oliveira", fone:"5511998123412", proprietario:"Sr. Marcos Antunes", aluguel:3100, taxaAdmPct:10, vencimentoDia:5, proximoVencimento:dISO(-3), status:"Atrasado", repasseStatus:"Aguardando aluguel"},
-      {id:"k3", imovelId:"i3", inquilino:"—", fone:"", proprietario:"Sr. Paulo Ribeiro", aluguel:1950, taxaAdmPct:10, vencimentoDia:15, proximoVencimento:dISO(12), status:"Em dia", repasseStatus:"Repasse feito"},
+      {id:"k1", imovelId:"i7", inquilino:"Lucas Pereira", fone:"5511998123411", proprietario:"Sra. Helena Duarte", aluguel:2200, taxaAdmPct:10, vencimentoDia:10, proximoVencimento:dISO(2), status:"A vencer", repasseStatus:"Aguardando aluguel", tentativas:[], promessa:null},
+      {id:"k2", imovelId:"i8", inquilino:"Família Oliveira", fone:"5511998123412", proprietario:"Sr. Marcos Antunes", aluguel:3100, taxaAdmPct:10, vencimentoDia:5, proximoVencimento:dISO(-3), status:"Atrasado", repasseStatus:"Aguardando aluguel", tentativas:[{data:dISO(-2),canal:"WhatsApp",resultado:"Enviou, sem resposta"}], promessa:{data:dISO(-1),texto:"Prometeu pagar o aluguel"}},
+      {id:"k3", imovelId:"i3", inquilino:"—", fone:"", proprietario:"Sr. Paulo Ribeiro", aluguel:1950, taxaAdmPct:10, vencimentoDia:15, proximoVencimento:dISO(12), status:"Em dia", repasseStatus:"Repasse feito", tentativas:[], promessa:null},
     ],
     bancos: [
       {id:"b1", nome:"Banco Exemplo", agencia:"0001", conta:"12345-6", saldo:18450, ativo:true},
@@ -353,6 +368,12 @@ function seed(){
       {id:"e3", desc:"TARIFA BANCÁRIA", value:-49.90, date:dISO(-2), contaId:null, conferido:false, origem:"exemplo", bancoId:"b1", bancoNome:"Banco Exemplo"},
     ],
     portalPool: 0,
+    filaAdiada: {},
+    memoriaEmpresa: {
+      regras: "Lead novo: primeiro contato no mesmo dia. Visita só com confirmação no WhatsApp.",
+      horarios: "Seg a sex, 8h às 18h · Sáb, 8h às 12h",
+      tom: "Educado e direto, sem pressionar. Cobrança de aluguel sempre um a um.",
+    },
   };
 }
 const PORTAL_NOVOS = [
@@ -378,6 +399,18 @@ if(!Array.isArray(db.bancos) || !db.bancos.length)
 if(!Array.isArray(db.extrato)) db.extrato = [];
 db.extrato.forEach(e=>{ if(!e.bancoId){ e.bancoId = db.bancos[0].id; e.bancoNome = e.bancoNome || db.bancos[0].nome; } });
 (db.contas||[]).forEach(c=>{ if(c.status==="Pago" && !c.dataBaixa) c.dataBaixa = c.vencimento; });
+/* Fase 1: dados antigos ganham fila, memória, próxima ação e tentativas */
+if(!db.filaAdiada || typeof db.filaAdiada!=="object") db.filaAdiada = {};
+if(!db.memoriaEmpresa) db.memoriaEmpresa = {regras:"",horarios:"",tom:""};
+(db.leads||[]).forEach(l=>{
+  if(!Array.isArray(l.tentativas)) l.tentativas = [];
+  if(l.promessa===undefined) l.promessa = null;
+  if(!l.proximaAcao){ const sug = sugestaoProximaLead(l.etapa); l.proximaAcao = sug.acao; l.proximaData = l.proximaData || sug.data; }
+});
+(db.contratos||[]).forEach(k=>{
+  if(!Array.isArray(k.tentativas)) k.tentativas = [];
+  if(k.promessa===undefined) k.promessa = null;
+});
 let tela = "painel";
 let showConferidos = false;
 let ofxPreview = null, ofxError = "", ofxBancoId = null, lancOrigem = "extrato";
@@ -399,6 +432,50 @@ const imovel = id => db.imoveis.find(i=>i.id===id) || {titulo:"Imóvel removido"
 const iniciais = nome => nome.split(" ").filter(Boolean).slice(0,2).map(p=>p[0]).join("").toUpperCase();
 const uid = p => p + Date.now().toString(36) + Math.floor(Math.random()*999);
 const semRetorno = l => l.etapa!=="Fechado" && (l.ultimoContato ? diasDesde(l.ultimoContato)>=3 : diasDesde(l.entrada)>=1);
+/* Próxima ação sugerida por etapa (Fase 1): nenhum lead fica sem retorno marcado */
+function sugestaoProximaLead(etapa){
+  return {
+    "Novo":{acao:"Primeiro contato",data:dISO(0)},
+    "Contato":{acao:"Agendar visita",data:dISO(1)},
+    "Visita":{acao:"Confirmar visita / pedir retorno",data:dISO(1)},
+    "Proposta":{acao:"Cobrar retorno da proposta",data:dISO(2)},
+    "Fechado":{acao:"Pós-venda",data:dISO(7)},
+  }[etapa] || {acao:"Retomar contato",data:dISO(1)};
+}
+/* Rodízio só entre corretores ativos */
+function proximoCorretor(){
+  const ativos = db.corretores.filter(c=>c.ativo!==false);
+  if(!ativos.length) return db.corretores[0];
+  for(let n=0;n<db.corretores.length;n++){
+    const c = db.corretores[(db.rodizio+n)%db.corretores.length];
+    if(c.ativo!==false) return c;
+  }
+  return ativos[0];
+}
+function avancarRodizio(c){
+  const i = db.corretores.findIndex(x=>x.id===c.id);
+  db.rodizio = i>=0 ? i+1 : db.rodizio+1;
+}
+/* Status da locação derivado da data (não fica parado com os dias) */
+function statusLocacao(k){
+  const dias = diasDesde(k.proximoVencimento);
+  if(k.repasseStatus==="Aguardando repasse") return dias>0 ? "Atrasado" : "Em dia";
+  if(dias>0) return "Atrasado";
+  if(dias>=-5) return "A vencer";
+  return "Em dia";
+}
+/* Ciclo mensal: repasse feito + vencimento chegando = novo ciclo aguardando aluguel */
+function sincronizarCiclosLocacao(){
+  let mudou=false;
+  (db.contratos||[]).forEach(k=>{
+    const st = statusLocacao(k);
+    if(k.status!==st){ k.status=st; mudou=true; }
+    if(k.repasseStatus==="Repasse feito" && diasDesde(k.proximoVencimento)>=-5){
+      k.repasseStatus="Aguardando aluguel"; mudou=true;
+    }
+  });
+  return mudou;
+}
 
 function toast(msg){
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
@@ -441,7 +518,7 @@ document.addEventListener("click", e => {
 const pillStatus = s => ({
   "Disponível":"green","Reservado":"amber","Vendido":"gray","Alugado":"blue",
   "Em dia":"green","A vencer":"amber","Atrasado":"red","Pago":"green","Aberto":"amber",
-  "Recebida":"green","A receber":"amber","Repasse feito":"green","Aguardando aluguel":"amber",
+  "Recebida":"green","A receber":"amber","Repasse feito":"green","Aguardando aluguel":"amber","Aguardando repasse":"amber",
 }[s] || "gray");
 const pill = s => `<span class="pill ${pillStatus(s)}">${esc(s)}</span>`;
 const avatar = c => `<div class="avatar" style="background:${c.cor}">${iniciais(c.nome)}</div>`;
@@ -451,6 +528,117 @@ const foneEdit = f => { const d=String(f||"").replace(/\D/g,""); return d.length
 const foneSalvar = f => { const d=String(f||"").replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,""); return d ? "55"+d : ""; };
 function irPara(t){ tela=t; render(); window.scrollTo(0,0); }
 
+/* ================= FILA HOJE (Fase 1) =================
+   Junta lead novo/sem retorno, visita, aluguel, repasse e comissão numa fila
+   só, priorizada, sem duplicar o mesmo fato. Aprovar prepara/abre a ação
+   (WhatsApp um a um, tela de origem) — nunca marca pago/recebido, nunca
+   envia sozinho. Ignorar = lembrar amanhã. */
+function filaHoje(){
+  sincronizarCiclosLocacao();
+  const itens=[];
+  const add=(chave,prioridade,selo,titulo,detalhe,aprovarLabel,aprovar,editar,urgente)=>
+    itens.push({chave,prioridade,selo,titulo,detalhe,aprovarLabel,aprovar,editar,urgente:!!urgente});
+  db.leads.filter(l=>l.etapa!=="Fechado").forEach(l=>{
+    const c=corretor(l.corretorId), i=imovel(l.imovelId);
+    const promessaVencida = l.promessa && diasDesde(l.promessa.data)>0;
+    const visitaHoje = l.etapa==="Visita" && l.proximaData && diasDesde(l.proximaData)>=0;
+    if(l.etapa==="Novo" && !l.ultimoContato){
+      add("lead-novo-"+l.id, promessaVencida?1:2, "Lead novo",
+        l.nome+" aguarda o 1º contato",
+        i.codigo+" · "+l.origem+" · corretor "+c.nome+" · entrou "+fmtData(l.entrada)+(l.tentativas.length?" · "+l.tentativas.length+" tentativa(s)":""),
+        "Aprovar · preparar WhatsApp", `whatsLead('${l.id}')`, `formLead('${l.id}')`, diasDesde(l.entrada)>=1);
+    } else if(visitaHoje){
+      add("visita-"+l.id, 2, "Visita",
+        "Confirmar visita de "+l.nome,
+        i.codigo+" · "+(l.proximaAcao||"confirmar visita")+" · "+fmtData(l.proximaData)+" · corretor "+c.nome,
+        "Aprovar · preparar WhatsApp", `whatsLead('${l.id}')`, `detalheLead('${l.id}')`, diasDesde(l.proximaData)>0);
+    } else if(semRetorno(l) || promessaVencida || (l.proximaData && diasDesde(l.proximaData)>0)){
+      add("lead-retorno-"+l.id, promessaVencida?1:3, promessaVencida?"Promessa vencida":"Sem retorno",
+        l.nome+" sem retorno ("+l.etapa+")",
+        i.codigo+" · corretor "+c.nome+(l.ultimoContato?" · último contato "+fmtData(l.ultimoContato):" · sem contato ainda")
+          +(l.proximaAcao?" · próxima: "+l.proximaAcao+(l.proximaData?" "+fmtData(l.proximaData):""):"")
+          +(l.promessa?" · "+l.promessa.texto+" ("+fmtData(l.promessa.data)+")":"")
+          +(l.tentativas.length?" · "+l.tentativas.length+" tentativa(s)":""),
+        "Aprovar · preparar WhatsApp", `whatsLead('${l.id}')`, `detalheLead('${l.id}')`, promessaVencida);
+    }
+  });
+  db.contratos.forEach(k=>{
+    const i=imovel(k.imovelId), st=statusLocacao(k);
+    const promessaVencida = k.promessa && diasDesde(k.promessa.data)>0;
+    if(k.repasseStatus==="Aguardando repasse"){
+      add("repasse-"+k.id, 3, "Repasse",
+        "Repasse de "+brl2(repasse(k))+" para "+k.proprietario,
+        i.codigo+" · aluguel recebido, repasse aguardando sua confirmação na Locação",
+        "Aprovar · revisar repasse", `irPara('locacao')`, `formContrato('${k.id}')`, false);
+    } else if(st==="Atrasado" || (st==="A vencer" && diasDesde(k.proximoVencimento)>=-2) || promessaVencida){
+      add("aluguel-"+k.id, st==="Atrasado"?1:4, st==="Atrasado"?"Aluguel atrasado":"Aluguel vencendo",
+        "Aluguel de "+k.inquilino+" — "+brl2(k.aluguel),
+        i.codigo+" · vence "+fmtData(k.proximoVencimento)
+          +(k.promessa?" · "+k.promessa.texto+" ("+fmtData(k.promessa.data)+")":"")
+          +(k.tentativas.length?" · "+k.tentativas.length+" tentativa(s)":""),
+        "Aprovar · preparar WhatsApp", `whatsAluguel('${k.id}')`, `formContrato('${k.id}')`, st==="Atrasado");
+    }
+  });
+  db.vendas.filter(v=>v.status==="A receber").forEach(v=>{
+    add("comissao-"+v.id, 4, "Comissão",
+      "Comissão a receber de "+brl(comissaoTotal(v))+" — "+imovel(v.imovelId).codigo,
+      v.cliente+" · corretor "+corretor(v.corretorId).nome+" · venda de "+fmtData(v.data)+" · conferir em Comissões (não marca recebida sozinho)",
+      "Aprovar · revisar comissão", `irPara('comissoes')`, `irPara('comissoes')`, false);
+  });
+  return itens
+    .filter(it=>!(db.filaAdiada[it.chave] && db.filaAdiada[it.chave]>dISO(0)))
+    .sort((a,b)=>a.prioridade-b.prioridade);
+}
+function ignorarFila(chave){
+  db.filaAdiada[chave]=dISO(1); save(); render();
+  toast("Ignorado por hoje. Lembro amanhã.");
+}
+function filaHojeHTML(){
+  const itens=filaHoje();
+  const card=it=>`<div class="fila-card ${it.urgente?"urgente":""}">
+    <div class="fila-top"><span class="pill ${it.urgente?"red":"amber"}">${esc(it.selo)}</span>
+      <span class="fila-titulo">${esc(it.titulo)}</span></div>
+    <div class="muted" style="margin-top:6px">${esc(it.detalhe)}</div>
+    <div class="fila-acts">
+      <button class="mini aprovar" onclick="${it.aprovar}">${esc(it.aprovarLabel)}</button>
+      <button class="mini" onclick="${it.editar}">Editar</button>
+      <button class="mini ignorar" onclick="ignorarFila('${it.chave}')">Ignorar · lembrar amanhã</button>
+    </div></div>`;
+  if(!itens.length) return `<div class="section"><h2>Hoje na imobiliária</h2>
+    <div class="card">✓ Nada pedindo você agora. Lead novo, visita, aluguel, repasse e comissão aparecem aqui quando precisarem.</div></div>`;
+  const visiveis=itens.slice(0,5), resto=itens.slice(5);
+  return `<div class="section" style="margin-top:0"><h2>Hoje na imobiliária <span class="pill amber">${itens.length}</span></h2>
+    <p class="muted" style="margin:-4px 0 12px">O sistema monta a fila; você aprova, edita ou ignora. Aprovar prepara a mensagem/tela — enviar e baixar dinheiro continuam sendo seus, um a um.</p>
+    ${visiveis.map(card).join("")}
+    ${resto.length?`<details class="more"><summary>Ver mais ${resto.length} item(ns) da fila</summary><div style="margin-top:10px">${resto.map(card).join("")}</div></details>`:""}
+  </div>`;
+}
+function memoriaEmpresaHTML(){
+  const m=db.memoriaEmpresa||{};
+  const bloco=(titulo,valor)=>`<div><div class="muted" style="font-weight:700">${titulo}</div>
+    <div>${valor?esc(valor):'<span class="muted">Não preenchido ainda.</span>'}</div></div>`;
+  return `<div class="section"><div class="row" style="margin-bottom:12px"><h2 class="grow">Memória da empresa</h2>
+    <button class="btn small ghost" onclick="formMemoriaEmpresa()">Editar (gerente)</button></div>
+    <div class="card"><p class="muted">Regras da casa, salvas neste aparelho para a equipe seguir o mesmo padrão.</p>
+    <div class="memoria-grid">${bloco("Regras",m.regras)}${bloco("Horários",m.horarios)}${bloco("Tom de atendimento",m.tom)}</div></div></div>`;
+}
+function formMemoriaEmpresa(){
+  const m=db.memoriaEmpresa||{};
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button><h2>Memória da empresa</h2>
+  <p class="muted" style="margin-top:6px">Só o gerente edita. Fica salva neste aparelho (demonstração) e orienta a equipe.</p>
+  <form onsubmit="salvarMemoriaEmpresa(event)">
+    <label>Regras da casa</label><textarea name="regras" rows="3" placeholder="Ex.: lead novo, primeiro contato no mesmo dia">${esc(m.regras||"")}</textarea>
+    <label>Horários</label><input name="horarios" placeholder="Ex.: Seg a sex, 8h às 18h" value="${esc(m.horarios||"")}">
+    <label>Tom de atendimento e cobrança</label><textarea name="tom" rows="2" placeholder="Ex.: educado e direto, cobrança um a um">${esc(m.tom||"")}</textarea>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:18px">Salvar memória</button>
+  </form>`);
+}
+function salvarMemoriaEmpresa(ev){
+  ev.preventDefault(); const f=new FormData(ev.target);
+  db.memoriaEmpresa={regras:f.get("regras")||"",horarios:f.get("horarios")||"",tom:f.get("tom")||""};
+  save(); fecharSheet(); render(); toast("Memória da empresa salva.");
+}
+
 /* ================= PAINEL ================= */
 function telaPainel(){
   const leadsAtivos = db.leads.filter(l=>l.etapa!=="Fechado");
@@ -458,8 +646,7 @@ function telaPainel(){
   const disponiveis = db.imoveis.filter(i=>i.status==="Disponível").length;
   const receber = db.contas.filter(c=>c.tipo==="Receber"&&c.status==="Aberto").reduce((s,c)=>s+c.valor,0);
   const pagar = db.contas.filter(c=>c.tipo==="Pagar"&&c.status==="Aberto").reduce((s,c)=>s+c.valor,0);
-  const alugueis = db.contratos.filter(k=>k.status!=="Em dia");
-  const proximo = db.corretores[db.rodizio % db.corretores.length];
+  const proximo = proximoCorretor();
   return `
   <div class="topbar"><div class="grow">
     <h1>Olá, ${esc(db.agencia)} 👋</h1>
@@ -467,15 +654,16 @@ function telaPainel(){
   </div>
   <button class="btn navy" onclick="simularPortal()">📩 Simular lead de portal</button></div>
 
-  ${parados.length?`<div class="alertbar">⚠️<div class="grow"><b>${parados.length} lead(s) sem retorno</b>
-    <div class="muted">${parados.map(l=>esc(l.nome.split(" ")[0])+" ("+esc(corretor(l.corretorId).nome.split(" ")[0])+")").join(" · ")}</div></div>
-    <button class="btn small" onclick="irLeadsSemRetorno()">Cobrar retorno</button></div>`:""}
-  ${alugueis.length?`<div class="alertbar ${alugueis.some(k=>k.status==="Atrasado")?"red":""}">📄<div class="grow">
-    <b>${alugueis.length} aluguel(is) para acompanhar</b>
-    <div class="muted">${alugueis.map(k=>esc(k.inquilino)+" · vence "+fmtData(k.proximoVencimento)).join(" · ")}</div></div>
-    <button class="btn small ghost" data-tela="locacao">Ver locação</button></div>`:""}
-
-  <div class="grid kpis">
+  <div class="atalhos" aria-label="Atalhos">
+    <button class="btn small" onclick="novoLead()">+ Novo lead</button>
+    <button class="btn small ghost" onclick="formImovel()">+ Novo imóvel</button>
+    <button class="btn small ghost" onclick="irLeadsSemRetorno()">Leads sem retorno</button>
+    <button class="btn small ghost" data-tela="locacao">Locação e repasses</button>
+    <button class="btn small ghost" data-tela="financeiro">Financeiro</button>
+    <button class="btn small ghost" onclick="formMemoriaEmpresa()">Memória da empresa</button>
+  </div>
+  ${filaHojeHTML()}
+  <div class="grid kpis" style="margin-top:18px">
     <div class="card kpi"><div class="lbl">Leads ativos</div><div class="val">${leadsAtivos.length}</div>
       <div class="sub">${db.leads.filter(l=>l.etapa==="Novo").length} novo(s) aguardando 1º contato</div></div>
     <div class="card kpi ${parados.length?"alert":""}"><div class="lbl">Sem retorno</div><div class="val">${parados.length}</div>
@@ -493,7 +681,7 @@ function telaPainel(){
     </div>
     <details class="more"><summary>Ver detalhes da fila</summary>
       ${db.corretores.map((c,i)=>`<div class="kv"><span>${i+1}º · ${esc(c.nome)}</span>
-        <span>${db.leads.filter(l=>l.corretorId===c.id&&l.etapa!=="Fechado").length} lead(s) ativo(s)${c.id===proximo.id?" · <b>é o próximo</b>":""}</span></div>`).join("")}
+        <span>${c.ativo===false?"inativo · fora do rodízio · ":""}${db.leads.filter(l=>l.corretorId===c.id&&l.etapa!=="Fechado").length} lead(s) ativo(s)${c.id===proximo.id?" · <b>é o próximo</b>":""}</span></div>`).join("")}
     </details></div>
   </div>
 
@@ -503,7 +691,8 @@ function telaPainel(){
         ${e}: ${db.leads.filter(l=>l.etapa===e).length}</span>`).join('<span class="muted">→</span>')}
       <span class="grow"></span><button class="btn small ghost" data-tela="leads">Abrir funil</button>
     </div></div>
-  </div>`;
+  </div>
+  ${memoriaEmpresaHTML()}`;
 }
 function irLeadsSemRetorno(){ filtroLead = "Sem retorno"; tela = "leads"; render(); }
 
@@ -631,7 +820,10 @@ function leadCard(l){
       <div class="muted">${esc(i.codigo)} · ${esc(l.origem)}</div>
     </div>${parado?'<span class="pill amber">sem retorno</span>':""}</div>
     <div class="muted" style="margin-top:8px">Corretor: <b>${esc(c.nome)}</b><br>
-      Entrou em ${fmtData(l.entrada)}${l.ultimoContato?` · último contato ${fmtData(l.ultimoContato)}`:" · sem contato ainda"}</div>
+      Entrou em ${fmtData(l.entrada)}${l.ultimoContato?` · último contato ${fmtData(l.ultimoContato)}`:" · sem contato ainda"}
+      ${l.proximaAcao?`<br>Próxima ação: <b>${esc(l.proximaAcao)}</b>${l.proximaData?" · "+fmtData(l.proximaData):""}`:""}
+      ${l.tentativas&&l.tentativas.length?`<br>${l.tentativas.length} tentativa(s) registrada(s)`:""}
+      ${l.promessa?`<br>Promessa: ${esc(l.promessa.texto)} · ${fmtData(l.promessa.data)}`:""}</div>
     <div class="acts">
       <button class="mini wa" onclick="whatsLead('${l.id}')">💬 WhatsApp</button>
       ${idx<ETAPAS.length-1?`<button class="mini green" onclick="avancarLead('${l.id}')">Avançar → ${ETAPAS[idx+1]}</button>`:""}
@@ -646,7 +838,7 @@ function telaLeads(){
   let lista = db.leads;
   if(filtroLead==="Sem retorno") lista = lista.filter(semRetorno);
   else if(filtroLead!=="Todos") lista = lista.filter(l=>corretor(l.corretorId).nome===filtroLead);
-  const proximo = db.corretores[db.rodizio % db.corretores.length];
+  const proximo = proximoCorretor();
   return `
   <div class="topbar"><div class="grow"><h1>Leads e funil</h1>
     <p class="muted">Próximo lead do rodízio: <b>${esc(proximo.nome)}</b></p></div>
@@ -667,8 +859,11 @@ function avancarLead(id){
   if(idx >= ETAPAS.length-1) return;
   const nova = ETAPAS[idx+1];
   if(nova==="Fechado"){ fecharVenda(id); return; }
-  l.etapa = nova; l.ultimoContato = dISO(0); save(); render();
-  toast(l.nome.split(" ")[0] + " avançou para " + nova + ".");
+  l.etapa = nova;
+  const sug = sugestaoProximaLead(nova);
+  l.proximaAcao = sug.acao; l.proximaData = sug.data;
+  save(); render();
+  toast(l.nome.split(" ")[0] + " avançou para " + nova + ". Próxima ação: " + sug.acao + " (" + fmtData(sug.data) + ").");
 }
 function detalheLead(id){
   const l = db.leads.find(x=>x.id===id), c = corretor(l.corretorId), i = imovel(l.imovelId);
@@ -681,16 +876,19 @@ function detalheLead(id){
       <div class="kv"><span>Corretor (rodízio)</span><span>${esc(c.nome)}</span></div>
       <div class="kv"><span>Etapa</span><span>${esc(l.etapa)}</span></div>
       <div class="kv"><span>Último contato</span><span>${l.ultimoContato?fmtData(l.ultimoContato):"nenhum ainda"}</span></div>
+      <div class="kv"><span>Próxima ação</span><span>${esc(l.proximaAcao||"—")}${l.proximaData?" · "+fmtData(l.proximaData):""}</span></div>
+      ${l.promessa?`<div class="kv"><span>Promessa</span><span>${esc(l.promessa.texto)} · ${fmtData(l.promessa.data)}</span></div>`:""}
+      ${l.tentativas&&l.tentativas.length?`<div class="kv"><span>Tentativas</span><span>${l.tentativas.map(t=>fmtData(t.data)+" "+esc(t.canal)+": "+esc(t.resultado)).join("<br>")}</span></div>`:""}
     </div>
     <label>Observações</label>
     <textarea id="obsLead" rows="3">${esc(l.obs||"")}</textarea>
     <div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap">
       <button class="btn wa" onclick="whatsLead('${l.id}')">💬 WhatsApp</button>
-      <button class="btn ghost" onclick="registrarContato('${l.id}')">Registrar contato hoje</button>
+      <button class="btn ghost" onclick="registrarContato('${l.id}')">Registrar tentativa / promessa</button>
       <button class="btn navy" onclick="salvarObsLead('${l.id}')">Salvar</button>
     </div>
     <details class="more"><summary>Trocar corretor</summary>
-      <div class="list" style="margin-top:10px">${db.corretores.filter(x=>x.id!==l.corretorId).map(x=>
+      <div class="list" style="margin-top:10px">${db.corretores.filter(x=>x.id!==l.corretorId&&x.ativo!==false).map(x=>
         `<button class="btn ghost" style="justify-content:flex-start" onclick="trocarCorretor('${l.id}','${x.id}')">Passar para ${esc(x.nome)}</button>`).join("")}
       </div></details>`);
 }
@@ -699,9 +897,39 @@ function salvarObsLead(id){
 }
 function registrarContato(id){
   const l = db.leads.find(x=>x.id===id);
-  l.ultimoContato = dISO(0);
-  if(l.etapa==="Novo") l.etapa = "Contato";
-  save(); fecharSheet(); render(); toast("Contato registrado. Lead saiu da lista de sem retorno.");
+  const sug = sugestaoProximaLead(l.etapa);
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button><h2>Registrar tentativa — ${esc(l.nome)}</h2>
+  <p class="muted" style="margin-top:6px">Abrir o WhatsApp não marca contato nem enviado. Registre aqui depois de enviar/falar, um a um.</p>
+  <form onsubmit="salvarTentativaLead(event,'${id}')">
+    <div class="formgrid">
+      <div><label>Canal</label><select name="canal">${["WhatsApp","Ligação","Presencial","E-mail"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+      <div><label>Resultado</label><select name="resultado">${["Enviou, sem resposta","Respondeu","Não atendeu","Prometeu retorno/pagamento"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+    </div>
+    <div class="formgrid">
+      <div><label>Próxima ação</label><input name="proximaAcao" value="${esc(l.proximaAcao||sug.acao)}"></div>
+      <div><label>Data da próxima ação</label><input name="proximaData" type="date" value="${l.proximaData||sug.data}"></div>
+    </div>
+    <label>Promessa (se houver)</label><input name="promessaTexto" placeholder="Ex.: prometeu responder sobre a visita" value="${l.promessa?esc(l.promessa.texto):""}">
+    <label>Data da promessa</label><input name="promessaData" type="date" value="${l.promessa?l.promessa.data:""}">
+    <button class="btn" style="width:100%;justify-content:center;margin-top:18px">Registrar tentativa</button>
+  </form>`);
+}
+function salvarTentativaLead(ev,id){
+  ev.preventDefault(); const f=new FormData(ev.target);
+  const l=db.leads.find(x=>x.id===id);
+  const resultado=f.get("resultado");
+  l.tentativas=l.tentativas||[];
+  l.tentativas.push({data:dISO(0),canal:f.get("canal"),resultado});
+  if(resultado==="Respondeu"||resultado==="Prometeu retorno/pagamento"){
+    l.ultimoContato=dISO(0);
+    if(l.etapa==="Novo") l.etapa="Contato";
+  }
+  l.proximaAcao=f.get("proximaAcao")||sugestaoProximaLead(l.etapa).acao;
+  l.proximaData=f.get("proximaData")||dISO(1);
+  const pt=(f.get("promessaTexto")||"").trim(), pd=f.get("promessaData");
+  l.promessa = pt&&pd ? {texto:pt,data:pd} : (pt ? {texto:pt,data:l.proximaData} : null);
+  save(); fecharSheet(); render();
+  toast("Tentativa registrada. Próxima ação: "+l.proximaAcao+" ("+fmtData(l.proximaData)+").");
 }
 function trocarCorretor(id, corretorId){
   db.leads.find(x=>x.id===id).corretorId = corretorId; save(); fecharSheet(); render();
@@ -710,7 +938,9 @@ function trocarCorretor(id, corretorId){
 function whatsLead(id){
   const l = db.leads.find(x=>x.id===id), c = corretor(l.corretorId), i = imovel(l.imovelId);
   const primeiro = l.nome.split(" ")[0];
-  const texto = l.etapa==="Novo"
+  const texto = l.etapa==="Visita"
+    ? `Olá, ${primeiro}! Sou ${c.nome.split(" ")[0]}, da ${db.agencia}. Confirmando nossa visita ao imóvel ${i.codigo} (${i.titulo}). Continua de pé? Se precisar remarcar, me avise por aqui.`
+    : l.etapa==="Novo"
     ? `Olá, ${primeiro}! Sou ${c.nome.split(" ")[0]}, da ${db.agencia}. Vi seu interesse no imóvel ${i.codigo} (${i.titulo}) por ${brl(i.preco)}. Posso te passar mais detalhes e agendar uma visita?`
     : `Olá, ${primeiro}! Sou ${c.nome.split(" ")[0]}, da ${db.agencia}. Passando para saber se você conseguiu pensar sobre o imóvel ${i.codigo}. Quer que eu agende uma visita ou tire alguma dúvida?`;
   abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button>
@@ -718,15 +948,12 @@ function whatsLead(id){
     <p class="muted" style="margin-top:6px">Mensagem pronta para <b>${esc(l.nome)}</b>. Você confere e envia um a um, com um toque — sem disparo em lote.</p>
     <div class="msgbox">${esc(texto)}</div>
     <a class="btn wa" style="width:100%;justify-content:center" target="_blank" rel="noopener"
-       href="${waLink(l.fone, texto)}" onclick="marcarContatoWa('${l.id}')">Abrir no WhatsApp e enviar</a>
+       href="${waLink(l.fone, texto)}">Abrir no WhatsApp e enviar</a>
+    <p class="muted" style="margin-top:10px">Abrir o WhatsApp <b>não</b> marca contato nem enviado. Depois de enviar, registre a tentativa.</p>
+    <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px"
+      onclick="registrarContato('${l.id}')">Registrar tentativa / promessa</button>
     <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px"
       onclick="copiarTexto(this)" data-texto="${esc(texto)}">Copiar mensagem</button>`);
-}
-function marcarContatoWa(id){
-  const l = db.leads.find(x=>x.id===id);
-  l.ultimoContato = dISO(0);
-  if(l.etapa==="Novo") l.etapa = "Contato";
-  save(); setTimeout(()=>{ fecharSheet(); render(); }, 400);
 }
 function copiarTexto(btn){
   navigator.clipboard && navigator.clipboard.writeText(btn.dataset.texto);
@@ -739,7 +966,7 @@ function formLead(id, imovelId){
   const origens = ["ZAP Imóveis","Viva Real","OLX","Instagram","Indicação","Site da imobiliária","Porta da loja"];
   abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button><h2>${l?"Editar lead":"Novo lead"}</h2>
   ${l ? (venda ? `<p class="muted" style="margin-top:6px">Este lead fechou venda: etapa, imóvel e corretor ficam travados para não desencontrar da comissão registrada. Nome, WhatsApp, origem e observações podem ser corrigidos.</p>` : "")
-      : `<p class="muted" style="margin-top:6px">Entra no funil e vai para o próximo corretor do rodízio: <b>${esc(db.corretores[db.rodizio % db.corretores.length].nome)}</b>.</p>`}
+      : `<p class="muted" style="margin-top:6px">Entra no funil e vai para o próximo corretor do rodízio: <b>${esc(proximoCorretor().nome)}</b>.</p>`}
   <form onsubmit="salvarLead(event${l?`,'${l.id}'`:""})">
     <label>Nome</label><input name="nome" required value="${l?esc(l.nome):""}">
     <label>WhatsApp (com DDD)</label><input name="fone" required placeholder="11 99999-9999" inputmode="tel" value="${l?esc(foneEdit(l.fone)):""}">
@@ -749,11 +976,17 @@ function formLead(id, imovelId){
       ${db.imoveis.map(i=>`<option value="${i.id}" ${sel(l?l.imovelId:imovelId,i.id)}>${esc(i.codigo)} — ${esc(i.titulo)}</option>`).join("")}</select>
     ${l?`<div class="formgrid">
       <div><label>Corretor</label><select name="corretorId" ${venda?"disabled":""}>
-        ${db.corretores.map(c=>`<option value="${c.id}" ${sel(l.corretorId,c.id)}>${esc(c.nome)}</option>`).join("")}</select></div>
+        ${db.corretores.filter(c=>c.ativo!==false||c.id===l.corretorId).map(c=>`<option value="${c.id}" ${sel(l.corretorId,c.id)}>${esc(c.nome)}${c.ativo===false?" (inativo)":""}</option>`).join("")}</select></div>
       <div><label>Etapa do funil</label><select name="etapa" ${venda?"disabled":""}>
         ${ETAPAS.filter(e=>e!=="Fechado"||l.etapa==="Fechado").map(e=>`<option ${sel(l.etapa,e)}>${e}</option>`).join("")}</select></div>
     </div>
     ${l.etapa!=="Fechado"?`<p class="muted" style="margin-top:8px">Para fechar a venda, use o botão “Avançar → Fechado” no cartão: é ele que registra a comissão.</p>`:""}`:""}
+    ${l?`<div class="formgrid">
+      <div><label>Próxima ação</label><input name="proximaAcao" value="${esc(l.proximaAcao||"")}"></div>
+      <div><label>Data da próxima ação</label><input name="proximaData" type="date" value="${l.proximaData||""}"></div>
+      <div><label>Promessa</label><input name="promessaTexto" value="${l.promessa?esc(l.promessa.texto):""}"></div>
+      <div><label>Data da promessa</label><input name="promessaData" type="date" value="${l.promessa?l.promessa.data:""}"></div>
+    </div>`:""}
     <label>Observações</label><textarea name="obs" rows="2">${l?esc(l.obs||""):""}</textarea>
     <button class="btn" style="width:100%;justify-content:center;margin-top:18px">${l?"Salvar alterações":"Adicionar ao funil"}</button>
   </form>`);
@@ -767,18 +1000,28 @@ function salvarLead(ev, id){
     l.origem = f.get("origem"); l.obs = f.get("obs") || "";
     if(f.get("imovelId")) l.imovelId = f.get("imovelId");
     if(f.get("corretorId")) l.corretorId = f.get("corretorId");
-    if(f.get("etapa")) l.etapa = f.get("etapa");
+    if(f.get("etapa") && f.get("etapa")!==l.etapa){
+      l.etapa = f.get("etapa");
+      if(!f.get("proximaAcao")){ const sug=sugestaoProximaLead(l.etapa); l.proximaAcao=sug.acao; l.proximaData=sug.data; }
+    }
+    if(f.get("proximaAcao")!==null && f.get("proximaAcao")!=="") l.proximaAcao=f.get("proximaAcao");
+    if(f.get("proximaData")) l.proximaData=f.get("proximaData");
+    if(f.get("promessaTexto")!==null){
+      const pt=(f.get("promessaTexto")||"").trim();
+      l.promessa = pt ? {texto:pt,data:f.get("promessaData")||l.proximaData||dISO(1)} : null;
+    }
     const venda = db.vendas.find(v=>v.leadId===id);
     if(venda) venda.cliente = l.nome;
     save(); fecharSheet(); render(); toast("Lead atualizado.");
     return;
   }
-  const c = db.corretores[db.rodizio % db.corretores.length];
-  db.rodizio++;
+  const c = proximoCorretor();
+  avancarRodizio(c);
   db.leads.unshift({
     id: uid("l"), nome: f.get("nome"), fone: foneSalvar(f.get("fone")),
     origem: f.get("origem"), imovelId: f.get("imovelId"), corretorId: c.id,
     etapa: "Novo", entrada: dISO(0), ultimoContato: null, obs: f.get("obs") || "",
+    proximaAcao:"Primeiro contato", proximaData:dISO(0), tentativas:[], promessa:null,
   });
   save(); fecharSheet(); tela = "leads"; filtroLead = "Todos"; render();
   toast("Lead criado e entregue para " + c.nome + " (rodízio).");
@@ -799,7 +1042,7 @@ function excluirLead(id){
 function simularPortal(){
   const novo = PORTAL_NOVOS[db.portalPool % PORTAL_NOVOS.length];
   const i = imovel(novo.imovelId);
-  const c = db.corretores[db.rodizio % db.corretores.length];
+  const c = proximoCorretor();
   abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button>
     <h2>📩 E-mail de lead do portal</h2>
     <p class="muted" style="margin-top:6px">Demonstração de como a entrada funciona: o portal manda o lead por e-mail, o sistema lê nome, telefone e imóvel, cria o lead no funil e entrega pelo rodízio.</p>
@@ -819,12 +1062,13 @@ function simularPortal(){
 function confirmarPortal(){
   const novo = PORTAL_NOVOS[db.portalPool % PORTAL_NOVOS.length];
   db.portalPool++;
-  const c = db.corretores[db.rodizio % db.corretores.length];
-  db.rodizio++;
+  const c = proximoCorretor();
+  avancarRodizio(c);
   db.leads.unshift({
     id: uid("l"), nome: novo.nome, fone: novo.fone, origem: novo.portal,
     imovelId: novo.imovelId, corretorId: c.id, etapa: "Novo",
     entrada: dISO(0), ultimoContato: null, obs: "Mensagem do portal: “" + novo.msg + "”",
+    proximaAcao:"Primeiro contato", proximaData:dISO(0), tentativas:[], promessa:null,
   });
   save(); fecharSheet(); tela = "leads"; filtroLead = "Todos"; render();
   toast("Lead do " + novo.portal + " entregue para " + c.nome + ".");
@@ -848,7 +1092,7 @@ function confirmarVenda(ev, id){
   const f = new FormData(ev.target);
   const l = db.leads.find(x=>x.id===id), i = imovel(l.imovelId);
   const valor = +f.get("valor"), pct = +f.get("comissaoPct"), cpct = +f.get("corretorPct");
-  l.etapa = "Fechado"; l.ultimoContato = dISO(0);
+  l.etapa = "Fechado"; l.proximaAcao = "Pós-venda"; l.proximaData = dISO(7);
   i.status = "Vendido";
   const vendaId = uid("v");
   db.vendas.unshift({id:vendaId, leadId:id, imovelId:i.id, cliente:l.nome, corretorId:l.corretorId,
@@ -856,8 +1100,11 @@ function confirmarVenda(ev, id){
   db.contas.unshift({id:uid("f"), tipo:"Receber", descricao:"Comissão venda " + i.codigo + " — " + l.nome,
     valor: Math.round(valor*pct/100), vencimento:dISO(15), status:"Aberto",
     origemTipo:"comissao", origemId:vendaId, categoria:"Comissões"});
+  db.contas.unshift({id:uid("f"), tipo:"Pagar", descricao:"Repasse comissões — " + corretor(l.corretorId).nome + " (" + i.codigo + ")",
+    valor: Math.round(valor*pct/100*cpct)/100, vencimento:dISO(20), status:"Aberto",
+    origemTipo:"comissao", origemId:vendaId, categoria:"Comissões"});
   save(); fecharSheet(); render();
-  toast("Venda fechada! Comissão de " + brl(valor*pct/100) + " registrada.");
+  toast("Venda fechada! Comissão de " + brl(valor*pct/100) + " a receber e parte do corretor a pagar registradas no Financeiro.");
 }
 
 /* ================= COMISSÕES ================= */
@@ -884,7 +1131,7 @@ function telaComissoes(){
     ${db.corretores.map(c=>{
       const vs = db.vendas.filter(v=>v.corretorId===c.id);
       return `<div class="item"><div class="row">${avatar(c)}
-        <div class="grow"><div class="title">${esc(c.nome)}</div>
+        <div class="grow"><div class="title">${esc(c.nome)}${c.ativo===false?' <span class="pill gray">inativo · fora do rodízio</span>':""}</div>
         <div class="muted">${vs.length} venda(s) · ${db.leads.filter(l=>l.corretorId===c.id&&l.etapa!=="Fechado").length} lead(s) ativo(s)</div></div>
         <div style="text-align:right"><b class="money">${brl(vs.reduce((s,v)=>s+comissaoCorretor(v),0))}</b>
         <div class="muted">de comissão</div></div></div>
@@ -926,6 +1173,9 @@ function formCorretor(id){
     <label>Nome</label><input name="nome" required value="${c?esc(c.nome):""}">
     <label>Cor do avatar</label><select name="cor">
       ${cores.map(([v,n])=>`<option value="${v}" ${c?sel(c.cor,v):""}>${n}</option>`).join("")}</select>
+    <label>Situação no rodízio</label><select name="ativo">
+      <option value="1" ${!c||c.ativo!==false?"selected":""}>Ativo — recebe lead do rodízio</option>
+      <option value="0" ${c&&c.ativo===false?"selected":""}>Inativo — fora do rodízio (férias/afastado)</option></select>
     <button class="btn" style="width:100%;justify-content:center;margin-top:18px">${c?"Salvar alterações":"Cadastrar corretor"}</button>
   </form>`);
 }
@@ -933,14 +1183,17 @@ function salvarCorretor(ev, id){
   ev.preventDefault();
   const f = new FormData(ev.target);
   if(id){
-    Object.assign(corretor(id), {nome:f.get("nome"), cor:f.get("cor")});
+    if(f.get("ativo")==="0" && db.corretores.filter(x=>x.ativo!==false).length<=1 && corretor(id).ativo!==false){
+      alert("Não dá para inativar o único corretor ativo: o rodízio precisa de pelo menos um ativo."); return;
+    }
+    Object.assign(corretor(id), {nome:f.get("nome"), cor:f.get("cor"), ativo:f.get("ativo")!=="0"});
     if(filtroLead && !["Todos","Sem retorno"].includes(filtroLead)
        && !db.corretores.some(c=>c.nome===filtroLead)) filtroLead = "Todos";
     save(); fecharSheet(); render(); toast("Corretor atualizado.");
     return;
   }
-  db.corretores.push({id:uid("c"), nome:f.get("nome"), cor:f.get("cor"), ativo:true});
-  save(); fecharSheet(); render(); toast("Corretor cadastrado e incluído no rodízio.");
+  db.corretores.push({id:uid("c"), nome:f.get("nome"), cor:f.get("cor"), ativo:f.get("ativo")!=="0"});
+  save(); fecharSheet(); render(); toast(f.get("ativo")==="0" ? "Corretor cadastrado como inativo (fora do rodízio)." : "Corretor cadastrado e incluído no rodízio.");
 }
 function excluirCorretor(id){
   const c = corretor(id);
@@ -962,7 +1215,12 @@ function excluirCorretor(id){
   save(); render(); toast("Corretor excluído.");
 }
 function receberComissao(id){
-  db.vendas.find(v=>v.id===id).status = "Recebida"; save(); render(); toast("Comissão marcada como recebida.");
+  const v=db.vendas.find(x=>x.id===id);
+  if(!confirm("Marcar a comissão de "+brl(comissaoTotal(v))+" como recebida?\n\nA conta a receber ligada no Financeiro é baixada junto, para não desencontrar. A parte do corretor continua a pagar até você baixar.")) return;
+  v.status = "Recebida";
+  db.contas.filter(c=>c.origemTipo==="comissao"&&c.origemId===id&&c.tipo==="Receber"&&c.status==="Aberto")
+    .forEach(c=>{ c.status="Pago"; c.dataBaixa=dISO(0); });
+  save(); render(); toast("Comissão recebida e conta do Financeiro baixada junto.");
 }
 
 /* ================= FINANCEIRO ================= */
@@ -1010,7 +1268,12 @@ function telaFinanceiro(){
 }
 function baixarConta(id){
   const c = db.contas.find(x=>x.id===id);
-  c.status = "Pago"; c.dataBaixa = dISO(0); save(); render();
+  c.status = "Pago"; c.dataBaixa = dISO(0);
+  if(c.origemTipo==="comissao" && c.origemId && c.tipo==="Receber"){
+    const v=db.vendas.find(x=>x.id===c.origemId);
+    if(v) v.status="Recebida";
+  }
+  save(); render();
   toast(c.tipo==="Receber" ? "Recebimento registrado." : "Pagamento registrado.");
 }
 function formConta(id){
@@ -1081,9 +1344,10 @@ function excluirConta(id){
 /* ================= LOCAÇÃO ================= */
 const repasse = k => k.aluguel * (1 - k.taxaAdmPct/100);
 function telaLocacao(){
+  sincronizarCiclosLocacao();
   const totalAlugueis = db.contratos.reduce((s,k)=>s+k.aluguel,0);
   const totalTaxas = db.contratos.reduce((s,k)=>s+k.aluguel*k.taxaAdmPct/100,0);
-  const pendentes = db.contratos.filter(k=>k.repasseStatus!=="Repasse feito");
+  const pendentes = db.contratos.filter(k=>k.repasseStatus==="Aguardando repasse");
   return `
   <div class="topbar"><div class="grow"><h1>Locação</h1>
     <p class="muted">Contratos, aluguel vencendo e repasse ao proprietário.</p></div>
@@ -1103,7 +1367,7 @@ function telaLocacao(){
       <div class="row"><div class="grow">
         <div class="title">${esc(i.codigo)} — ${esc(i.titulo)}</div>
         <div class="muted">Inquilino: ${esc(k.inquilino)} · Proprietário: ${esc(k.proprietario)}</div>
-      </div>${pill(k.status)}</div>
+      </div>${pill(statusLocacao(k))}</div>
       <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:16px">
         <div><div class="muted">Aluguel</div><b class="money">${brl2(k.aluguel)}</b></div>
         <div><div class="muted">Vence</div><b>${fmtData(k.proximoVencimento)}</b></div>
@@ -1111,10 +1375,13 @@ function telaLocacao(){
         <div><div class="muted">Repasse ao proprietário</div><b class="money">${brl2(repasse(k))}</b></div>
         <div><div class="muted">Repasse</div>${pill(k.repasseStatus)}</div>
       </div>
+      ${k.promessa?`<div class="muted" style="margin-top:8px">Promessa: ${esc(k.promessa.texto)} · ${fmtData(k.promessa.data)}</div>`:""}
+      ${k.tentativas&&k.tentativas.length?`<div class="muted" style="margin-top:4px">${k.tentativas.length} tentativa(s) · última ${fmtData(k.tentativas[k.tentativas.length-1].data)}: ${esc(k.tentativas[k.tentativas.length-1].resultado)}</div>`:""}
       <div class="acts" style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap">
         ${k.fone?`<button class="mini wa" onclick="whatsAluguel('${k.id}')">💬 Cobrar pelo WhatsApp</button>`:""}
-        ${k.status!=="Em dia"?`<button class="mini green" onclick="receberAluguel('${k.id}')">Registrar aluguel recebido</button>`:""}
-        ${k.repasseStatus!=="Repasse feito"?`<button class="mini" onclick="fazerRepasse('${k.id}')">Registrar repasse de ${brl(repasse(k))}</button>`:""}
+        ${k.repasseStatus==="Aguardando aluguel"?`<button class="mini green" onclick="receberAluguel('${k.id}')">Registrar aluguel recebido</button>`:""}
+        ${k.repasseStatus==="Aguardando repasse"?`<button class="mini" onclick="fazerRepasse('${k.id}')">Registrar repasse de ${brl(repasse(k))}</button>`:""}
+        <button class="mini" onclick="registrarTentativaContrato('${k.id}')">Registrar tentativa / promessa</button>
         <button class="mini" onclick="formContrato('${k.id}')">✏️ Editar</button>
         <button class="mini red" onclick="excluirContrato('${k.id}')">🗑 Excluir</button>
       </div>
@@ -1125,7 +1392,7 @@ function telaLocacao(){
 function whatsAluguel(id){
   const k = db.contratos.find(x=>x.id===id), i = imovel(k.imovelId);
   const primeiro = k.inquilino.split(" ")[0];
-  const texto = k.status==="Atrasado"
+  const texto = statusLocacao(k)==="Atrasado"
     ? `Olá, ${primeiro}! Aqui é da ${db.agencia}. O aluguel do imóvel ${i.codigo}, de ${brl2(k.aluguel)}, venceu em ${fmtData(k.proximoVencimento)}. Consegue regularizar hoje? Se já pagou, desconsidere — e me avise, por favor.`
     : `Olá, ${primeiro}! Aqui é da ${db.agencia}. Passando para lembrar que o aluguel do imóvel ${i.codigo}, de ${brl2(k.aluguel)}, vence em ${fmtData(k.proximoVencimento)}. Qualquer dúvida, estou à disposição.`;
   abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button>
@@ -1134,23 +1401,30 @@ function whatsAluguel(id){
     <div class="msgbox">${esc(texto)}</div>
     <a class="btn wa" style="width:100%;justify-content:center" target="_blank" rel="noopener"
        href="${waLink(k.fone, texto)}">Abrir no WhatsApp e enviar</a>
+    <p class="muted" style="margin-top:10px">Abrir o WhatsApp <b>não</b> marca contato, enviado nem recebido. Depois de enviar, registre a tentativa/promessa.</p>
+    <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px"
+      onclick="registrarTentativaContrato('${k.id}')">Registrar tentativa / promessa</button>
     <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px"
       onclick="copiarTexto(this)" data-texto="${esc(texto)}">Copiar mensagem</button>`);
 }
 function receberAluguel(id){
   const k = db.contratos.find(x=>x.id===id);
-  k.status = "Em dia";
+  if(!confirm("Registrar o aluguel de "+brl2(k.aluguel)+" como recebido?\n\nA taxa de administração entra no Financeiro e o repasse fica aguardando você registrar.")) return;
+  k.promessa = null;
+  k.repasseStatus = "Aguardando repasse";
   const d = new Date(k.proximoVencimento+"T00:00:00"); d.setMonth(d.getMonth()+1);
   k.proximoVencimento = d.toISOString().slice(0,10);
   db.contas.unshift({id:uid("f"), tipo:"Receber",
     descricao:"Taxa adm. locação " + imovel(k.imovelId).codigo + " — " + k.inquilino,
     valor: Math.round(k.aluguel*k.taxaAdmPct)/100, vencimento:dISO(0), status:"Pago", dataBaixa:dISO(0),
     origemTipo:"locacao", origemId:k.id, categoria:"Locação"});
+  k.status = statusLocacao(k);
   save(); render();
   toast("Aluguel recebido. Agora é só registrar o repasse de " + brl(repasse(k)) + " ao proprietário.");
 }
 function fazerRepasse(id){
   const k = db.contratos.find(x=>x.id===id);
+  if(!confirm("Registrar o repasse de "+brl2(repasse(k))+" ao proprietário como pago?")) return;
   k.repasseStatus = "Repasse feito";
   db.contas.unshift({id:uid("f"), tipo:"Pagar",
     descricao:"Repasse locação " + imovel(k.imovelId).codigo + " — " + k.proprietario,
@@ -1158,6 +1432,29 @@ function fazerRepasse(id){
     origemTipo:"locacao", origemId:k.id, categoria:"Locação"});
   save(); render();
   toast("Repasse de " + brl2(repasse(k)) + " registrado e lançado no Financeiro.");
+}
+function registrarTentativaContrato(id){
+  const k=db.contratos.find(x=>x.id===id);
+  abrirSheet(`<button class="close" onclick="fecharSheet()">✕</button><h2>Registrar tentativa — ${esc(k.inquilino)}</h2>
+  <p class="muted" style="margin-top:6px">Abrir o WhatsApp não marca contato nem enviado, e nada aqui marca aluguel recebido.</p>
+  <form onsubmit="salvarTentativaContrato(event,'${id}')">
+    <div class="formgrid">
+      <div><label>Canal</label><select name="canal">${["WhatsApp","Ligação","Presencial","E-mail"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+      <div><label>Resultado</label><select name="resultado">${["Enviou, sem resposta","Respondeu","Não atendeu","Prometeu pagar"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+    </div>
+    <label>Promessa (se houver)</label><input name="promessaTexto" placeholder="Ex.: prometeu pagar o aluguel" value="${k.promessa?esc(k.promessa.texto):""}">
+    <label>Data da promessa</label><input name="promessaData" type="date" value="${k.promessa?k.promessa.data:""}">
+    <button class="btn" style="width:100%;justify-content:center;margin-top:18px">Registrar tentativa</button>
+  </form>`);
+}
+function salvarTentativaContrato(ev,id){
+  ev.preventDefault(); const f=new FormData(ev.target);
+  const k=db.contratos.find(x=>x.id===id);
+  k.tentativas=k.tentativas||[];
+  k.tentativas.push({data:dISO(0),canal:f.get("canal"),resultado:f.get("resultado")});
+  const pt=(f.get("promessaTexto")||"").trim();
+  k.promessa = pt ? {texto:pt,data:f.get("promessaData")||k.proximoVencimento} : null;
+  save(); fecharSheet(); render(); toast("Tentativa registrada. Aluguel continua em aberto até você registrar o recebimento.");
 }
 function formContrato(id){
   const k = id ? db.contratos.find(x=>x.id===id) : null;
@@ -1173,10 +1470,11 @@ function formContrato(id){
       <div><label>Aluguel mensal (R$)</label><input name="aluguel" type="number" step="0.01" min="1" required value="${k?k.aluguel:""}"></div>
       <div><label>Taxa de administração (%)</label><input name="taxaAdmPct" type="number" step="0.5" min="0" value="${k?k.taxaAdmPct:10}"></div>
       <div><label>Próximo vencimento</label><input name="vencimento" type="date" value="${k?k.proximoVencimento:dISO(10)}" required></div>
-      ${k?`<div><label>Status do aluguel</label><select name="status">
-        ${["Em dia","A vencer","Atrasado"].map(x=>`<option ${sel(k.status,x)}>${x}</option>`).join("")}</select></div>
+      ${k?`<div><label>Status do aluguel (pela data)</label><input value="${statusLocacao(k)}" disabled></div>
       <div><label>Status do repasse</label><select name="repasseStatus">
-        ${["Aguardando aluguel","Repasse feito"].map(x=>`<option ${sel(k.repasseStatus,x)}>${x}</option>`).join("")}</select></div>`:""}
+        ${["Aguardando aluguel","Aguardando repasse","Repasse feito"].map(x=>`<option ${sel(k.repasseStatus,x)}>${x}</option>`).join("")}</select></div>
+      <div><label>Promessa do inquilino</label><input name="promessaTexto" value="${k.promessa?esc(k.promessa.texto):""}"></div>
+      <div><label>Data da promessa</label><input name="promessaData" type="date" value="${k.promessa?k.promessa.data:""}"></div>`:""}
     </div>
     <button class="btn" style="width:100%;justify-content:center;margin-top:18px">${k?"Salvar alterações":"Cadastrar contrato"}</button>
   </form>`);
@@ -1195,7 +1493,10 @@ function salvarContrato(ev, id){
   if(id){
     const k = db.contratos.find(x=>x.id===id);
     const imovelAntigo = k.imovelId;
-    Object.assign(k, dados, {status:f.get("status"), repasseStatus:f.get("repasseStatus")});
+    Object.assign(k, dados, {repasseStatus:f.get("repasseStatus")});
+    const pt=(f.get("promessaTexto")||"").trim();
+    k.promessa = pt ? {texto:pt,data:f.get("promessaData")||k.proximoVencimento} : null;
+    k.status = statusLocacao(k);
     if(imovelAntigo !== dados.imovelId){
       const antigo = imovel(imovelAntigo);
       if(antigo.status==="Alugado" && !db.contratos.some(x=>x.imovelId===imovelAntigo))
@@ -1205,11 +1506,11 @@ function salvarContrato(ev, id){
     save(); fecharSheet(); render(); toast("Contrato atualizado.");
     return;
   }
-  db.contratos.unshift(Object.assign({
-    id: uid("k"),
-    status: diasDesde(venc) > 0 ? "Atrasado" : (diasDesde(venc) >= -5 ? "A vencer" : "Em dia"),
-    repasseStatus: "Aguardando aluguel",
-  }, dados));
+  const novoContrato = Object.assign({
+    id: uid("k"), status:"Em dia", repasseStatus: "Aguardando aluguel", tentativas:[], promessa:null,
+  }, dados);
+  novoContrato.status = statusLocacao(novoContrato);
+  db.contratos.unshift(novoContrato);
   imovel(dados.imovelId).status = "Alugado";
   save(); fecharSheet(); render(); toast("Contrato cadastrado.");
 }
@@ -1218,7 +1519,7 @@ function excluirContrato(id){
   const i = imovel(k.imovelId);
   const lancamentos = db.contas.filter(c=>c.origemTipo==="locacao" && c.origemId===id).length;
   const efeitos = [];
-  if(k.repasseStatus!=="Repasse feito")
+  if(k.repasseStatus==="Aguardando repasse")
     efeitos.push("o repasse pendente de " + brl2(repasse(k)) + " ao proprietário sai da lista de pendências");
   if(lancamentos)
     efeitos.push(lancamentos + " lançamento(s) de taxa/repasse já feito(s) no Financeiro NÃO serão apagados: ficam no histórico");
@@ -2007,14 +2308,14 @@ function telaRelatorio(){
     ${linha("Taxas de administração recebidas no período","lançadas ao registrar o aluguel recebido","+"+brl2(d.locTaxas),"#11733a")}
     ${linha("Repasses pagos ao proprietário no período","lançados ao registrar o repasse","−"+brl2(d.locRepasses),"var(--red)")}
     ${db.contratos.length ? db.contratos.map(k=>linha(
-        esc(imovel(k.imovelId).codigo) + " · " + esc(k.inquilino) + " " + pill(k.status) + " " + pill(k.repasseStatus),
+        esc(imovel(k.imovelId).codigo) + " · " + esc(k.inquilino) + " " + pill(statusLocacao(k)) + " " + pill(k.repasseStatus),
         "Proprietário: " + esc(k.proprietario) + " · aluguel " + brl2(k.aluguel) +
         " · taxa adm. (" + k.taxaAdmPct + "%) " + brl2(k.aluguel*k.taxaAdmPct/100) +
         " · repasse " + brl2(repasse(k)) + " · próximo vencimento " + fmtData(k.proximoVencimento),
         brl2(repasse(k)))).join("")
       : `<div class="rep-row"><div class="rep-main">Nenhum contrato de locação cadastrado.</div></div>`}
     <div class="rep-total"><span>Repasses pendentes hoje</span>
-      <span class="money">${brl2(db.contratos.filter(k=>k.repasseStatus!=="Repasse feito").reduce((s,k)=>s+repasse(k),0))}</span></div>
+      <span class="money">${brl2(db.contratos.filter(k=>k.repasseStatus==="Aguardando repasse").reduce((s,k)=>s+repasse(k),0))}</span></div>
     </div></div>
 
   <div class="rep-sec"><h2>Conciliação conferida</h2>
@@ -2097,7 +2398,7 @@ function exportarRelatorioCSV(){
         "Repasse ao proprietário","Status do aluguel","Status do repasse","Próximo vencimento");
   db.contratos.forEach(k=>linha(imovel(k.imovelId).codigo, k.inquilino, k.proprietario,
     csvNum(k.aluguel), csvNum(k.taxaAdmPct), csvNum(k.aluguel*k.taxaAdmPct/100),
-    csvNum(repasse(k)), k.status, k.repasseStatus, fmtData(k.proximoVencimento)));
+    csvNum(repasse(k)), statusLocacao(k), k.repasseStatus, fmtData(k.proximoVencimento)));
   linha("");
   linha("CONCILIAÇÃO (extrato com data no período)");
   linha("Conferidos", d.conferidos.length + " de " + d.extratoPeriodo.length);
@@ -2119,6 +2420,7 @@ function exportarRelatorioCSV(){
 
 /* ================= render ================= */
 function render(){
+  if(sincronizarCiclosLocacao()) save();
   $("#sidenav").innerHTML = navHTML();
   $("#bottomnav").innerHTML = bottomHTML();
   $("#sideAgency").textContent = db.agencia + " · " + db.cidade;

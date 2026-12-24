@@ -4,8 +4,7 @@
    ContemplaPro) o Analisar IA PRO completa já vem incluído: análises e
    perguntas complexas e do dia a dia — data/hora, taxa atualizada com
    fonte/data, rota sugerida sem trânsito ao vivo —, comandos e navegação
-   até as telas, lembrete, aviso de pendências no primeiro acesso do dia e
-   executar ações com a confirmação da pessoa. Na demonstração é só modelo:
+   até as telas, lembrete e executar ações com a confirmação da pessoa. Na demonstração é só modelo:
    nenhum valor atual nem link de rota real é mostrado, e executar move só a
    pendência do modelo neste aparelho (quando é conta a pagar/receber, abre a
    tela destacando o assunto, sem pagar nem marcar recebido) — nunca envia
@@ -17,14 +16,15 @@
    Nada é criado, salvo, cobrado ou enviado: quem preenche e salva é a
    pessoa, neste aparelho. Pergunta geral cai no exemplo de modelo honesto;
    pergunta sem tela reconhecida mostra atalhos do modelo.
-   A configuração de cada produto vem de window.TCP_IA_DEMO (index.html). */
+   A configuração de cada produto vem de window.TCP_IA_DEMO (index.html).
+   O painel da IA só abre no clique do botão — nunca sozinho ao abrir a
+   demonstração (correção v25: o pop-up automático cobria a tela). */
 (function () {
   "use strict";
   var cfg = window.TCP_IA_DEMO;
   if (!cfg || !cfg.focos || !cfg.focos.length) return;
   var CHAVE = "tcp-ia-demo-" + (cfg.slug || "demo") + "-lembretes";
   var CHAVE_PEND = "tcp-ia-demo-" + (cfg.slug || "demo") + "-pendencias-modelo";
-  var CHAVE_POPUP = "tcp-ia-demo-" + (cfg.slug || "demo") + "-popup-primeiro-acesso";
   /* Só Analisar IA PRO: nos planos com IA ela já vem incluída, completa.
      Não há seletor nem botão de IA simples nesta demonstração. */
   function nomeIA() { return "Analisar IA PRO"; }
@@ -807,126 +807,5 @@
   botao.addEventListener("click", abrir);
 
 
-  /* Pop-up de lembrete no primeiro acesso do dia (demonstração).
-     Mostra, no máximo 5 itens: lembretes criados neste aparelho vencidos ou
-     de hoje e alertas do "Resumo do dia" do modelo ainda não tratados
-     (executar a ação correspondente no modelo trata o alerta). Sem item,
-     sem pop-up. Ao mostrar, grava a data local de hoje nesta demonstração:
-     fechar, clicar fora, Esc ou abrir o Analisar IA não repete no mesmo dia.
-     Nada é enviado e nenhum dado real é usado. */
-  function dataLocalHoje() {
-    var d = new Date();
-    function p(n) { return (n < 10 ? "0" : "") + n; }
-    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
-  }
-  function itensDoPopup() {
-    var agora = new Date();
-    var fimHoje = new Date(); fimHoje.setHours(23, 59, 59, 999);
-    var itens = lerLembretes()
-      .filter(function (l) { return !l.feito && new Date(l.quando) <= fimHoje; })
-      .sort(function (a, b) { return new Date(a.quando) - new Date(b.quando); })
-      .map(function (l) {
-        var quando = new Date(l.quando);
-        return {
-          selo: quando <= agora ? "Lembrete vencido" : "Lembrete de hoje",
-          texto: l.titulo + " — " + fmtData(quando)
-        };
-      });
-    var resumo = cfg.focos.filter(function (f) { return f.id === "resumo"; })[0] || cfg.focos[0];
-    var tratados = {};
-    cfg.focos.forEach(function (foco) {
-      /* Só Resumo e Cobrança tratam os alertas do Resumo; os índices de
-         alerta dos outros focos são de outros assuntos. */
-      if (foco.id !== "resumo" && foco.id !== "cobranca") return;
-      (foco.acoes || []).forEach(function (texto, indice) {
-        var efeito = efeitoDaAcao(foco, indice, texto);
-        if (typeof efeito.alerta === "number" && estadoDaAcao(foco, texto))
-          tratados[efeito.alerta] = true;
-      });
-    });
-    (resumo.alertas || []).forEach(function (alerta, indice) {
-      if (!tratados[indice]) itens.push({ selo: "Alerta do modelo", texto: alerta });
-    });
-    return itens;
-  }
-  function mostrarPopupPrimeiroAcesso() {
-    if (fundo) return; /* Analisar IA já aberto: não empilha pop-up */
-    var hoje = dataLocalHoje();
-    try { if (localStorage.getItem(CHAVE_POPUP) === hoje) return; } catch (e) {}
-    var itens = itensDoPopup();
-    if (!itens.length) return; /* sem pendência = sem pop-up (e não marca o dia) */
-    try { localStorage.setItem(CHAVE_POPUP, hoje); } catch (e) {}
-    var visiveis = itens.slice(0, 5);
-    var restantes = itens.length - visiveis.length;
-    var fundoPopup = document.createElement("div");
-    fundoPopup.className = "tcp-ia-popup-fundo";
-    fundoPopup.innerHTML =
-      '<div class="tcp-ia-popup" role="dialog" aria-modal="true" ' +
-      'aria-labelledby="tcp-ia-popup-titulo">' +
-      '<div class="tcp-ia-popup-cabecalho"><div class="tcp-ia-marca">' +
-      '<span class="tcp-ia-icone"><svg class="tcp-ia-spark-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9L19 15zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg></span>' +
-      "<div><h3>" + nomeIA() + "</h3>" +
-      '<span class="tcp-ia-assinatura">Tá Conferido<span class="tcp-ia-pro">Pro</span>' +
-      '<span class="tcp-ia-check" aria-hidden="true">✓</span></span></div></div>' +
-      '<button type="button" class="tcp-ia-fechar" id="tcp-ia-popup-fechar" ' +
-      'aria-label="Fechar lembrete">Fechar</button></div>' +
-      '<div class="tcp-ia-popup-corpo">' +
-      '<span class="tcp-ia-selo">Demonstração — somente com informações do modelo</span>' +
-      '<h4 id="tcp-ia-popup-titulo">Lembretes do ' + nomeIA() + ' para hoje</h4>' +
-      '<p class="tcp-ia-popup-intro">' + itens.length +
-      (itens.length === 1 ? " item pedindo" : " itens pedindo") +
-      " atenção hoje:</p>" +
-      '<ul class="tcp-ia-popup-lista">' + visiveis.map(function (item) {
-        return '<li><span class="tcp-ia-popup-selo">' + esc(item.selo) + "</span>" +
-          "<span>" + esc(item.texto) + "</span></li>";
-      }).join("") + "</ul>" +
-      (restantes
-        ? '<p class="tcp-ia-popup-mais">+ ' + restantes +
-          (restantes === 1 ? " outro item" : " outros itens") +
-          " no " + nomeIA() + ".</p>"
-        : "") +
-      '<p class="tcp-ia-popup-nota">Na demonstração, são informações do modelo ' +
-      "salvas só neste aparelho — nada é enviado. No plano pago, o " + nomeIA() +
-      ", já incluído, mostra este aviso de pendências no primeiro acesso do " +
-      "dia com os dados reais da empresa.</p>" +
-      '<div class="tcp-ia-popup-botoes">' +
-      '<button type="button" class="tcp-ia-popup-abrir" id="tcp-ia-popup-abrir">' +
-      "Abrir " + nomeIA() + "</button>" +
-      '<button type="button" class="tcp-ia-popup-entendi" id="tcp-ia-popup-entendi">' +
-      "Entendi</button></div></div></div>";
-    document.body.appendChild(fundoPopup);
-    function fecharPopup(abrirAnalisarIA) {
-      fundoPopup.remove();
-      document.removeEventListener("keydown", teclaPopup);
-      if (abrirAnalisarIA) abrir(); else botao.focus();
-    }
-    function teclaPopup(e) { if (e.key === "Escape") fecharPopup(false); }
-    document.addEventListener("keydown", teclaPopup);
-    fundoPopup.addEventListener("click", function (e) {
-      if (e.target === fundoPopup) fecharPopup(false);
-    });
-    fundoPopup.querySelector("#tcp-ia-popup-fechar")
-      .addEventListener("click", function () { fecharPopup(false); });
-    fundoPopup.querySelector("#tcp-ia-popup-entendi")
-      .addEventListener("click", function () { fecharPopup(false); });
-    fundoPopup.querySelector("#tcp-ia-popup-abrir")
-      .addEventListener("click", function () { fecharPopup(true); });
-    fundoPopup.querySelector("#tcp-ia-popup-entendi").focus({ preventScroll: true });
-  }
-  /* Pequena espera para a demonstração pintar antes do aviso. O atalho de
-     foto (?ia-foto=1) abre o Analisar IA direto, sem pop-up nem marcar o dia. */
-  if (!/[?&]ia-foto=1\b/.test(location.search))
-    setTimeout(mostrarPopupPrimeiroAcesso, 600);
 
-  /* Atalho para foto/divulgação: ?ia-foto=1 abre o Analisar IA PRO, cria
-     o lembrete de exemplo e analisa. */
-  if (/[?&]ia-foto=1\b/.test(location.search)) {
-    abrir();
-    var pedidoFoto = fundo.querySelector("#tcp-ia-pedido");
-    pedidoFoto.value = cfg.exemploLembrete;
-    pedidoFoto.dispatchEvent(new Event("input", { bubbles: true }));
-    fundo.querySelector("#tcp-ia-criar").click();
-    fundo.querySelector("#tcp-ia-analisar-pro").click();
-    fundo.querySelector(".tcp-ia-painel").scrollTop = 0;
-  }
 })();

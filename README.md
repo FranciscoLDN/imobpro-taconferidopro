@@ -8,7 +8,7 @@ nuvem, assinatura e painel de controle (base do ContemplaPro).
 
 Preço de referência do produto: **R$ 179/mês (gerente + até 2 corretores) ·
 R$ 279/mês (gerente + até 9 corretores)**, preço de lançamento, com **Analisar IA PRO
-completa incluída** (limite mensal simples; na demonstração, IA é exemplo de modelo). O modelo não mostra preço na tela — quem apresenta é o Francisco.
+completa incluída, 600 análises/mês** (na demonstração, IA é exemplo de modelo e só abre no clique). O modelo não mostra preço na tela — quem apresenta é o Francisco.
 
 ## Telas
 
@@ -126,3 +126,29 @@ funciona offline depois da primeira abertura.
 - `index.html` — o sistema inteiro (telas, regras e dados de exemplo).
 - `manifest.webmanifest`, `sw.js`, `icon.svg`, `icon-192.png`, `icon-512.png` — PWA.
 - `README.md` — este arquivo.
+
+## Fase 1 de automações (v25, 2026-12-23 — pacote local, não publicado)
+
+- **Correção do modal da IA**: o Analisar IA PRO de modelo não abre mais
+  sozinho ao entrar (o pop-up automático de pendências foi removido);
+  só abre no clique do botão flutuante.
+- **Fila "Hoje na imobiliária"** no Painel: lead novo/sem retorno, visita,
+  aluguel vencendo/atrasado, repasse aguardando e comissão a receber,
+  priorizada e sem duplicar, com **Aprovar / Editar / Ignorar · lembrar
+  amanhã** (5 essenciais, resto em "ver mais"). Aprovar prepara o WhatsApp
+  um a um ou abre a tela de origem — nunca envia sozinho e nunca marca
+  pago/recebido.
+- **Próxima ação sugerida** por etapa ao avançar/editar lead, **registro de
+  tentativa e promessa** (lead e inquilino). Abrir o WhatsApp **não** marca
+  contato nem enviado.
+- **Memória da empresa** editável pelo gerente (regras, horários, tom),
+  salva neste aparelho, e atalhos no Painel.
+- **Desencontros corrigidos**: rodízio só entrega lead a corretor ativo
+  (corretor pode ser inativado); status da locação derivado da data e ciclo
+  mensal do repasse reiniciando (aguardando aluguel → aguardando repasse →
+  repasse feito → novo ciclo); fechar venda cria também a conta a pagar da
+  parte do corretor; marcar comissão recebida baixa junto a conta a receber
+  ligada (e baixar a conta marca a comissão recebida).
+- Preços preservados: R$ 179/mês e R$ 279/mês, Analisar IA PRO incluída com
+  600 análises/mês, banner permanente de demonstração. Cache
+  `imobpro-imobiliaria-v25-fase1-automacoes`.
