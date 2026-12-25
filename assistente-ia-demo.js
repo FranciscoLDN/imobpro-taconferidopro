@@ -54,7 +54,7 @@
     "imobpro-imobiliaria": {
       resumo: [
         { tipo: "Lead", pendencia: "Lead novo do apartamento (exemplo)", de: "Novo", para: "Em contato (rodízio)", alerta: 0 },
-        { tipo: "Cliente", pendencia: "Aluguel vencido há 5 dias (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 1, abrir: "financeiro",
+        { tipo: "Cliente", pendencia: "Aluguel vencido (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 1, abrir: "financeiro",
           mensagem: "Olá! Tudo bem? O aluguel deste mês ainda consta em aberto aqui na imobiliária. Consegue regularizar hoje? Se já pagou, me manda o comprovante que baixo na hora. Obrigado!" }
       ],
       leads: [
@@ -68,11 +68,21 @@
         { tipo: "Tarefa", pendencia: "Preço e fotos dos imóveis parados há mais de 60 dias (exemplo)", de: "Pendente", para: "Concluído no modelo" }
       ],
       cobranca: [
-        { tipo: "Cliente", pendencia: "Aluguel vencido há 5 dias (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 0, abrir: "financeiro" }
+        { tipo: "Cliente", pendencia: "Aluguel vencido (exemplo)", de: "A cobrar", para: "Cobrança preparada", alerta: 0, abrir: "financeiro" }
       ]
     }
   };
   var focoAtual = cfg.focos[0].id;
+  /* Focos dinâmicos (correção 25/12/2026): quando o produto fornece
+     focosDinamicos, a análise lê os dados atuais da tela/fila em vez de
+     texto fixo. Sem isso, usa os focos do config como antes. */
+  function focosAtuais() {
+    try {
+      var f = cfg.focosDinamicos && cfg.focosDinamicos();
+      if (f && f.length) return f;
+    } catch (e) {}
+    return cfg.focos;
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -609,7 +619,7 @@
       '<span class="tcp-ia-check" aria-hidden="true">✓</span></span></div></div>' +
       '<button type="button" class="tcp-ia-fechar" id="tcp-ia-fechar">Fechar</button></div>' +
       '<div class="tcp-ia-focos" role="group" aria-label="Foco da análise do Analisar IA PRO">' +
-      cfg.focos.map(function (f) {
+      focosAtuais().map(function (f) {
         return '<button type="button" class="tcp-ia-foco' + (f.id === focoAtual ? " ativo" : "") +
           '" data-foco="' + esc(f.id) + '" aria-pressed="' + (f.id === focoAtual) + '">' +
           esc(f.label) + "</button>";
@@ -791,7 +801,8 @@
         fundo.querySelector("#tcp-ia-analisar-pro").click();
     });
     function mostrarResultado(modo) {
-      var foco = cfg.focos.filter(function (f) { return f.id === focoAtual; })[0] || cfg.focos[0];
+      var focos = focosAtuais();
+      var foco = focos.filter(function (f) { return f.id === focoAtual; })[0] || focos[0];
       var alvo = fundo.querySelector("#tcp-ia-resultado");
       perguntaAtual = fundo.querySelector("#tcp-ia-pergunta").value.trim();
       alvo.innerHTML = resultadoHtml(foco, perguntaAtual, modo);

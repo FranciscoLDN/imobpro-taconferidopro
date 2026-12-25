@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f3a">
-<meta name="tcp-version" content="imobpro-imobiliaria-v26-gerente-2026-12-24">
+<meta name="tcp-version" content="imobpro-imobiliaria-v27-ia-le-tela-funil-2026-12-25">
 <title>ImobPro Imobiliária — Tá ConferidoPro</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -104,7 +104,11 @@ details.more summary::-webkit-details-marker{display:none}
 .specs{color:var(--muted);font-size:13px}
 
 /* funil */
-.funnel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(238px,1fr);gap:12px;align-items:start;overflow-x:auto;padding-bottom:10px}
+.funnel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;align-items:start;padding-bottom:10px;margin-bottom:76px}
+.col{min-width:0}
+.lead{overflow-wrap:break-word}
+.lead .row{flex-wrap:wrap}
+.lead .grow{min-width:min(130px,100%)}
 .col{background:#e3eaf3;border-radius:14px;padding:10px;min-height:120px}
 .col h3{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);padding:2px 4px 10px;display:flex;justify-content:space-between}
 .col .count{background:#fff;border-radius:99px;padding:0 8px}
@@ -2439,74 +2443,70 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 }
 
 </script>
+<script>
+/* IA de modelo lê os mesmos dados da tela/fila Hoje (correção auditoria
+   25/12/2026): nenhum número fixo — lead novo, visita, aluguel atrasado e
+   dias de atraso vêm de db/filaHoje() na hora de abrir a análise. */
+function focosIAImobPro(){
+  sincronizarCiclosLocacao();
+  const fila=filaHoje();
+  const novos=db.leads.filter(l=>l.etapa==="Novo"&&!l.ultimoContato);
+  const visitas=db.leads.filter(l=>l.etapa==="Visita"&&l.proximaData&&diasDesde(l.proximaData)>=0);
+  const semRet=db.leads.filter(semRetorno);
+  const parados=db.leads.filter(l=>l.etapa!=="Fechado"&&l.ultimoContato&&diasDesde(l.ultimoContato)>14);
+  const atrasados=db.contratos.filter(k=>statusLocacao(k)==="Atrasado");
+  const vencendo=db.contratos.filter(k=>statusLocacao(k)==="A vencer");
+  const disponiveis=db.imoveis.filter(i=>i.status==="Disponível");
+  const linhaAluguel=k=>k.inquilino+" — "+brl2(k.aluguel)+", vencido há "+diasDesde(k.proximoVencimento)+" dia(s) ("+fmtData(k.proximoVencimento)+")";
+  const msgCobranca="Olá! Tudo bem? O aluguel deste mês ainda consta em aberto aqui na imobiliária. Consegue regularizar hoje? Se já pagou, me manda o comprovante que baixo na hora. Obrigado!";
+  return [
+    {id:"resumo",label:"Resumo do dia",
+     resumo:"Retrato da demonstração agora: "+novos.length+" lead(s) novo(s) aguardando primeiro contato, "
+       +atrasados.length+" aluguel(is) atrasado(s), "+visitas.length+" visita(s) para confirmar e "
+       +fila.length+" item(ns) na fila Hoje — os mesmos da tela.",
+     alertas:fila.slice(0,4).map(it=>it.titulo+" — "+it.detalhe),
+     acoes:[...(novos.length?["Distribuir os "+novos.length+" lead(s) novo(s) pelo rodízio e ligar hoje."]:[]),
+            ...(atrasados.length?["Cobrar o(s) aluguel(is) atrasado(s) com a mensagem sugerida, um a um."]:[]),
+            ...(visitas.length?["Confirmar a(s) visita(s) de hoje com os clientes."]:[])],
+     lembretes:visitas.length?["Confirmar visita(s): "+visitas.map(l=>l.nome).join(", ")+"."]:[]},
+    {id:"leads",label:"Leads e funil",
+     resumo:"Funil agora: "+novos.length+" novo(s) sem primeiro contato, "+semRet.length+" sem retorno e "
+       +parados.length+" parado(s) há mais de 14 dias.",
+     alertas:[...novos.map(l=>l.nome+" aguarda o 1º contato (entrou "+fmtData(l.entrada)+")."),
+              ...semRet.filter(l=>!novos.includes(l)).map(l=>l.nome+" sem retorno ("+l.etapa+").")],
+     acoes:[...(novos.length?["Fazer o primeiro contato dos leads novos hoje."]:[]),
+            ...(semRet.length?["Retomar quem está sem retorno com uma novidade de imóvel."]:[]),
+            "Mover para perdido quem não responde após 3 tentativas."],
+     lembretes:["Revisar o rodízio de leads da equipe."]},
+    {id:"locacoes",label:"Imóveis e locações",
+     resumo:"Locações agora: "+atrasados.length+" aluguel(is) atrasado(s), "+vencendo.length
+       +" vencendo nos próximos dias e "+disponiveis.length+" imóvel(is) disponível(is) na carteira.",
+     alertas:[...atrasados.map(linhaAluguel),
+              ...vencendo.map(k=>k.inquilino+" — "+brl2(k.aluguel)+" vence "+fmtData(k.proximoVencimento)+".")],
+     acoes:[...(atrasados.length?["Cobrar o aluguel atrasado com a mensagem sugerida, um a um."]:[]),
+            ...(disponiveis.length?["Revisar preço e fotos dos imóveis disponíveis parados."]:[])],
+     lembretes:vencendo.length?["Acompanhar o vencimento de "+vencendo.map(k=>k.inquilino).join(", ")+"."]:[]},
+    {id:"cobranca",label:"Cobrança sugerida",
+     resumo:atrasados.length?("Cobre hoje, um a um: "+atrasados.map(linhaAluguel).join("; ")+".")
+       :"Nenhum aluguel atrasado agora na demonstração.",
+     alertas:atrasados.map(linhaAluguel),
+     acoes:atrasados.length?["Enviar a mensagem abaixo, conferir e mandar um a um."]:[],
+     lembretes:atrasados.length?["Sem pagamento em 2 dias, acionar o fiador conforme o contrato."]:[],
+     cobranca:msgCobranca}
+  ];
+}
+</script>
 <script>window.TCP_IA_DEMO = {
  "slug": "imobpro-imobiliaria",
  "intro": "Ajuda no sistema todo: leads e funil, imóveis, locações, comissões e financeiro. É apoio à decisão — confira antes de cobrar ou enviar qualquer mensagem.",
  "exemploLembrete": "me lembra amanhã às 9h de ligar para o lead do apartamento",
  "exemploPergunta": "quais leads estão parados?",
+ "focosDinamicos": function(){ return focosIAImobPro(); },
  "focos": [
-  {
-   "id": "resumo",
-   "label": "Resumo do dia",
-   "resumo": "Retrato de exemplo: 4 leads novos aguardando primeiro contato, 1 aluguel vencido e 2 visitas marcadas para hoje.",
-   "alertas": [
-    "4 leads sem primeiro contato (exemplo).",
-    "1 aluguel vencido há 5 dias."
-   ],
-   "acoes": [
-    "Distribuir os leads novos pelo rodízio e ligar hoje.",
-    "Cobrar o aluguel vencido com a mensagem sugerida."
-   ],
-   "lembretes": [
-    "Confirmar as 2 visitas de hoje com os clientes."
-   ]
-  },
-  {
-   "id": "leads",
-   "label": "Leads e funil",
-   "resumo": "Exemplo: o funil está travado na etapa de visita — vários leads parados há mais de 14 dias.",
-   "alertas": [
-    "6 leads parados há mais de 14 dias (exemplo)."
-   ],
-   "acoes": [
-    "Retomar os leads parados com uma novidade de imóvel.",
-    "Mover para perdido quem não responde após 3 tentativas."
-   ],
-   "lembretes": [
-    "Revisar o rodízio de leads da equipe."
-   ]
-  },
-  {
-   "id": "locacoes",
-   "label": "Imóveis e locações",
-   "resumo": "Exemplo: 1 contrato vence no mês que vem e 2 imóveis estão parados há mais de 60 dias.",
-   "alertas": [
-    "1 contrato de locação perto do vencimento.",
-    "2 imóveis sem visita há mais de 60 dias."
-   ],
-   "acoes": [
-    "Falar com o inquilino sobre renovação.",
-    "Revisar preço e fotos dos imóveis parados."
-   ],
-   "lembretes": [
-    "Agendar vistoria do imóvel que vai vagar."
-   ]
-  },
-  {
-   "id": "cobranca",
-   "label": "Cobrança sugerida",
-   "resumo": "Exemplo: cobre o aluguel vencido hoje, com mensagem educada e prazo claro.",
-   "alertas": [
-    "1 aluguel vencido há 5 dias."
-   ],
-   "acoes": [
-    "Enviar a mensagem abaixo, conferir e mandar um a um."
-   ],
-   "lembretes": [
-    "Sem pagamento em 2 dias, acionar o fiador conforme o contrato."
-   ],
-   "cobranca": "Olá! Tudo bem? O aluguel deste mês ainda consta em aberto aqui na imobiliária. Consegue regularizar hoje? Se já pagou, me manda o comprovante que baixo na hora. Obrigado!"
-  }
+  {"id":"resumo","label":"Resumo do dia","resumo":"Resumo da fila Hoje da demonstração.","alertas":[],"acoes":[],"lembretes":[]},
+  {"id":"leads","label":"Leads e funil","resumo":"Leads da demonstração.","alertas":[],"acoes":[],"lembretes":[]},
+  {"id":"locacoes","label":"Imóveis e locações","resumo":"Locações da demonstração.","alertas":[],"acoes":[],"lembretes":[]},
+  {"id":"cobranca","label":"Cobrança sugerida","resumo":"Cobrança da demonstração.","alertas":[],"acoes":[],"lembretes":[]}
  ]
 };</script>
 <script src="assistente-ia-demo.js"></script>

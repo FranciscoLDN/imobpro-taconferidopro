@@ -1,4 +1,4 @@
-const CACHE = "imobpro-imobiliaria-v26-gerente";
+const CACHE = "imobpro-imobiliaria-v27-ia-le-tela-funil";
 const ARQUIVOS = ["./", "index.html", "assistente-ia-demo.css", "assistente-ia-demo.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
