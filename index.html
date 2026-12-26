@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f3a">
-<meta name="tcp-version" content="imobpro-imobiliaria-v27-ia-le-tela-funil-2026-12-25">
+<meta name="tcp-version" content="imobpro-imobiliaria-v28-sem-retorno-mesma-fonte-2026-12-26">
 <title>ImobPro Imobiliária — Tá ConferidoPro</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -436,6 +436,10 @@ const imovel = id => db.imoveis.find(i=>i.id===id) || {titulo:"Imóvel removido"
 const iniciais = nome => nome.split(" ").filter(Boolean).slice(0,2).map(p=>p[0]).join("").toUpperCase();
 const uid = p => p + Date.now().toString(36) + Math.floor(Math.random()*999);
 const semRetorno = l => l.etapa!=="Fechado" && (l.ultimoContato ? diasDesde(l.ultimoContato)>=3 : diasDesde(l.entrada)>=1);
+/* Fonte única de contagem (auditoria 26/12): card, selo do menu, filtro,
+   fila Hoje e IA contam os MESMOS leads por estas duas listas. */
+const leadsSemRetorno = () => db.leads.filter(semRetorno);
+const leadsNovosSemContato = () => db.leads.filter(l=>l.etapa==="Novo"&&!l.ultimoContato);
 /* Próxima ação sugerida por etapa (Fase 1): nenhum lead fica sem retorno marcado */
 function sugestaoProximaLead(etapa){
   return {
@@ -502,13 +506,13 @@ const TELAS = [
   ["relatorio","📊","Relatório"],
 ];
 function navHTML(){
-  const alertas = db.leads.filter(semRetorno).length;
+  const alertas = leadsSemRetorno().length;
   return TELAS.map(([id,ico,nome]) =>
     `<button class="navbtn ${tela===id?"active":""}" data-tela="${id}"><span class="ico">${ico}</span>${nome}
      ${id==="leads"&&alertas?`<span class="badge">${alertas}</span>`:""}</button>`).join("");
 }
 function bottomHTML(){
-  const alertas = db.leads.filter(semRetorno).length;
+  const alertas = leadsSemRetorno().length;
   return TELAS.map(([id,ico,nome]) =>
     `<button class="${tela===id?"active":""}" data-tela="${id}"><span class="ico">${ico}</span>${nome}
      ${id==="leads"&&alertas?`<span class="badge">${alertas}</span>`:""}</button>`).join("");
@@ -547,18 +551,19 @@ function filaHoje(){
     const promessaVencida = l.promessa && diasDesde(l.promessa.data)>0;
     const visitaHoje = l.etapa==="Visita" && l.proximaData && diasDesde(l.proximaData)>=0;
     if(l.etapa==="Novo" && !l.ultimoContato){
-      add("lead-novo-"+l.id, promessaVencida?1:2, "Lead novo",
+      add("lead-novo-"+l.id, promessaVencida?1:2, "Lead novo"+(semRetorno(l)?" · sem retorno":""),
         l.nome+" aguarda o 1º contato",
         i.codigo+" · "+l.origem+" · corretor "+c.nome+" · entrou "+fmtData(l.entrada)+(l.tentativas.length?" · "+l.tentativas.length+" tentativa(s)":""),
         "Aprovar · preparar WhatsApp", `whatsLead('${l.id}')`, `formLead('${l.id}')`, diasDesde(l.entrada)>=1);
     } else if(visitaHoje){
-      add("visita-"+l.id, 2, "Visita",
+      add("visita-"+l.id, 2, "Visita"+(semRetorno(l)?" · sem retorno":""),
         "Confirmar visita de "+l.nome,
         i.codigo+" · "+(l.proximaAcao||"confirmar visita")+" · "+fmtData(l.proximaData)+" · corretor "+c.nome,
         "Aprovar · preparar WhatsApp", `whatsLead('${l.id}')`, `detalheLead('${l.id}')`, diasDesde(l.proximaData)>0);
     } else if(semRetorno(l) || promessaVencida || (l.proximaData && diasDesde(l.proximaData)>0)){
-      add("lead-retorno-"+l.id, promessaVencida?1:3, promessaVencida?"Promessa vencida":"Sem retorno",
-        l.nome+" sem retorno ("+l.etapa+")",
+      add("lead-retorno-"+l.id, promessaVencida?1:3,
+        (promessaVencida?"Promessa vencida":semRetorno(l)?"Sem retorno":"Retorno vencido")+(promessaVencida&&semRetorno(l)?" · sem retorno":""),
+        l.nome+(semRetorno(l)?" sem retorno":" com retorno vencido")+" ("+l.etapa+")",
         i.codigo+" · corretor "+c.nome+(l.ultimoContato?" · último contato "+fmtData(l.ultimoContato):" · sem contato ainda")
           +(l.proximaAcao?" · próxima: "+l.proximaAcao+(l.proximaData?" "+fmtData(l.proximaData):""):"")
           +(l.promessa?" · "+l.promessa.texto+" ("+fmtData(l.promessa.data)+")":"")
@@ -610,11 +615,11 @@ function filaHojeHTML(){
     </div></div>`;
   if(!itens.length) return `<div class="section"><h2>Hoje na imobiliária</h2>
     <div class="card">✓ Nada pedindo você agora. Lead novo, visita, aluguel, repasse e comissão aparecem aqui quando precisarem.</div></div>`;
-  const visiveis=itens.slice(0,5), resto=itens.slice(5);
+  /* Lista completa, sem cortar em 5 (auditoria 26/12): quem conta no card
+     "Sem retorno" aparece nominalmente aqui, com o selo "sem retorno". */
   return `<div class="section" style="margin-top:0"><h2>Hoje na imobiliária <span class="pill amber">${itens.length}</span></h2>
     <p class="muted" style="margin:-4px 0 12px">O sistema monta a fila; você aprova, edita ou ignora. Aprovar prepara a mensagem/tela — enviar e baixar dinheiro continuam sendo seus, um a um.</p>
-    ${visiveis.map(card).join("")}
-    ${resto.length?`<details class="more"><summary>Ver mais ${resto.length} item(ns) da fila</summary><div style="margin-top:10px">${resto.map(card).join("")}</div></details>`:""}
+    ${itens.map(card).join("")}
   </div>`;
 }
 function memoriaEmpresaHTML(){
@@ -646,7 +651,9 @@ function salvarMemoriaEmpresa(ev){
 /* ================= PAINEL ================= */
 function telaPainel(){
   const leadsAtivos = db.leads.filter(l=>l.etapa!=="Fechado");
-  const parados = db.leads.filter(semRetorno);
+  const parados = leadsSemRetorno();
+  const paradosAntigos = parados.filter(l=>l.ultimoContato).length;
+  const paradosNovos = parados.length - paradosAntigos;
   const disponiveis = db.imoveis.filter(i=>i.status==="Disponível").length;
   const receber = db.contas.filter(c=>c.tipo==="Receber"&&c.status==="Aberto").reduce((s,c)=>s+c.valor,0);
   const pagar = db.contas.filter(c=>c.tipo==="Pagar"&&c.status==="Aberto").reduce((s,c)=>s+c.valor,0);
@@ -671,7 +678,7 @@ function telaPainel(){
     <div class="card kpi"><div class="lbl">Leads ativos</div><div class="val">${leadsAtivos.length}</div>
       <div class="sub">${db.leads.filter(l=>l.etapa==="Novo").length} novo(s) aguardando 1º contato</div></div>
     <div class="card kpi ${parados.length?"alert":""}"><div class="lbl">Sem retorno</div><div class="val">${parados.length}</div>
-      <div class="sub">há 3 dias ou mais</div></div>
+      <div class="sub">${[paradosAntigos?paradosAntigos+" há 3+ dias":"",paradosNovos?paradosNovos+" novo(s) sem 1º contato há 1+ dia":""].filter(Boolean).join(" · ")||"ninguém parado"}</div></div>
     <div class="card kpi"><div class="lbl">Imóveis disponíveis</div><div class="val">${disponiveis}</div>
       <div class="sub">de ${db.imoveis.length} na carteira</div></div>
     <div class="card kpi"><div class="lbl">A receber − a pagar</div><div class="val money">${brl(receber-pagar)}</div>
@@ -849,7 +856,7 @@ function telaLeads(){
     <button class="btn navy" onclick="simularPortal()">📩 Simular lead de portal</button>
     <button class="btn" onclick="novoLead()">+ Novo lead</button></div>
   <div class="chips">${filtros.map(f=>`<button class="chip ${filtroLead===f?"active":""}"
-    onclick="filtroLead='${f.replace(/'/g,"\\'")}';render()">${f}${f==="Sem retorno"?" ("+db.leads.filter(semRetorno).length+")":""}</button>`).join("")}</div>
+    onclick="filtroLead='${f.replace(/'/g,"\\'")}';render()">${f}${f==="Sem retorno"?" ("+leadsSemRetorno().length+")":""}</button>`).join("")}</div>
   <div class="funnel">${ETAPAS.map(e=>{
     const col = lista.filter(l=>l.etapa===e);
     return `<div class="col"><h3>${e}<span class="count">${col.length}</span></h3>
@@ -2434,7 +2441,7 @@ function render(){
     relatorio: telaRelatorio,
   }[tela]();
   if(ofxPreview) refreshOfxSummary();
-  $("#main").insertAdjacentHTML("afterbegin", `<div class="demo-banner" role="note"><span><b>Demonstração</b> com dados de exemplo, só neste aparelho e sem login. No plano pago: login da equipe, dados na nuvem e Analisar IA PRO.</span><a class="demo-banner-btn" href="https://wa.me/5511952316451?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20ImobPro%20Imobili%C3%A1ria%20e%20quero%20assinar%20o%20plano%20pago." target="_blank" rel="noopener">Assinar no WhatsApp</a><a class="demo-banner-btn" href="mailto:contato@taconferidopro.com.br">contato@taconferidopro.com.br</a></div>`);
+  $("#main").insertAdjacentHTML("afterbegin", `<div class="demo-banner" role="note"><span><b>Demonstração</b> com dados de exemplo, sem login. Suas alterações ficam salvas só neste aparelho; nada é enviado. No plano pago: login da equipe, dados na nuvem e Analisar IA PRO.</span><a class="demo-banner-btn" href="https://wa.me/5511952316451?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20ImobPro%20Imobili%C3%A1ria%20e%20quero%20assinar%20o%20plano%20pago." target="_blank" rel="noopener">Assinar no WhatsApp</a><a class="demo-banner-btn" href="mailto:contato@taconferidopro.com.br">contato@taconferidopro.com.br</a></div>`);
 }
 save();
 render();
@@ -2450,9 +2457,11 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 function focosIAImobPro(){
   sincronizarCiclosLocacao();
   const fila=filaHoje();
-  const novos=db.leads.filter(l=>l.etapa==="Novo"&&!l.ultimoContato);
+  const novos=leadsNovosSemContato();
   const visitas=db.leads.filter(l=>l.etapa==="Visita"&&l.proximaData&&diasDesde(l.proximaData)>=0);
-  const semRet=db.leads.filter(semRetorno);
+  const semRet=leadsSemRetorno();
+  const semRetNovos=semRet.filter(l=>novos.includes(l));
+  const semRetOutros=semRet.filter(l=>!novos.includes(l));
   const parados=db.leads.filter(l=>l.etapa!=="Fechado"&&l.ultimoContato&&diasDesde(l.ultimoContato)>14);
   const atrasados=db.contratos.filter(k=>statusLocacao(k)==="Atrasado");
   const vencendo=db.contratos.filter(k=>statusLocacao(k)==="A vencer");
@@ -2464,16 +2473,18 @@ function focosIAImobPro(){
      resumo:"Retrato da demonstração agora: "+novos.length+" lead(s) novo(s) aguardando primeiro contato, "
        +atrasados.length+" aluguel(is) atrasado(s), "+visitas.length+" visita(s) para confirmar e "
        +fila.length+" item(ns) na fila Hoje — os mesmos da tela.",
-     alertas:fila.slice(0,4).map(it=>it.titulo+" — "+it.detalhe),
+     alertas:fila.map(it=>it.titulo+" — "+it.detalhe),
      acoes:[...(novos.length?["Distribuir os "+novos.length+" lead(s) novo(s) pelo rodízio e ligar hoje."]:[]),
             ...(atrasados.length?["Cobrar o(s) aluguel(is) atrasado(s) com a mensagem sugerida, um a um."]:[]),
             ...(visitas.length?["Confirmar a(s) visita(s) de hoje com os clientes."]:[])],
      lembretes:visitas.length?["Confirmar visita(s): "+visitas.map(l=>l.nome).join(", ")+"."]:[]},
     {id:"leads",label:"Leads e funil",
-     resumo:"Funil agora: "+novos.length+" novo(s) sem primeiro contato, "+semRet.length+" sem retorno e "
-       +parados.length+" parado(s) há mais de 14 dias.",
-     alertas:[...novos.map(l=>l.nome+" aguarda o 1º contato (entrou "+fmtData(l.entrada)+")."),
-              ...semRet.filter(l=>!novos.includes(l)).map(l=>l.nome+" sem retorno ("+l.etapa+").")],
+     resumo:"Funil agora: "+novos.length+" novo(s) sem primeiro contato"
+       +(semRetNovos.length?" ("+semRetNovos.length+" já sem retorno há 1+ dia: "+semRetNovos.map(l=>l.nome).join(", ")+")":"")
+       +", "+semRetOutros.length+" outro(s) sem retorno há 3+ dias — total sem retorno: "+semRet.length
+       +", o mesmo número do card e da fila Hoje — e "+parados.length+" parado(s) há mais de 14 dias.",
+     alertas:[...novos.map(l=>l.nome+" aguarda o 1º contato (entrou "+fmtData(l.entrada)+")"+(semRet.includes(l)?" — já conta como sem retorno.":".")),
+              ...semRetOutros.map(l=>l.nome+" sem retorno ("+l.etapa+").")],
      acoes:[...(novos.length?["Fazer o primeiro contato dos leads novos hoje."]:[]),
             ...(semRet.length?["Retomar quem está sem retorno com uma novidade de imóvel."]:[]),
             "Mover para perdido quem não responde após 3 tentativas."],

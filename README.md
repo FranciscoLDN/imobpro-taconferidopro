@@ -163,3 +163,9 @@ funciona offline depois da primeira abertura.
 - Sem preço velho: tela não mostra preço; referência segue R$ 179/mês e
   R$ 279/mês, Analisar IA PRO incluída (600 análises/mês), modal da IA só
   abre no clique (v25 preservado). Cache `imobpro-imobiliaria-v26-gerente`.
+
+## Correção auditoria 2026-12-26 (v28) — sem retorno: card × fila × IA
+- Fonte única `leadsSemRetorno()`/`leadsNovosSemContato()`: card, selo do menu, filtro de Leads, fila Hoje e IA contam os mesmos leads. Card detalha a composição (há 3+ dias × novo sem 1º contato há 1+ dia) em vez de dizer "há 3 dias ou mais" para todos.
+- Fila Hoje mostra a lista completa (não corta em 5) e o selo diz "· sem retorno" também em lead novo/visita/promessa vencida; retorno vencido sem ser sem-retorno não se chama mais "Sem retorno".
+- IA: novo sem contato que já é sem retorno não conta duas vezes; resumo fecha no total do card/fila e a lista nominal é completa (resumo do dia sem cortar a fila em 4).
+- Banner honesto: alterações salvas só neste aparelho, nada é enviado. Preço ImobPro Imobiliária R$ 179/279/mês, Analisar IA PRO (600 análises/mês no plano pago), gerente. Cache `imobpro-imobiliaria-v28-sem-retorno-mesma-fonte`.
