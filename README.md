@@ -169,3 +169,23 @@ funciona offline depois da primeira abertura.
 - Fila Hoje mostra a lista completa (não corta em 5) e o selo diz "· sem retorno" também em lead novo/visita/promessa vencida; retorno vencido sem ser sem-retorno não se chama mais "Sem retorno".
 - IA: novo sem contato que já é sem retorno não conta duas vezes; resumo fecha no total do card/fila e a lista nominal é completa (resumo do dia sem cortar a fila em 4).
 - Banner honesto: alterações salvas só neste aparelho, nada é enviado. Preço ImobPro Imobiliária R$ 179/279/mês, Analisar IA PRO (600 análises/mês no plano pago), gerente. Cache `imobpro-imobiliaria-v28-sem-retorno-mesma-fonte`.
+
+## Correção auditoria 2026-12-27 (v29) — contas na fila/IA + locação coerente
+- Fonte única `contasFilaHoje()`: conta aberta **vencida ou a vencer em até
+  7 dias** entra na fila Hoje, detalha os cards do Financeiro (por tipo) e
+  alimenta a IA (resumo + novo foco **Financeiro**, lista nominal) — mesma
+  lista, contagens fechando card × fila × IA. Sem duplicar o fato já na
+  fila: comissão a receber da venda "A receber" (item Comissão) e repasse
+  de locação aguardando (item Repasse) não repetem como conta.
+- Semente: Energia elétrica do escritório R$ 480 e IPTU do escritório
+  R$ 890 vencidas de exemplo no Financeiro (na auditoria eram resíduo do
+  perfil; em perfil limpo a v28 não tinha conta vencida — a falha era a
+  conta manual vencida nunca entrar na fila/IA).
+- Locação coerente: contrato em dia sai do AP-2210 (venda reservada,
+  inquilino "—") para o LO-1184 alugado, inquilina de exemplo Renata
+  Carvalho; LO-0915 com contrato ativo passa a "Alugado". Migração estreita
+  corrige só esse exemplo conhecido em aparelho com a semente antiga salva.
+- Aprovar item de conta só revisa no Financeiro — nunca baixa pago/recebido
+  sozinho. Preço ImobPro Imobiliária R$ 179/279/mês, Analisar IA PRO (600
+  análises/mês no plano pago), gerente. Cache
+  `imobpro-imobiliaria-v29-contas-fila-ia-mesma-fonte`.

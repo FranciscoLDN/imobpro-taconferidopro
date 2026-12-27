@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f3a">
-<meta name="tcp-version" content="imobpro-imobiliaria-v28-sem-retorno-mesma-fonte-2026-12-26">
+<meta name="tcp-version" content="imobpro-imobiliaria-v29-contas-fila-ia-mesma-fonte-2026-12-27">
 <title>ImobPro Imobiliária — Tá ConferidoPro</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -314,6 +314,10 @@ const HOJE = new Date(); HOJE.setHours(0,0,0,0);
 const dISO = (offset) => { const d = new Date(HOJE); d.setDate(d.getDate()+offset);
   return d.toISOString().slice(0,10); };
 
+/* Imóvel do contrato de locação em dia: locação de verdade, não o AP-2210
+   de venda reservada (auditoria 27/12: contrato ativo com inquilino "—"). */
+const IMOVEL_EXEMPLO_LOCACAO = {id:"i9", codigo:"LO-1184", titulo:"Apartamento 2 dorm. — Centro", bairro:"Centro", preco:1950, tipo:"Apartamento", quartos:2, banheiros:1, vagas:1, area:64, status:"Alugado", finalidade:"Locação", cor:["#546e7a","#a7bcc4"], emoji:"🏢"};
+
 function seed(){
   return {
     agencia: "Imobiliária Horizonte",
@@ -333,7 +337,8 @@ function seed(){
       {id:"i5", codigo:"AP-3355", titulo:"Studio mobiliado — Anhangabaú", bairro:"Anhangabaú", preco:265000, tipo:"Studio", quartos:1, banheiros:1, vagas:1, area:38, status:"Disponível", finalidade:"Venda", cor:["#c2185b","#ef8fb8"], emoji:"🏢"},
       {id:"i6", codigo:"CA-0418", titulo:"Casa térrea — Eloy Chaves", bairro:"Eloy Chaves", preco:720000, tipo:"Casa", quartos:3, banheiros:3, vagas:3, area:190, status:"Vendido", finalidade:"Venda", cor:["#00897b","#6fc7ba"], emoji:"🏡"},
       {id:"i7", codigo:"LO-0772", titulo:"Apartamento 2 dorm. — Retiro", bairro:"Retiro", preco:2200, tipo:"Apartamento", quartos:2, banheiros:1, vagas:1, area:58, status:"Alugado", finalidade:"Locação", cor:["#546e7a","#a7bcc4"], emoji:"🏢"},
-      {id:"i8", codigo:"LO-0915", titulo:"Casa 3 dorm. — Santa Gertrudes", bairro:"Santa Gertrudes", preco:3100, tipo:"Casa", quartos:3, banheiros:2, vagas:2, area:140, status:"Disponível", finalidade:"Locação", cor:["#8d6e63","#c9a99b"], emoji:"🏠"},
+      {id:"i8", codigo:"LO-0915", titulo:"Casa 3 dorm. — Santa Gertrudes", bairro:"Santa Gertrudes", preco:3100, tipo:"Casa", quartos:3, banheiros:2, vagas:2, area:140, status:"Alugado", finalidade:"Locação", cor:["#8d6e63","#c9a99b"], emoji:"🏠"},
+      {...IMOVEL_EXEMPLO_LOCACAO},
     ],
     leads: [
       {id:"l1", nome:"Fernanda Rocha", fone:"5511998123401", origem:"ZAP Imóveis", imovelId:"i1", corretorId:"c1", etapa:"Visita", entrada:dISO(-6), ultimoContato:dISO(-1), obs:"Quer visitar no sábado de manhã. Financiamento pré-aprovado.", proximaAcao:"Confirmar visita de sábado", proximaData:dISO(0), tentativas:[{data:dISO(-1),canal:"WhatsApp",resultado:"Respondeu"}], promessa:null},
@@ -357,11 +362,13 @@ function seed(){
       {id:"f5", tipo:"Pagar", descricao:"Anúncios nos portais (ZAP/Viva Real)", valor:1290, vencimento:dISO(2), status:"Aberto", origemTipo:"manual", categoria:"Marketing"},
       {id:"f6", tipo:"Pagar", descricao:"Repasse comissões — Mariana Costa", valor:8460, vencimento:dISO(5), status:"Aberto", origemTipo:"comissao", categoria:"Comissões"},
       {id:"f7", tipo:"Pagar", descricao:"Internet e telefones", valor:420, vencimento:dISO(-4), status:"Pago", dataBaixa:dISO(-4), origemTipo:"manual", categoria:"Estrutura"},
+      {id:"f9", tipo:"Pagar", descricao:"Energia elétrica do escritório", valor:480, vencimento:dISO(-3), status:"Aberto", origemTipo:"manual", categoria:"Estrutura"},
+      {id:"f10", tipo:"Pagar", descricao:"IPTU do escritório", valor:890, vencimento:dISO(-6), status:"Aberto", origemTipo:"manual", categoria:"Estrutura"},
     ],
     contratos: [
       {id:"k1", imovelId:"i7", inquilino:"Lucas Pereira", fone:"5511998123411", proprietario:"Sra. Helena Duarte", aluguel:2200, taxaAdmPct:10, vencimentoDia:10, proximoVencimento:dISO(2), status:"A vencer", repasseStatus:"Aguardando aluguel", tentativas:[], promessa:null},
       {id:"k2", imovelId:"i8", inquilino:"Família Oliveira", fone:"5511998123412", proprietario:"Sr. Marcos Antunes", aluguel:3100, taxaAdmPct:10, vencimentoDia:5, proximoVencimento:dISO(-3), status:"Atrasado", repasseStatus:"Aguardando aluguel", tentativas:[{data:dISO(-2),canal:"WhatsApp",resultado:"Enviou, sem resposta"}], promessa:{data:dISO(-1),texto:"Prometeu pagar o aluguel"}},
-      {id:"k3", imovelId:"i3", inquilino:"—", fone:"", proprietario:"Sr. Paulo Ribeiro", aluguel:1950, taxaAdmPct:10, vencimentoDia:15, proximoVencimento:dISO(12), status:"Em dia", repasseStatus:"Repasse feito", tentativas:[], promessa:null},
+      {id:"k3", imovelId:"i9", inquilino:"Renata Carvalho", fone:"5511998123413", proprietario:"Sr. Paulo Ribeiro", aluguel:1950, taxaAdmPct:10, vencimentoDia:15, proximoVencimento:dISO(12), status:"Em dia", repasseStatus:"Repasse feito", tentativas:[], promessa:null},
     ],
     bancos: [
       {id:"b1", nome:"Banco Exemplo", agencia:"0001", conta:"12345-6", saldo:18450, ativo:true},
@@ -415,6 +422,20 @@ if(!db.memoriaEmpresa) db.memoriaEmpresa = {regras:"",horarios:"",tom:""};
   if(!Array.isArray(k.tentativas)) k.tentativas = [];
   if(k.promessa===undefined) k.promessa = null;
 });
+/* Auditoria 27/12: aparelho com a semente antiga salva tinha o contrato k3
+   no AP-2210 (venda) com inquilino "—" e o LO-0915 "Disponível" com contrato
+   ativo. Corrige só esse exemplo conhecido, sem tocar edição do gerente. */
+(function corrigirExemploLocacao(){
+  const k3 = (db.contratos||[]).find(k=>k.id==="k3");
+  if(k3 && (!k3.inquilino || k3.inquilino.trim()==="—")){
+    if(!(db.imoveis||[]).some(i=>i.id==="i9")) db.imoveis.push({...IMOVEL_EXEMPLO_LOCACAO});
+    k3.imovelId = "i9"; k3.inquilino = "Renata Carvalho";
+    if(!k3.fone) k3.fone = "5511998123413";
+  }
+  const i8 = (db.imoveis||[]).find(i=>i.id==="i8");
+  if(i8 && i8.status==="Disponível" && (db.contratos||[]).some(k=>k.imovelId==="i8"))
+    i8.status = "Alugado";
+})();
 let tela = "painel";
 let showConferidos = false;
 let ofxPreview = null, ofxError = "", ofxBancoId = null, lancOrigem = "extrato";
@@ -440,6 +461,25 @@ const semRetorno = l => l.etapa!=="Fechado" && (l.ultimoContato ? diasDesde(l.ul
    fila Hoje e IA contam os MESMOS leads por estas duas listas. */
 const leadsSemRetorno = () => db.leads.filter(semRetorno);
 const leadsNovosSemContato = () => db.leads.filter(l=>l.etapa==="Novo"&&!l.ultimoContato);
+/* Fonte única das contas (auditoria 27/12): conta aberta vencida ou a vencer
+   em até 7 dias entra na fila Hoje, nos cards do Financeiro e na IA pela
+   MESMA lista. Sem duplicar o fato já representado: comissão a receber da
+   venda "A receber" já é o item Comissão da fila, e repasse de locação
+   aguardando já é o item Repasse — essas contas automáticas não repetem. */
+const JANELA_CONTAS_FILA_DIAS = 7;
+function contaJaRepresentadaNaFila(c){
+  if(c.origemTipo==="comissao" && c.tipo==="Receber" && c.origemId)
+    return db.vendas.some(v=>v.id===c.origemId && v.status==="A receber");
+  if(c.origemTipo==="locacao" && c.tipo==="Pagar" && c.origemId)
+    return db.contratos.some(k=>k.id===c.origemId && k.repasseStatus==="Aguardando repasse");
+  return false;
+}
+const contasFilaHoje = () => (db.contas||[])
+  .filter(c=>c.status==="Aberto" && diasDesde(c.vencimento)>=-JANELA_CONTAS_FILA_DIAS
+    && !contaJaRepresentadaNaFila(c))
+  .sort((a,b)=>String(a.vencimento).localeCompare(String(b.vencimento)));
+const contasVencidasFila = () => contasFilaHoje().filter(c=>diasDesde(c.vencimento)>0);
+const contasAVencerFila = () => contasFilaHoje().filter(c=>diasDesde(c.vencimento)<=0);
 /* Próxima ação sugerida por etapa (Fase 1): nenhum lead fica sem retorno marcado */
 function sugestaoProximaLead(etapa){
   return {
@@ -594,6 +634,21 @@ function filaHoje(){
       v.cliente+" · corretor "+corretor(v.corretorId).nome+" · venda de "+fmtData(v.data)+" · conferir em Comissões (não marca recebida sozinho)",
       "Aprovar · revisar comissão", `irPara('comissoes')`, `irPara('comissoes')`, false);
   });
+  contasFilaHoje().forEach(c=>{
+    const dias = diasDesde(c.vencimento), vencida = dias>0, venceHoje = dias===0;
+    const automatica = c.origemTipo && c.origemTipo!=="manual";
+    add("conta-"+c.id, vencida?1:venceHoje?2:4,
+      vencida?"Conta vencida":venceHoje?"Conta vence hoje":"Conta a vencer",
+      (c.tipo==="Pagar"?"Pagar ":"Receber ")+c.descricao+" — "+brl2(c.valor),
+      c.categoria+" · "+(vencida?"vencida há "+dias+" dia(s) ("+fmtData(c.vencimento)+")"
+        :venceHoje?"vence hoje ("+fmtData(c.vencimento)+")"
+        :"vence em "+(-dias)+" dia(s) ("+fmtData(c.vencimento)+")")
+        +(automatica?" · lançamento automático, confira na origem":"")
+        +" · conferir no Financeiro (não baixa sozinho)",
+      "Aprovar · revisar no Financeiro", `irPara('financeiro')`,
+      automatica?`irPara('${c.origemTipo==="comissao"?"comissoes":"locacao"}')`:`formConta('${c.id}')`,
+      vencida);
+  });
   return itens
     .filter(it=>!(db.filaAdiada[it.chave] && db.filaAdiada[it.chave]>dISO(0)))
     .sort((a,b)=>a.prioridade-b.prioridade);
@@ -614,7 +669,7 @@ function filaHojeHTML(){
       <button class="mini ignorar" onclick="ignorarFila('${it.chave}')">Ignorar · lembrar amanhã</button>
     </div></div>`;
   if(!itens.length) return `<div class="section"><h2>Hoje na imobiliária</h2>
-    <div class="card">✓ Nada pedindo você agora. Lead novo, visita, aluguel, repasse e comissão aparecem aqui quando precisarem.</div></div>`;
+    <div class="card">✓ Nada pedindo você agora. Lead novo, visita, aluguel, repasse, comissão e conta vencida/a vencer aparecem aqui quando precisarem.</div></div>`;
   /* Lista completa, sem cortar em 5 (auditoria 26/12): quem conta no card
      "Sem retorno" aparece nominalmente aqui, com o selo "sem retorno". */
   return `<div class="section" style="margin-top:0"><h2>Hoje na imobiliária <span class="pill amber">${itens.length}</span></h2>
@@ -657,6 +712,7 @@ function telaPainel(){
   const disponiveis = db.imoveis.filter(i=>i.status==="Disponível").length;
   const receber = db.contas.filter(c=>c.tipo==="Receber"&&c.status==="Aberto").reduce((s,c)=>s+c.valor,0);
   const pagar = db.contas.filter(c=>c.tipo==="Pagar"&&c.status==="Aberto").reduce((s,c)=>s+c.valor,0);
+  const vencidas = contasVencidasFila().length;
   const proximo = proximoCorretor();
   return `
   <div class="topbar"><div class="grow">
@@ -682,7 +738,7 @@ function telaPainel(){
     <div class="card kpi"><div class="lbl">Imóveis disponíveis</div><div class="val">${disponiveis}</div>
       <div class="sub">de ${db.imoveis.length} na carteira</div></div>
     <div class="card kpi"><div class="lbl">A receber − a pagar</div><div class="val money">${brl(receber-pagar)}</div>
-      <div class="sub">${brl(receber)} a receber · ${brl(pagar)} a pagar</div></div>
+      <div class="sub">${brl(receber)} a receber · ${brl(pagar)} a pagar${vencidas?` · ${vencidas} conta(s) vencida(s) na fila Hoje`:""}</div></div>
   </div>
 
   <div class="section"><h2>Rodízio de leads</h2>
@@ -1237,6 +1293,9 @@ function receberComissao(id){
 /* ================= FINANCEIRO ================= */
 function telaFinanceiro(){
   const abertas = db.contas.filter(c=>c.status==="Aberto");
+  const naFila = contasFilaHoje();
+  const naFilaRec = naFila.filter(c=>c.tipo==="Receber").length;
+  const naFilaPag = naFila.filter(c=>c.tipo==="Pagar").length;
   const receber = abertas.filter(c=>c.tipo==="Receber").reduce((s,c)=>s+c.valor,0);
   const pagar = abertas.filter(c=>c.tipo==="Pagar").reduce((s,c)=>s+c.valor,0);
   const ordenadas = [...db.contas].sort((a,b)=>a.vencimento.localeCompare(b.vencimento));
@@ -1269,9 +1328,9 @@ function telaFinanceiro(){
     <button class="btn" onclick="formConta()">+ Nova conta</button></div>
   <div class="grid kpis kpis3">
     <div class="card kpi"><div class="lbl">A receber</div><div class="val money" style="color:#11733a">${brl(receber)}</div>
-      <div class="sub">${abertas.filter(c=>c.tipo==="Receber").length} título(s) aberto(s)</div></div>
+      <div class="sub">${abertas.filter(c=>c.tipo==="Receber").length} título(s) aberto(s) · ${naFilaRec} vencida(s)/a vencer (7 dias) na fila Hoje</div></div>
     <div class="card kpi"><div class="lbl">A pagar</div><div class="val money" style="color:var(--red)">${brl(pagar)}</div>
-      <div class="sub">${abertas.filter(c=>c.tipo==="Pagar").length} título(s) aberto(s)</div></div>
+      <div class="sub">${abertas.filter(c=>c.tipo==="Pagar").length} título(s) aberto(s) · ${naFilaPag} vencida(s)/a vencer (7 dias) na fila Hoje</div></div>
     <div class="card kpi"><div class="lbl">Saldo previsto</div><div class="val money">${brl(receber-pagar)}</div>
       <div class="sub">receber menos pagar</div></div>
   </div>
@@ -2451,9 +2510,10 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 
 </script>
 <script>
-/* IA de modelo lê os mesmos dados da tela/fila Hoje (correção auditoria
-   25/12/2026): nenhum número fixo — lead novo, visita, aluguel atrasado e
-   dias de atraso vêm de db/filaHoje() na hora de abrir a análise. */
+/* IA de modelo lê os mesmos dados da tela/fila Hoje (correções auditoria
+   25/12 e 27/12/2026): nenhum número fixo — lead novo, visita, aluguel
+   atrasado e conta vencida/a vencer vêm de db/filaHoje()/contasFilaHoje()
+   na hora de abrir a análise, a mesma fonte dos cards e da fila. */
 function focosIAImobPro(){
   sincronizarCiclosLocacao();
   const fila=filaHoje();
@@ -2466,17 +2526,30 @@ function focosIAImobPro(){
   const atrasados=db.contratos.filter(k=>statusLocacao(k)==="Atrasado");
   const vencendo=db.contratos.filter(k=>statusLocacao(k)==="A vencer");
   const disponiveis=db.imoveis.filter(i=>i.status==="Disponível");
+  const contasFila=contasFilaHoje();
+  const contasVencidas=contasFila.filter(c=>diasDesde(c.vencimento)>0);
+  const contasAVencer=contasFila.filter(c=>diasDesde(c.vencimento)<=0);
+  const somaContas=lista=>lista.reduce((t,c)=>t+c.valor,0);
+  const receberAberto=db.contas.filter(c=>c.tipo==="Receber"&&c.status==="Aberto").reduce((t,c)=>t+c.valor,0);
+  const pagarAberto=db.contas.filter(c=>c.tipo==="Pagar"&&c.status==="Aberto").reduce((t,c)=>t+c.valor,0);
+  const linhaConta=c=>{ const dias=diasDesde(c.vencimento);
+    return (c.tipo==="Pagar"?"Pagar ":"Receber ")+c.descricao+" — "+brl2(c.valor)+", "
+      +(dias>0?"vencida há "+dias+" dia(s) ("+fmtData(c.vencimento)+")"
+        :dias===0?"vence hoje ("+fmtData(c.vencimento)+")"
+        :"vence em "+(-dias)+" dia(s) ("+fmtData(c.vencimento)+")"); };
   const linhaAluguel=k=>k.inquilino+" — "+brl2(k.aluguel)+", vencido há "+diasDesde(k.proximoVencimento)+" dia(s) ("+fmtData(k.proximoVencimento)+")";
   const msgCobranca="Olá! Tudo bem? O aluguel deste mês ainda consta em aberto aqui na imobiliária. Consegue regularizar hoje? Se já pagou, me manda o comprovante que baixo na hora. Obrigado!";
   return [
     {id:"resumo",label:"Resumo do dia",
      resumo:"Retrato da demonstração agora: "+novos.length+" lead(s) novo(s) aguardando primeiro contato, "
-       +atrasados.length+" aluguel(is) atrasado(s), "+visitas.length+" visita(s) para confirmar e "
-       +fila.length+" item(ns) na fila Hoje — os mesmos da tela.",
+       +atrasados.length+" aluguel(is) atrasado(s), "+visitas.length+" visita(s) para confirmar, "
+       +contasVencidas.length+" conta(s) vencida(s) e "+contasAVencer.length+" a vencer em até 7 dias — "
+       +fila.length+" item(ns) na fila Hoje, os mesmos da tela.",
      alertas:fila.map(it=>it.titulo+" — "+it.detalhe),
      acoes:[...(novos.length?["Distribuir os "+novos.length+" lead(s) novo(s) pelo rodízio e ligar hoje."]:[]),
             ...(atrasados.length?["Cobrar o(s) aluguel(is) atrasado(s) com a mensagem sugerida, um a um."]:[]),
-            ...(visitas.length?["Confirmar a(s) visita(s) de hoje com os clientes."]:[])],
+            ...(visitas.length?["Confirmar a(s) visita(s) de hoje com os clientes."]:[]),
+            ...(contasVencidas.length?["Revisar as contas vencidas no Financeiro e baixar só depois de pagar/receber."]:[])],
      lembretes:visitas.length?["Confirmar visita(s): "+visitas.map(l=>l.nome).join(", ")+"."]:[]},
     {id:"leads",label:"Leads e funil",
      resumo:"Funil agora: "+novos.length+" novo(s) sem primeiro contato"
@@ -2497,6 +2570,16 @@ function focosIAImobPro(){
      acoes:[...(atrasados.length?["Cobrar o aluguel atrasado com a mensagem sugerida, um a um."]:[]),
             ...(disponiveis.length?["Revisar preço e fotos dos imóveis disponíveis parados."]:[])],
      lembretes:vencendo.length?["Acompanhar o vencimento de "+vencendo.map(k=>k.inquilino).join(", ")+"."]:[]},
+    {id:"financeiro",label:"Financeiro",
+     resumo:"Financeiro agora: "+contasVencidas.length+" conta(s) vencida(s) somando "+brl2(somaContas(contasVencidas))
+       +", "+contasAVencer.length+" a vencer em até 7 dias somando "+brl2(somaContas(contasAVencer))
+       +" — "+contasFila.length+" conta(s) na fila Hoje, a mesma lista dos cards do Financeiro. "
+       +"Em aberto no total: "+brl(receberAberto)+" a receber e "+brl(pagarAberto)+" a pagar.",
+     alertas:contasFila.map(linhaConta),
+     acoes:[...(contasVencidas.some(c=>c.tipo==="Pagar")?["Pagar ou renegociar as contas vencidas a pagar, uma a uma."]:[]),
+            ...(contasVencidas.some(c=>c.tipo==="Receber")?["Cobrar as contas vencidas a receber, um a um."]:[]),
+            ...(contasAVencer.length?["Programar as contas a vencer nos próximos 7 dias para não vencerem."]:[])],
+     lembretes:contasAVencer.length?["Próxima conta a vencer: "+linhaConta(contasAVencer[0])+"."]:[]},
     {id:"cobranca",label:"Cobrança sugerida",
      resumo:atrasados.length?("Cobre hoje, um a um: "+atrasados.map(linhaAluguel).join("; ")+".")
        :"Nenhum aluguel atrasado agora na demonstração.",
@@ -2517,6 +2600,7 @@ function focosIAImobPro(){
   {"id":"resumo","label":"Resumo do dia","resumo":"Resumo da fila Hoje da demonstração.","alertas":[],"acoes":[],"lembretes":[]},
   {"id":"leads","label":"Leads e funil","resumo":"Leads da demonstração.","alertas":[],"acoes":[],"lembretes":[]},
   {"id":"locacoes","label":"Imóveis e locações","resumo":"Locações da demonstração.","alertas":[],"acoes":[],"lembretes":[]},
+  {"id":"financeiro","label":"Financeiro","resumo":"Financeiro da demonstração.","alertas":[],"acoes":[],"lembretes":[]},
   {"id":"cobranca","label":"Cobrança sugerida","resumo":"Cobrança da demonstração.","alertas":[],"acoes":[],"lembretes":[]}
  ]
 };</script>
