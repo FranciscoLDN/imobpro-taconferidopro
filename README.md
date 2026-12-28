@@ -189,3 +189,17 @@ funciona offline depois da primeira abertura.
   sozinho. Preço ImobPro Imobiliária R$ 179/279/mês, Analisar IA PRO (600
   análises/mês no plano pago), gerente. Cache
   `imobpro-imobiliaria-v29-contas-fila-ia-mesma-fonte`.
+
+## Correção auditoria 2026-12-28 (v30) — rodapé/selo da IA = fila Hoje
+- Fonte única `alertasHoje()` no config da IA (mesmo padrão do Gestão Pro
+  v32): devolve `filaHoje()` — a mesma lista do Painel e dos alertas da
+  análise (Resumo). O selo numérico do botão flutuante e o rodapé
+  "Agentes de acompanhamento" ("N alerta(s) agora") passam a contar essa
+  fila, com a lista nominal atrás de "ver as N pendência(s) da fila";
+  lembrete de hoje aparece à parte ("+N lembrete(s) de hoje abaixo"), sem
+  somar na contagem. Antes contavam só lembretes: fila/análise 17 na
+  auditoria e rodapé "0 alerta(s) agora", selo sem número.
+- Selo repinta após clique/envio/mudança na tela (criar/editar/excluir/
+  ignorar reflete sem recarregar). Preço ImobPro Imobiliária R$ 179/279/mês,
+  Analisar IA PRO (600 análises/mês no plano pago), gerente. Cache
+  `imobpro-imobiliaria-v30-rodape-selo-fila-hoje`.

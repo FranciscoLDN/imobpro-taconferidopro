@@ -16,6 +16,12 @@
    Nada é criado, salvo, cobrado ou enviado: quem preenche e salva é a
    pessoa, neste aparelho. Pergunta geral cai no exemplo de modelo honesto;
    pergunta sem tela reconhecida mostra atalhos do modelo.
+   Quando o produto fornece alertasHoje (ImobPro v30, auditoria 28/12;
+   mesmo padrão do Gestão Pro v32), o selo do botão e a contagem de
+   "Agentes de acompanhamento" contam a fila Hoje da tela (mesma fonte
+   do Painel e da análise), listando as pendências reais atrás de
+   "ver detalhes"; lembretes de hoje aparecem à parte. Sem alertasHoje,
+   a contagem segue sendo só os lembretes de hoje.
    A configuração de cada produto vem de window.TCP_IA_DEMO (index.html).
    O painel da IA só abre no clique do botão — nunca sozinho ao abrir a
    demonstração (correção v25: o pop-up automático cobria a tela). */
@@ -152,9 +158,22 @@
     titulo = titulo.charAt(0).toUpperCase() + titulo.slice(1);
     return { titulo: titulo, quando: data };
   }
-  function alertasAgora() {
+  function lembretesHoje() {
     var fimHoje = new Date(); fimHoje.setHours(23, 59, 59, 999);
     return lerLembretes().filter(function (l) { return !l.feito && new Date(l.quando) <= fimHoje; }).length;
+  }
+  /* Fonte única da contagem: fila Hoje do produto, quando ele a
+     fornece; senão, lembretes de hoje (comportamento anterior). */
+  function alertasFila() {
+    if (typeof cfg.alertasHoje !== "function") return null;
+    try {
+      var a = cfg.alertasHoje();
+      return a && typeof a.total === "number" ? a : null;
+    } catch (e) { return null; }
+  }
+  function alertasAgora() {
+    var fila = alertasFila();
+    return fila ? fila.total : lembretesHoje();
   }
   /* Executar uma ação no modelo = mover a pendência de exemplo neste aparelho.
      O estado fica em CHAVE_PEND; clicar de novo não duplica nem move outra vez.
@@ -228,6 +247,12 @@
   }
   pintarBotao();
   document.body.appendChild(botao);
+  if (typeof cfg.alertasHoje === "function") {
+    var repintarSelo = function () { setTimeout(pintarBotao, 60); };
+    document.addEventListener("click", repintarSelo);
+    document.addEventListener("submit", repintarSelo);
+    document.addEventListener("change", repintarSelo);
+  }
 
   var fundo = null;
   function fechar() {
@@ -647,6 +672,7 @@
       '<section class="tcp-ia-agentes" aria-label="Agentes de acompanhamento">' +
       '<div class="tcp-ia-agentes-titulo"><strong>Agentes de acompanhamento</strong>' +
       '<span id="tcp-ia-alertas"></span></div>' +
+      '<div id="tcp-ia-fila"></div>' +
       '<label class="tcp-ia-label" for="tcp-ia-pedido">Pedir um lembrete</label>' +
       '<input type="text" id="tcp-ia-pedido" placeholder="Ex.: ' + esc(cfg.exemploLembrete) + '">' +
       '<button type="button" class="tcp-ia-criar" id="tcp-ia-criar" disabled>Criar lembrete (simulado)</button>' +
@@ -661,6 +687,20 @@
     var criar = fundo.querySelector("#tcp-ia-criar");
     function pintarAgentes(aviso) {
       fundo.querySelector("#tcp-ia-alertas").textContent = alertasAgora() + " alerta(s) agora";
+      var fila = alertasFila();
+      var caixaFila = fundo.querySelector("#tcp-ia-fila");
+      if (fila) {
+        var lemb = lembretesHoje();
+        caixaFila.innerHTML =
+          '<p class="tcp-ia-fila-nota">Mesma fila Hoje do Painel' +
+          (lemb ? " · +" + lemb + " lembrete(s) de hoje abaixo" : "") + ".</p>" +
+          (fila.itens && fila.itens.length
+            ? '<details class="tcp-ia-detalhes"><summary>ver as ' + fila.total +
+              " pendência(s) da fila</summary><ul>" +
+              fila.itens.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") +
+              "</ul></details>"
+            : "");
+      } else caixaFila.innerHTML = "";
       fundo.querySelector("#tcp-ia-lembretes").innerHTML = lembretesHtml();
       fundo.querySelector("#tcp-ia-aviso").innerHTML = aviso
         ? '<p class="tcp-ia-aviso">' + esc(aviso) + "</p>" : "";

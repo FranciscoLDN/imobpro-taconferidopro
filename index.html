@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f3a">
-<meta name="tcp-version" content="imobpro-imobiliaria-v29-contas-fila-ia-mesma-fonte-2026-12-27">
+<meta name="tcp-version" content="imobpro-imobiliaria-v30-rodape-selo-fila-hoje-2026-12-28">
 <title>ImobPro Imobiliária — Tá ConferidoPro</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -2596,6 +2596,13 @@ function focosIAImobPro(){
  "exemploLembrete": "me lembra amanhã às 9h de ligar para o lead do apartamento",
  "exemploPergunta": "quais leads estão parados?",
  "focosDinamicos": function(){ return focosIAImobPro(); },
+ /* v30 (auditoria 28/12): selo do botão e rodapé "Agentes" contam a fila
+    Hoje do Painel (mesma fonte da tela e da análise), não só lembretes. */
+ "alertasHoje": function(){
+   const fila=filaHoje();
+   return {total:fila.length,
+     itens:fila.map(it=>it.titulo+" — "+it.detalhe)};
+ },
  "focos": [
   {"id":"resumo","label":"Resumo do dia","resumo":"Resumo da fila Hoje da demonstração.","alertas":[],"acoes":[],"lembretes":[]},
   {"id":"leads","label":"Leads e funil","resumo":"Leads da demonstração.","alertas":[],"acoes":[],"lembretes":[]},
