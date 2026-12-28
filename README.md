@@ -203,3 +203,8 @@ funciona offline depois da primeira abertura.
   ignorar reflete sem recarregar). Preço ImobPro Imobiliária R$ 179/279/mês,
   Analisar IA PRO (600 análises/mês no plano pago), gerente. Cache
   `imobpro-imobiliaria-v30-rodape-selo-fila-hoje`.
+
+## Correção 2026-12-28 (v31) — botão IA compacto, some com modal aberto
+- Botão flutuante só "IA" (ícone + IA + selo), padrão ContemplaPro ativo, em todos os tamanhos; título do painel continua Analisar IA PRO e o selo segue contando a mesma fila Hoje.
+- Com qualquer modal/form/sheet aberto (`.overlay.open`, painel/popup da IA, `dialog[open]`, `[aria-modal]` visível — MutationObserver), o botão recua (invisível, sem clique) e reaparece ao fechar; nunca cobre botões/texto.
+- Cache `imobpro-imobiliaria-v31-botao-ia-compacto`. Local, sem publicar; validação no aparelho pendente.

@@ -238,15 +238,46 @@
   botao.type = "button";
   botao.className = "tcp-ia-botao";
   botao.setAttribute("aria-haspopup", "dialog");
+  botao.title = nomeIA();
   botao.setAttribute("aria-label", "Abrir " + nomeIA() + " (demonstração)");
   function pintarBotao() {
     var n = alertasAgora();
     botao.setAttribute("aria-label", "Abrir " + nomeIA() + " (demonstração)");
-    botao.innerHTML = '<span class="tcp-ia-spark"><svg class="tcp-ia-spark-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9L19 15zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg></span> ' + nomeIA() +
+    botao.innerHTML = '<span class="tcp-ia-spark"><svg class="tcp-ia-spark-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9L19 15zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg></span> IA' +
       (n ? ' <span class="tcp-ia-badge" aria-label="' + n + ' alerta(s)">' + n + "</span>" : "");
   }
   pintarBotao();
   document.body.appendChild(botao);
+  /* Botão compacto só "IA" (padrão ContemplaPro ativo): some enquanto
+     qualquer modal/form/sheet/painel estiver aberto — nunca cobre
+     botões nem texto — e reaparece ao fechar. O título do painel
+     continua "Analisar IA PRO" e o selo segue contando a mesma fila. */
+  function modalAberto() {
+    var els = document.querySelectorAll(
+      ".overlay.open, .modal.open, .sheet.open, .tcp-ia-fundo, " +
+      ".tcp-ia-popup-fundo, dialog[open], [aria-modal=\"true\"]");
+    for (var i = 0; i < els.length; i++) {
+      var cs = getComputedStyle(els[i]);
+      if (cs.display !== "none" && cs.visibility !== "hidden" &&
+          els[i].getClientRects().length) return true;
+    }
+    return false;
+  }
+  function atualizarVisibilidadeBotao() {
+    var ocultar = modalAberto();
+    if (botao.classList.contains("tcp-ia-oculto") !== ocultar)
+      botao.classList.toggle("tcp-ia-oculto", ocultar);
+    botao.tabIndex = ocultar ? -1 : 0;
+    if (ocultar) botao.setAttribute("aria-hidden", "true");
+    else botao.removeAttribute("aria-hidden");
+  }
+  atualizarVisibilidadeBotao();
+  if (window.MutationObserver) {
+    new MutationObserver(atualizarVisibilidadeBotao).observe(document.body, {
+      childList: true, subtree: true,
+      attributes: true, attributeFilter: ["class", "style", "hidden", "open"]
+    });
+  }
   if (typeof cfg.alertasHoje === "function") {
     var repintarSelo = function () { setTimeout(pintarBotao, 60); };
     document.addEventListener("click", repintarSelo);
@@ -258,6 +289,7 @@
   function fechar() {
     if (fundo) { fundo.remove(); fundo = null; document.removeEventListener("keydown", tecla); }
     pintarBotao();
+    atualizarVisibilidadeBotao();
     botao.focus();
   }
   function tecla(e) { if (e.key === "Escape") fechar(); }
